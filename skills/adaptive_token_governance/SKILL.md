@@ -37,13 +37,16 @@ Para evitar travamento permanente de modelos em meio a mutações ou ondas ativa
           │
           ├── Quota > 10%  ──▶ Prosseguir normalmente (respeitando ACC)
           │
-          └── Quota <= 10% ──▶ [QUOTA_BRAKE_TRIPPED]
-                                 1. HALT IMEDIATO: Proibido spawnar novos processos/ondas.
-                                 2. CHECKPOINT: Gravar estado exato em .planning/expediente_state.json,
-                                    .planning/ledger/txn_XXXX.json e synaptic_bus.json.
-                                 3. AUTO-RESUME: Ler `quota_resets` (ISO-8601) e invocar a tool `schedule`
-                                    (DurationSeconds até `quota_resets` + margem de 30s) com Prompt
-                                    apontando para o checkpoint para retomada autônoma.
+          ├── Quota <= 10% ──▶ [QUOTA_BRAKE_TRIPPED]
+          │                    1. HALT PREVENTIVO: Proibido spawnar novos processos/ondas.
+          │                    2. CHECKPOINT: Gravar estado exato em .planning/expediente_state.json,
+          │                       .planning/ledger/txn_XXXX.json e synaptic_bus.json.
+          └── Quota <= 5%  ──▶ [QUOTA_HARD_SUSPEND]
+                               1. SUSPENSÃO TOTAL: Executar `manage_subagents{action:"kill_all"}`
+                                  e, em `/swarm`, encerrar workers com `swarm{action:"kill"}` após landar.
+                               2. AUTO-RESUME (QUOTA CHEIA): Ler `quota_resets` (ISO-8601) e invocar
+                                  `schedule` (`DurationSeconds` até `quota_resets` + margem de 30s)
+                                  com Prompt apontando para o checkpoint para retomar com 100% de quota.
 ```
 
 ### Procedimento Exato de Checkpoint & Retomada:

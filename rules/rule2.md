@@ -43,13 +43,14 @@ Selecionar a topologia mínima suficiente à complexidade do problema (registran
 
 ---
 
-## 4. Freio de Quota Gemini ($\le 10\%$) & Retomada Automática via `schedule`
+## 4. Freio de Quota Gemini ($\le 10\%$ Preventivo / $\le 5\%$ Suspensão Total) & Retomada via `schedule`
 
 Para impedir bloqueio rígido de modelos durante missões longas ou ondas paralelas:
 
 1. **Monitoramento Contínuo:** Consultar `swarm{action:"models"}` antes de despachar novas ondas/subagentes e reagir imediatamente a avisos `[quota]` do sistema.
-2. **Gatilho Irrevogável (`quota_remaining <= 10%`):** Se o modelo Gemini ativo ou qualquer modelo Gemini necessário à próxima onda atingir **$\le 10\%$** de quota restante:
-   - **HALT IMEDIATO:** Não iniciar novos processos, novas ondas de `/swarm`, novos `invoke_subagent` nem operações pesadas. Finalizar apenas gravações atômicas já em curso para não corromper o disco.
-   - **Checkpoint em `.planning/ledger/`:** Persistir estado completo da missão em `.planning/ledger/quota_checkpoint_<timestamp>.json` contendo: objetivo atual, arquivos já concluídos, workers ativos/pendentes, próximo passo exato e timestamp `quota_resets`.
-   - **Agendamento Automático via `schedule`:** Ler o campo `quota_resets` informado por `swarm{action:"models"}` (ou pelo alerta `[quota]`), usar a ferramenta `schedule` (timer one-shot `DurationSeconds` até `quota_resets` + pequena margem de segurança, ou cron compatível) com um `Prompt` autossuficiente instruindo a leitura do checkpoint em `.planning/ledger/` e a retomada exata da execução.
-   - **Encerramento Limpo:** Informar o usuário/coordenador sobre o freio preventivo de quota, o caminho do checkpoint e o horário exato agendado para retomada, encerrando o turno.
+2. **Freio Preventivo (`quota_remaining <= 10%`):** Não iniciar novos processos, novas ondas de `/swarm`, novos `invoke_subagent` nem operações pesadas. Finalizar apenas gravações atômicas já em curso.
+3. **Suspensão & Eliminação Total (`quota_remaining <= 5%`):**
+   - **Eliminar Todos os Subagentes:** Executar `manage_subagents{action:"kill_all"}` para encerrar todos os subagentes ativos e, em `/swarm`, após landar alterações pendentes, encerrar os workers com `swarm{action:"kill"}`.
+   - **Checkpoint em `.planning/ledger/`:** Persistir estado completo da missão em `.planning/ledger/quota_checkpoint_<timestamp>.json` (objetivo atual, arquivos concluídos, pendências e `quota_resets`).
+   - **Agendamento com Quota Cheia via `schedule`:** Ler `quota_resets` em `swarm{action:"models"}` (ou no alerta `[quota]`) e usar `schedule` (`DurationSeconds` até `quota_resets` + margem de segurança) com `Prompt` autossuficiente para retomar a execução automaticamente quando a quota estiver cheia (`100%`).
+   - **Encerramento Limpo:** Informar o usuário sobre a suspensão, o checkpoint salvo e o horário agendado para retomada, encerrando o turno.
