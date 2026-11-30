@@ -19,6 +19,8 @@ Playbook operacional para coordenação de múltiplos agentes em **Antigravity N
 | **Native `/swarm`** (`swarm`, `post_message`, `read_board`, `swarm_wait`) | Missões paralelas multi-frente, pipelines autor $\leftrightarrow$ verificador com feedback iterativo, ou tarefas longas com comunicação ponto-a-ponto no board. | `gemini-4-hydrogen-high` (omitir `model` herda o atual; `hydrogen-xhigh` para código pesado; `neon-high` para Gauntlet/arquitetura). |
 | **`invoke_subagent`** | Delegação pontual e isolada (Época 0 Prompt Refiner, Artífice Autônomo Fim-a-Fim no Modo Direto, geração de imagem, consulta focada). | `gemini-4-hydrogen-high` / `xhigh` / `neon-high` conforme criticidade. |
 
+> **Regra do Monitor:** Ao adicionar o worker `monitor` (`swarm_monitor`) no `/swarm`, passe sempre `model: "gemini-4-hydrogen-low"`.
+
 ### 1.2. Regras de Ouro de Topologia e Comunicação no `/swarm`
 1. **Lean Sizing & Canais (> 8 Workers):** Mantenha o enxame enxuto (3–6 workers para a maioria das missões; teto de **15 por onda**). Acima de 8 workers simultâneos, organize por subgrupos/canais temáticos e ondas sincronizadas no `synaptic_bus.json` para evitar ruído no board.
 2. **Ortogonalidade Estrita de Arquivos (`FileSet` Disjunto):**

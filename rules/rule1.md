@@ -35,6 +35,8 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
    - Proibido mensagens vazias de saudação ou confirmação ("olá", "entendido"); todo post carrega reivindicação, dúvida acionável ou resultado concreto.
 6. **Canais para Enxames Maiores (`> 8` Workers):**
    - Quando um enxame exceder **8 workers**, particionar a coordenação em canais/domínios explícitos (ex: prefixos `[channel:backend]`, `[channel:ui]`, `[channel:verify]` e fatiamento no `.planning/synaptic_bus.json`), evitando broadcasts `@all` desnecessários que acordam todo o enxame.
+7. **Modelo do Monitor de Enxame (`monitor`):**
+   - Ao adicionar o worker `monitor` (`swarm_monitor`), definir **sempre** `model: "gemini-4-hydrogen-low"` (`Gemini 4 Hydrogen (Low)`).
 
 ---
 
