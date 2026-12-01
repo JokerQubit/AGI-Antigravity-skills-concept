@@ -35,8 +35,11 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
    - Proibido mensagens vazias de saudação ou confirmação ("olá", "entendido"); todo post carrega reivindicação, dúvida acionável ou resultado concreto.
 6. **Canais para Enxames Maiores (`> 8` Workers):**
    - Quando um enxame exceder **8 workers**, particionar a coordenação em canais/domínios explícitos (ex: prefixos `[channel:backend]`, `[channel:ui]`, `[channel:verify]` e fatiamento no `.planning/synaptic_bus.json`), evitando broadcasts `@all` desnecessários que acordam todo o enxame.
-7. **Modelo do Monitor de Enxame (`monitor`):**
-   - Ao adicionar o worker `monitor` (`swarm_monitor`), definir **sempre** `model: "gemini-4-hydrogen-low"` (`Gemini 4 Hydrogen (Low)`).
+7. **Política de Modelos no `/swarm` (Carbon Apenas como Orquestrador):**
+   - **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) é **proibido como worker do enxame**; uso permitido **exclusivamente** como orquestrador/coordenador.
+   - Todo worker do `/swarm` (autores e `@verifier`) recebe `model` **explícito** em `swarm{action:"add"}`: `gemini-4-hydrogen-xhigh` (codificação pesada, síntese densa, verificação) ou `gemini-4-hydrogen-high` (padrão). Nunca omitir `model` (omitir herda o modelo do coordenador, que pode ser Carbon).
+   - Ao trocar modelo por quota (`swarm{action:"model"}`), alternar apenas entre `gemini-4-hydrogen-xhigh` e `gemini-4-hydrogen-high`; se ambos estiverem esgotados, aplicar o Freio de Quota (`rule2.md` §4) em vez de cair para Carbon.
+   - **Exceção única — Monitor (`monitor`):** o worker `swarm_monitor` usa sempre `model: "gemini-4-hydrogen-low"`.
 
 ---
 

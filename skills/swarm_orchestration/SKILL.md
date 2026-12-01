@@ -16,10 +16,12 @@ Playbook operacional para coordenação de múltiplos agentes em **Antigravity N
 ### 1.1. Quando Usar `/swarm` vs. `invoke_subagent`
 | Mecanismo | Quando Usar | Modelo Padrão |
 |---|---|---|
-| **Native `/swarm`** (`swarm`, `post_message`, `read_board`, `swarm_wait`) | Missões paralelas multi-frente, pipelines autor $\leftrightarrow$ verificador com feedback iterativo, ou tarefas longas com comunicação ponto-a-ponto no board. | `gemini-4-hydrogen-high` (omitir `model` herda o atual; `hydrogen-xhigh` para código pesado; `neon-high` para Gauntlet/arquitetura). |
+| **Native `/swarm`** (`swarm`, `post_message`, `read_board`, `swarm_wait`) | Missões paralelas multi-frente, pipelines autor $\leftrightarrow$ verificador com feedback iterativo, ou tarefas longas com comunicação ponto-a-ponto no board. | **Somente** `gemini-4-hydrogen-high` (padrão) ou `gemini-4-hydrogen-xhigh` (código pesado, síntese densa, `@verifier`/Gauntlet), sempre com `model` explícito no `add` (nunca omitir: herdaria o coordenador). **Proibido Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) como worker — Carbon é exclusivo do orquestrador. |
 | **`invoke_subagent`** | Delegação pontual e isolada (Época 0 Prompt Refiner, Artífice Autônomo Fim-a-Fim no Modo Direto, geração de imagem, consulta focada). | `gemini-4-hydrogen-high` / `xhigh` / `neon-high` conforme criticidade. |
 
-> **Regra do Monitor:** Ao adicionar o worker `monitor` (`swarm_monitor`) no `/swarm`, passe sempre `model: "gemini-4-hydrogen-low"`.
+> **Regra do Monitor (exceção única):** Ao adicionar o worker `monitor` (`swarm_monitor`) no `/swarm`, passe sempre `model: "gemini-4-hydrogen-low"`.
+>
+> **Troca por Quota:** `swarm{action:"model"}` alterna apenas entre `gemini-4-hydrogen-xhigh` e `gemini-4-hydrogen-high`. Se ambos estiverem esgotados, aplicar o Freio de Quota (§2) — nunca rebaixar workers para Carbon.
 
 ### 1.2. Regras de Ouro de Topologia e Comunicação no `/swarm`
 1. **Lean Sizing & Canais (> 8 Workers):** Mantenha o enxame enxuto (3–6 workers para a maioria das missões; teto de **15 por onda**). Acima de 8 workers simultâneos, organize por subgrupos/canais temáticos e ondas sincronizadas no `synaptic_bus.json` para evitar ruído no board.

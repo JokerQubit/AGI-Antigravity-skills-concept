@@ -36,10 +36,13 @@ Selecionar a topologia mínima suficiente à complexidade do problema (registran
 
 | Camada da Hierarquia | Modelo Canônico | Uso Obrigatório |
 |---|---|---|
-| **Padrão Operacional & Swarm Workers** | **Hydrogen 4 High** (`gemini-4-hydrogen-high`) | Coordenação regular, tarefas do Modo Direto, workers padrão do `/swarm` e implementações bem especificadas. |
-| **Forte & Rápido** | **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`) | Síntese paralela de alta velocidade, codificação pesada multi-arquivo e refatorações densas com contratos claros. |
-| **Forte & Lento (Raciocínio Complexo)** | **Gemini 4 Neon High** (`gemini-4-neon-high`) | Arquitetura profunda (GoT/DAS), Gauntlet Adversarial do `@verifier`/Juiz, depuração de causa-raiz complexa e decisões críticas. |
-| **Monitor de Enxame (`monitor`)** | **Gemini 4 Hydrogen Low** (`gemini-4-hydrogen-low`) | Uso obrigatório para o worker `monitor` (`swarm_monitor`) em sessões `/swarm`. |
+| **Orquestrador / Coordenador** | **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) | **Somente** como orquestrador/coordenador. **Proibido** como worker do `/swarm`. |
+| **Padrão Operacional & Swarm Workers** | **Hydrogen 4 High** (`gemini-4-hydrogen-high`) | Tarefas do Modo Direto, workers padrão do `/swarm` e implementações bem especificadas. |
+| **Forte & Rápido** | **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`) | Síntese paralela de alta velocidade, codificação pesada multi-arquivo, refatorações densas e `@verifier`/Gauntlet **dentro do `/swarm`**. |
+| **Forte & Lento (Raciocínio Complexo)** | **Gemini 4 Neon High** (`gemini-4-neon-high`) | **Apenas fora do `/swarm`** (via `invoke_subagent`): arquitetura profunda (GoT/DAS), Juiz Gauntlet independente, causa-raiz complexa e decisões críticas. |
+| **Monitor de Enxame (`monitor`)** | **Gemini 4 Hydrogen Low** (`gemini-4-hydrogen-low`) | Exceção única no `/swarm`: obrigatório para o worker `monitor` (`swarm_monitor`). |
+
+> **Invariante do `/swarm`:** workers usam exclusivamente `gemini-4-hydrogen-xhigh` ou `gemini-4-hydrogen-high` (exceto `monitor`), sempre com `model` explícito no `add`. Skills que citam `gemini-4-neon-high` aplicam-se a `invoke_subagent`; dentro do enxame, substituir por `gemini-4-hydrogen-xhigh`.
 
 ---
 
