@@ -16,12 +16,12 @@ Playbook operacional para coordenação de múltiplos agentes em **Antigravity N
 ### 1.1. Quando Usar `/swarm` vs. `invoke_subagent`
 | Mecanismo | Quando Usar | Modelo Padrão |
 |---|---|---|
-| **Native `/swarm`** (`swarm`, `post_message`, `read_board`, `swarm_wait`) | Missões paralelas multi-frente, pipelines autor $\leftrightarrow$ verificador com feedback iterativo, ou tarefas longas com comunicação ponto-a-ponto no board. | **Somente** `gemini-4-hydrogen-high` (padrão) ou `gemini-4-hydrogen-xhigh` (código pesado, síntese densa, `@verifier`/Gauntlet), sempre com `model` explícito no `add` (nunca omitir: herdaria o coordenador). **Proibido Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) como worker — Carbon é exclusivo do orquestrador. |
+| **Native `/swarm`** (`swarm`, `post_message`, `read_board`, `swarm_wait`) | Missões paralelas multi-frente, pipelines autor $\leftrightarrow$ verificador com feedback iterativo, ou tarefas longas com comunicação ponto-a-ponto no board. | **Somente família Hydrogen** (`low` / `medium` / `high` / `xhigh`) roteada pela Matriz de Roteamento Inteligente ([`rule2.md`](../../rules/rule2.md) §3.1), sempre com `model` explícito no `add` (nunca omitir: herdaria o coordenador). **Proibido Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) como worker — Carbon é exclusivo do orquestrador. |
 | **`invoke_subagent`** | Delegação pontual e isolada (Época 0 Prompt Refiner, Artífice Autônomo Fim-a-Fim no Modo Direto, geração de imagem, consulta focada). | `gemini-4-hydrogen-high` / `xhigh` / `neon-high` conforme criticidade. |
 
-> **Regra do Monitor (exceção única):** Ao adicionar o worker `monitor` (`swarm_monitor`) no `/swarm`, passe sempre `model: "gemini-4-hydrogen-low"`.
+> **Briefing com Tier:** Ao planejar o enxame, atribua o tier Hydrogen por worker conforme a física da tarefa (ex: `docs` → `medium`, `feature` → `high`, `refactor-concorrência` → `xhigh`, `verifier` de código → `xhigh`, `monitor` → `low`). Escalone/desescalone com `swarm{action:"model"}` sem matar o worker.
 >
-> **Troca por Quota:** `swarm{action:"model"}` alterna apenas entre `gemini-4-hydrogen-xhigh` e `gemini-4-hydrogen-high`. Se ambos estiverem esgotados, aplicar o Freio de Quota (§2) — nunca rebaixar workers para Carbon.
+> **Quota:** Tiers Hydrogen compartilham o mesmo pool; trocar de tier não contorna quota esgotada. Aplicar o Freio de Quota (§2) — nunca rebaixar workers para Carbon.
 
 ### 1.2. Regras de Ouro de Topologia e Comunicação no `/swarm`
 1. **Lean Sizing & Canais (> 8 Workers):** Mantenha o enxame enxuto (3–6 workers para a maioria das missões; teto de **15 por onda**). Acima de 8 workers simultâneos, organize por subgrupos/canais temáticos e ondas sincronizadas no `synaptic_bus.json` para evitar ruído no board.
@@ -44,7 +44,7 @@ Antes de adicionar workers (`swarm{action:"add"}`), disparar ondas ou invocar su
 1. Verifique `swarm{action:"models"}` (`quotas`) ou alertas `[quota]` recebidos no sistema.
 2. **Se `quota_remaining <= 10%` no modelo Gemini alvo/ativo:**
    - **PARE imediatamente** de spawnar novos workers/ondas (`[QUOTA_BRAKE_TRIPPED]`).
-   - Se houver outro tier Gemini saudável (`> 10%`), avalie trocar workers em espera com `swarm{action:"model", name, model}` (sem matar nem perder o histórico).
+   - Tiers Hydrogen compartilham o mesmo pool: trocar de tier **não** resolve quota esgotada. Entre 10–20%, apenas desça 1 tier em tarefas não críticas para esticar a quota (respeitando os pisos de `rule2.md` §3.1).
    - Se a família Gemini estiver $\le 10\%$, persista o checkpoint do enxame em `.planning/expediente_state.json`, `.planning/synaptic_bus.json` e `.planning/ledger/txn_XXXX.json`, leia `quota_resets` e agende retomada automática via ferramenta **`schedule`** (`DurationSeconds` até `quota_resets + 30s`) antes de estacionar em `swarm_wait`.
 
 ---

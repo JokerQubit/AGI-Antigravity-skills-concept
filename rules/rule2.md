@@ -37,12 +37,27 @@ Selecionar a topologia mínima suficiente à complexidade do problema (registran
 | Camada da Hierarquia | Modelo Canônico | Uso Obrigatório |
 |---|---|---|
 | **Orquestrador / Coordenador** | **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) | **Somente** como orquestrador/coordenador. **Proibido** como worker do `/swarm`. |
-| **Padrão Operacional & Swarm Workers** | **Hydrogen 4 High** (`gemini-4-hydrogen-high`) | Tarefas do Modo Direto, workers padrão do `/swarm` e implementações bem especificadas. |
-| **Forte & Rápido** | **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`) | Síntese paralela de alta velocidade, codificação pesada multi-arquivo, refatorações densas e `@verifier`/Gauntlet **dentro do `/swarm`**. |
+| **Executores (Família Hydrogen)** | `gemini-4-hydrogen-low` / `-medium` / `-high` / `-xhigh` | Todo worker do `/swarm` e subagente executor. Tier escolhido pela **Matriz de Roteamento Inteligente** (§3.1). |
 | **Forte & Lento (Raciocínio Complexo)** | **Gemini 4 Neon High** (`gemini-4-neon-high`) | **Apenas fora do `/swarm`** (via `invoke_subagent`): arquitetura profunda (GoT/DAS), Juiz Gauntlet independente, causa-raiz complexa e decisões críticas. |
-| **Monitor de Enxame (`monitor`)** | **Gemini 4 Hydrogen Low** (`gemini-4-hydrogen-low`) | Exceção única no `/swarm`: obrigatório para o worker `monitor` (`swarm_monitor`). |
 
-> **Invariante do `/swarm`:** workers usam exclusivamente `gemini-4-hydrogen-xhigh` ou `gemini-4-hydrogen-high` (exceto `monitor`), sempre com `model` explícito no `add`. Skills que citam `gemini-4-neon-high` aplicam-se a `invoke_subagent`; dentro do enxame, substituir por `gemini-4-hydrogen-xhigh`.
+> **Invariante do `/swarm`:** workers usam exclusivamente a família Hydrogen, sempre com `model` explícito no `add` (omitir herda o coordenador, que pode ser Carbon). Skills que citam `gemini-4-neon-high` aplicam-se a `invoke_subagent`; dentro do enxame, substituir por `gemini-4-hydrogen-xhigh`.
+
+### 3.1. Matriz de Roteamento Inteligente Hydrogen
+
+Escolher o **menor tier que satisfaça todos os sinais** da tarefa (o sinal mais exigente decide):
+
+| Tier | Sinais da Tarefa | Exemplos Típicos |
+|---|---|---|
+| **Low** (`gemini-4-hydrogen-low`) | Mecânica, sem julgamento, resultado verificável por inspeção trivial | Worker `monitor` (**fixo**), leitura/listagem/grep, checagem de status, renomeações e formatação, rotina `git add`/`commit`/`push`. |
+| **Medium** (`gemini-4-hydrogen-medium`) | 1–2 arquivos, especificação fechada, $\varepsilon_t \le 0.15$, risco baixo | Docs/README, ajustes de config, edição pontual bem descrita, testes para comportamento já definido. |
+| **High** (`gemini-4-hydrogen-high`) | **Padrão.** Multi-arquivo com contratos claros, risco moderado | Features com interface definida, bugfix em área conhecida, componentes de UI, autores padrão do `/swarm`. |
+| **XHigh** (`gemini-4-hydrogen-xhigh`) | Refatoração densa, concorrência/estado, $\varepsilon_t > 0.15$, $P_{\text{risk}} \ge 0.85$ ou causa-raiz incerta | Refatorações multi-arquivo, locks/atomicidade, depuração difícil, `@verifier`/Gauntlet de código dentro do `/swarm`. |
+
+**Regras Dinâmicas:**
+1. **Escalonamento:** Subir **1 tier** (`swarm{action:"model"}`, mantendo a conversa) após 1 falha de build/teste, `[HARD REJECT]` do verifier ou descoberta de $\varepsilon_t > 0.15$. Acima de XHigh, a análise sai do enxame para `gemini-4-neon-high` via `invoke_subagent`.
+2. **Desescalonamento:** Quando o trabalho restante de um worker virar mecânico (ex: só ajustes finais), descer de tier.
+3. **Pisos Fixos:** `@verifier` de código/arquitetura nunca abaixo de **XHigh**; `@verifier` de docs nunca abaixo de **High**; `monitor` sempre **Low**.
+4. **Quota Compartilhada:** Os tiers Hydrogen compartilham o mesmo pool de quota — trocar de tier **não** contorna quota esgotada. Entre 10–20% restantes, descer 1 tier em tarefas não críticas (respeitando os pisos) para esticar a quota; em $\le 10\%$ / $\le 5\%$ aplicar o §4.
 
 ---
 

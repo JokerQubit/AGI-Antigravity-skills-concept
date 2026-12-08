@@ -1,6 +1,6 @@
 ---
 name: adaptive_token_governance
-description: "Hyper-Cortex v6.0 Token Economics, Model Hierarchy Routing & Gemini Quota Brake. Use when assessing cost-complexity (ACC), selecting models (Hydrogen 4 High, Hydrogen 4 XHigh, Gemini 4 Neon High), partitioning work shifts/waves, enforcing Micro/Macro cognitive drawdown circuit breakers, or halting and scheduling resumption via the schedule tool when Gemini quota drops to <= 10%."
+description: "Hyper-Cortex v6.0 Token Economics, Model Hierarchy Routing & Gemini Quota Brake. Use when assessing cost-complexity (ACC), selecting models (intelligent Hydrogen 4 Low/Medium/High/XHigh tier routing, Gemini 4 Neon High, Carbon orchestrator-only), partitioning work shifts/waves, enforcing Micro/Macro cognitive drawdown circuit breakers, or halting and scheduling resumption via the schedule tool when Gemini quota drops to <= 10%."
 ---
 
 # Adaptive Token Governance & Model Routing Playbook — v6.0
@@ -13,13 +13,13 @@ Playbook soberano de economia computacional, roteamento de modelos e blindagem c
 
 ## 1. Hierarquia Oficial de Modelos v6.0 (Proibido Usar Tiers Legados ou `inherit`)
 
-O roteamento cognitivo opera exclusivamente sobre três tiers calibrados da família Gemini 4 (zero solicitação manual ao usuário para trocar modo de thinking):
+O roteamento cognitivo é decidido autonomamente (zero solicitação manual ao usuário para trocar modo de thinking). A **Matriz de Roteamento Inteligente Hydrogen** (tiers Low/Medium/High/XHigh, escalonamento, desescalonamento, pisos e quota compartilhada) é SSOT em [`rule2.md`](../../rules/rule2.md) §3.1:
 
-| Tier v6.0 | ID Canônico do Modelo | Perfil Cognitivo | Quando Usar (Roteamento Determinístico) |
-|---|---|---|---|
-| **Padrão Operacional & Enxame** | `gemini-4-hydrogen-high` | Equilíbrio ótimo custo/precisão | **Default universal:** Prompt Refiner, trabalhadores padrão do `/swarm`, Artífices Fim-a-Fim rotineiros, Época II e coordenação. |
-| **Forte & Rápido** | `gemini-4-hydrogen-xhigh` | Alta capacidade + baixa latência | Execução pesada de código, síntese paralela em ondas, refatorações multi-arquivo e debugging rápido sob tempo crítico. |
-| **Forte & Lento (Raciocínio Profundo)** | `gemini-4-neon-high` | Máxima profundidade analítica | Topologias **DAS** ($K \le 3$) e **GoT**, arquitetura complexa, root-cause obscuro, `ZONE_AMBER` ($\varepsilon_t > 0.15$) e **Gauntlet Red Team (Época IV)**. |
+| Papel | ID Canônico do Modelo | Quando Usar |
+|---|---|---|
+| **Orquestrador** | `gemini-4-carbon-*` / `gemini-pro-orchestrator` | Exclusivamente coordenação; proibido como worker do `/swarm`. |
+| **Executores Hydrogen** | `gemini-4-hydrogen-low` / `-medium` / `-high` / `-xhigh` | Todo worker/subagente executor; menor tier que satisfaça escopo, $\varepsilon_t$ e $P_{\text{risk}}$ (High = padrão). |
+| **Forte & Lento (Raciocínio Profundo)** | `gemini-4-neon-high` | Apenas fora do `/swarm`: **DAS** ($K \le 3$), **GoT**, arquitetura complexa, root-cause obscuro, Juiz Gauntlet independente. |
 
 > **Regra de Troca Limpa:** Para trocar o modelo de um worker ou de si mesmo após aviso de quota/capacidade ou escalonamento de complexidade, use `swarm{action:"model", name, model}` mantendo a conversa — nunca mate e recrie um worker apenas para trocar de modelo.
 
@@ -54,7 +54,7 @@ Para evitar travamento permanente de modelos em meio a mutações ou ondas ativa
 2. **Ação no Limite ($\le 10\%$):**
    - Não inicie novos workers nem novas ondas. Workers já em execução terminam apenas a escrita atômica corrente.
    - Grave em `.planning/expediente_state.json` (`status: "PAUSED_QUOTA_BRAKE"`, `resume_at: "<quota_resets>"`, `next_action: "..."`) e registre a transação em `.planning/ledger/txn_XXXX.json`.
-   - Se outro modelo Gemini da hierarquia estiver $> 10\%$ (ex: `gemini-4-hydrogen-xhigh` ou `gemini-4-neon-high`), avalie com o coordenador se a troca pontual via `swarm{action:"model"}` é suficiente; se toda a família Gemini estiver $\le 10\%$, acione `schedule` obrigatoriamente.
+   - Tiers Hydrogen compartilham o mesmo pool de quota: trocar entre `low`/`medium`/`high`/`xhigh` **não** contorna o limite. Só trocar de família (ex: worker fora do `/swarm` para `gemini-4-neon-high`) se o pool dela estiver $> 10\%$ em `swarm{action:"models"}`; se toda a família Gemini estiver $\le 10\%$, acione `schedule` obrigatoriamente.
 3. **Chamada `schedule`:** Calcule `DurationSeconds = ceil(quota_resets - now) + 30` e agende com `Prompt` contendo: *"Gemini quota reset reached. Read .planning/expediente_state.json and .planning/ledger/txn_XXXX.json, verify swarm{action:'models'} > 10%, and resume [próxima ação exata]."*
 
 ---
