@@ -24,3 +24,27 @@
 - **Decisão:** organizar enxames com **Diretor (`Gemini Neon (Medium)`) → [Lead opcional em 8+ workers] → Raias de Especialistas (`Helium`) + `@verifier` (`XHigh`)**, usando [`templates/swarm_org_template.md`](templates/swarm_org_template.md).
 - **Motivo:** entrega especialização real sem *telefone sem fio*; travas externas (`hooks.json` + aprovação humana no Polo Global do RSI) evitam atalhos fora do escopo.
 - **Descartado:** hierarquia rígida de 5 camadas (`diretor → gerente → coordenador → gestor → especialista`).
+
+---
+
+## Gotchas (Armadilhas Já Resolvidas)
+
+> Formato curto: **Sintoma → Causa raiz → Fix → Como evitar**.
+
+### `rule1..3.md` não aplicavam automaticamente fora do plugin
+- **Sintoma:** regras de modelo, quota e `/swarm` não apareciam em `<user_rules>` em novos turnos.
+- **Causa raiz:** o loader de plugins do Antigravity injeta exclusivamente `rules/AGENTS.md`.
+- **Fix:** núcleo sempre ativo consolidado em `rules/AGENTS.md`; `rule1..3.md` ficaram como referência expandida.
+- **Como evitar:** toda regra que precisar valer em todo turno deve entrar em `rules/AGENTS.md`.
+
+### `browser-mcp` aparecia duplicado
+- **Sintoma:** duas cópias das mesmas 40+ ferramentas do `browser-mcp` montadas simultaneamente.
+- **Causa raiz:** servidor declarado em `mcp_config.json` do plugin além do `browser-mcp` global.
+- **Fix:** `mcp_config.json` limpo (`"mcpServers": {}`).
+- **Como evitar:** antes de adicionar um MCP ao plugin, conferir se ele já existe globalmente.
+
+### Rajada de `image-generator` gerou `HTTP 429` / `503`
+- **Sintoma:** 4 chamadas paralelas (ou 2 seguidas) de geração de imagem falharam por limite/capacidade.
+- **Causa raiz:** concorrência alta no endpoint de imagem.
+- **Fix:** disparar 1 imagem por vez; se retornar `503`/`429`, parar e não entrar em retry loop.
+- **Como evitar:** em geração de mídia, preferir lotes sequenciais curtos.

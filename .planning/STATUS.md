@@ -20,6 +20,7 @@
 - [x] Sensor RSI Camada 0 ligado: `scripts/rsi_collector.py` (`PostToolUse` em `hooks.json`) + `.planning/rsi/candidates/README.md`
 - [x] Template `/swarm` por raias (2–3 camadas) adicionado em `.planning/templates/swarm_org_template.md` e registrado em `DECISIONS.md`
 - [x] `README.md` totalmente atualizado com as 4 imagens ambientais sem texto (`hc_v6_env_hero.jpg`, `hc_v6_env_planning.jpeg`, `hc_v6_env_swarm.jpeg`, `hc_v6_env_rsi.jpeg`)
+- [x] Memória e research evoluídos: `Válido até` + `Destino` em `investigations/INDEX.md` e `research_template.md`, `Gotchas` em `DECISIONS.md` e busca local `scripts/search_memory.py`
 
 ## Bloqueios / Decisões pendentes
 - Nenhum. Aguardando decisão de commit/push quando o usuário quiser publicar.

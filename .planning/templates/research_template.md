@@ -2,6 +2,12 @@
 
 > Salve em `.planning/investigations/inv_XXX_<slug>.md` e registre 1 linha em [`../investigations/INDEX.md`](../investigations/INDEX.md).
 
+## Metadados
+- **Status:** `active` | `superseded` | `archived`
+- **Verificado em:** `YYYY-MM-DD`
+- **Válido até:** `YYYY-MM-DD` *(30–90 dias para APIs/libs/modelos; longo prazo para arquitetura)*
+- **Destino:** `ADR / DECISIONS.md` | `Skill` | `Descartado`
+
 ## 1. Pergunta & Decisão alvo
 - **Pergunta concreta:** *O que exatamente precisamos descobrir?*
 - **Decisão que depende disso:** *Escolher A vs. B, validar viabilidade ou descartar.*
@@ -13,7 +19,11 @@
 | Opção A | ... | ... | ... |
 | Opção B | ... | ... | ... |
 
-## 3. Veredito (máx. 3 linhas)
+## 3. Fato Verificado vs. Em Aberto
+- **Verificado:** ... *(com fonte/saída real)*
+- **Em aberto / não confirmado:** ...
+
+## 4. Veredito (máx. 3 linhas)
 - **Escolha:** ...
 - **Motivo:** ...
-- **Próximo passo:** (registrar em `DECISIONS.md` / `PROJECT_NEURAL_MAP.md` ou criar spec em `.planning/specs/`).
+- **Próximo passo:** (destilar para `DECISIONS.md` / `PROJECT_NEURAL_MAP.md` ou criar spec em `.planning/specs/`).
