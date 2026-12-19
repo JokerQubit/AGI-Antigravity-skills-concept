@@ -1,5 +1,7 @@
 # Rule 2: Raciocínio, Hierarquia de Modelos & Freio de Quota ($\le 10\%$)
 
+> *Referência expandida de [`AGENTS.md`](AGENTS.md) §6.1 (único arquivo carregado automaticamente pelo plugin).*
+
 Governa profundidade causal, calibração de incerteza, seleção de topologia de pensamento, roteamento de modelos e proteção automática contra esgotamento de quota Gemini. Procedimentos detalhados residem em [`dynamic_thought_router`](../skills/dynamic_thought_router/SKILL.md) e [`adaptive_token_governance`](../skills/adaptive_token_governance/SKILL.md).
 
 ---
@@ -36,28 +38,28 @@ Selecionar a topologia mínima suficiente à complexidade do problema (registran
 
 | Camada da Hierarquia | Modelo Canônico | Uso Obrigatório |
 |---|---|---|
-| **Orquestrador / Coordenador** | **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) | **Somente** como orquestrador/coordenador. **Proibido** como worker do `/swarm`. |
-| **Executores (Família Helium)** | `gemini-helium-low` / `-medium` / `-high` / `-xhigh` | Todo worker do `/swarm` e subagente executor. Tier escolhido pela **Matriz de Roteamento Inteligente** (§3.1). |
-| **Forte & Lento (Raciocínio Complexo)** | **Gemini 4 Neon High** (`gemini-4-neon-high`) | **Apenas fora do `/swarm`** (via `invoke_subagent`): arquitetura profunda (GoT/DAS), Juiz Gauntlet independente, causa-raiz complexa e decisões críticas. |
+| **Orquestrador / Coordenador & Raciocínio Profundo** | **Gemini 4 Neon Medium** (`gemini-4-neon-medium`) | Orquestrador/coordenador principal (inclusive do `/swarm`) e, **fora do `/swarm`** (`invoke_subagent`), planejamento, arquitetura (GoT/DAS), Juiz Gauntlet independente, causa-raiz complexa e decisões críticas. **Proibido** como worker do `/swarm`. |
+| **Executores (Família Helium)** | `gemini-helium-low` / `-medium` / `-xhigh` | Todo worker do `/swarm` e subagente executor. Tier escolhido pela **Matriz de Roteamento Inteligente** (§3.1). |
 
-> **Invariante do `/swarm`:** workers usam exclusivamente a família Helium, sempre com `model` explícito no `add` (omitir herda o coordenador, que pode ser Carbon). Skills que citam `gemini-4-neon-high` aplicam-se a `invoke_subagent`; dentro do enxame, substituir por `gemini-helium-xhigh`.
+> **Exclusões da Rota:** **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) não é utilizado (nem orquestrador, nem worker, nem reserva). O tier **`high`** (`gemini-helium-high`, `gemini-4-neon-high`) fica fora do roteamento padrão; a escada ativa é `low` → `medium` → `xhigh`.
+>
+> **Invariante do `/swarm`:** workers usam exclusivamente a família Helium (`low` / `medium` / `xhigh`), sempre com `model` explícito no `add` (omitir herda o coordenador, `gemini-4-neon-medium`). Skills que citam `gemini-4-neon-medium` aplicam-se a `invoke_subagent` ou ao coordenador; dentro do enxame, substituir por `gemini-helium-xhigh`.
 
 ### 3.1. Matriz de Roteamento Inteligente Helium
 
-Escolher o **menor tier que satisfaça todos os sinais** da tarefa (o sinal mais exigente decide):
+Escolher o **menor tier ativo que satisfaça todos os sinais** da tarefa (o sinal mais exigente decide; tier `high` fora da rota):
 
 | Tier | Sinais da Tarefa | Exemplos Típicos |
 |---|---|---|
-| **Low** (`gemini-helium-low`) | Mecânica, sem julgamento, resultado verificável por inspeção trivial | Worker `monitor` (**fixo**), leitura/listagem/grep, checagem de status, renomeações e formatação, rotina `git add`/`commit`/`push`. |
-| **Medium** (`gemini-helium-medium`) | 1–2 arquivos, especificação fechada, $\varepsilon_t \le 0.15$, risco baixo | Docs/README, ajustes de config, edição pontual bem descrita, testes para comportamento já definido. |
-| **High** (`gemini-helium-high`) | **Padrão.** Multi-arquivo com contratos claros, risco moderado | Features com interface definida, bugfix em área conhecida, componentes de UI, autores padrão do `/swarm`. |
-| **XHigh** (`gemini-helium-xhigh`) | Refatoração densa, concorrência/estado, $\varepsilon_t > 0.15$, $P_{\text{risk}} \ge 0.85$ ou causa-raiz incerta | Refatorações multi-arquivo, locks/atomicidade, depuração difícil, `@verifier`/Gauntlet de código dentro do `/swarm`. |
+| **Low** (`gemini-helium-low`) | Bem simples, mecânica, sem julgamento ou monitoramento frequente | Worker `monitor` (**fixo**), comandos simples, leitura/listagem/grep, checagem de status, renomeações e formatação, rotina `git add`/`commit`/`push`. |
+| **Medium** (`gemini-helium-medium`) | **Padrão.** Maioria das tarefas com escopo/contratos claros, $\varepsilon_t \le 0.15$ | Features com interface definida, bugfix em área conhecida, componentes de UI, docs/README, ajustes de config, testes, `@verifier` de docs, autores padrão do `/swarm`. |
+| **XHigh** (`gemini-helium-xhigh`) | Complexa: refatoração densa, concorrência/estado, $\varepsilon_t > 0.15$, $P_{\text{risk}} \ge 0.85$ ou causa-raiz incerta | Refatorações multi-arquivo densas, locks/atomicidade, depuração difícil, `@verifier`/Gauntlet de código dentro do `/swarm`. |
 
 **Regras Dinâmicas:**
-1. **Escalonamento:** Subir **1 tier** (`swarm{action:"model"}`, mantendo a conversa) após 1 falha de build/teste, `[HARD REJECT]` do verifier ou descoberta de $\varepsilon_t > 0.15$. Acima de XHigh, a análise sai do enxame para `gemini-4-neon-high` via `invoke_subagent`.
-2. **Desescalonamento:** Quando o trabalho restante de um worker virar mecânico (ex: só ajustes finais), descer de tier.
-3. **Pisos Fixos:** `@verifier` de código/arquitetura nunca abaixo de **XHigh**; `@verifier` de docs nunca abaixo de **High**; `monitor` sempre **Low**.
-4. **Quota Compartilhada:** Os tiers Helium compartilham o mesmo pool de quota — trocar de tier **não** contorna quota esgotada. Entre 10–20% restantes, descer 1 tier em tarefas não críticas (respeitando os pisos) para esticar a quota; em $\le 10\%$ / $\le 5\%$ aplicar o §4.
+1. **Escalonamento:** Subir **1 degrau na escada ativa** (`low` → `medium` → `xhigh`, via `swarm{action:"model"}`, mantendo a conversa) após 1 falha de build/teste, `[HARD REJECT]` do verifier ou descoberta de $\varepsilon_t > 0.15$. Acima de XHigh, a análise sai do enxame para `gemini-4-neon-medium` via `invoke_subagent`.
+2. **Desescalonamento:** Quando o trabalho restante de um worker virar simples/mecânico (ex: só ajustes finais ou monitoramento), descer de degrau (`xhigh` → `medium` → `low`).
+3. **Pisos Fixos:** `@verifier` de código/arquitetura nunca abaixo de **XHigh**; `@verifier` de docs nunca abaixo de **Medium**; `monitor` e checagens frequentes sempre **Low**.
+4. **Quota Compartilhada:** Os tiers Helium compartilham o mesmo pool de quota — trocar de tier **não** contorna quota esgotada. Entre 10–20% restantes, descer 1 degrau (`xhigh` → `medium` ou `medium` → `low`) em tarefas não críticas (respeitando os pisos) para esticar a quota; em $\le 10\%$ / $\le 5\%$ aplicar o §4.
 
 ---
 

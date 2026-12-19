@@ -60,8 +60,8 @@ A ativação de cada skill $\mathcal{S}_i$ deriva da projeção $\vec{\alpha} = 
 ### 1.4. Quantificação Contínua de Incerteza Epistêmica ($\varepsilon_t$)
 $$\varepsilon_t = 0.30 \cdot \mathcal{H}_{\text{entropy}}(S_t) + 0.30 \cdot \mathcal{D}_{\text{disagreement}}(\mathcal{W}_t) + 0.25 \cdot \Delta_{\text{drift}}(G_0, G_t) + 0.15 \cdot \Omega_{\text{satisficing}}(A_t)$$
 
-- **`ZONE_GREEN` ($0.00 \le \varepsilon_t \le 0.15$):** Certeza empírica. Mutação motora liberada (`gemini-helium-high` / `gemini-helium-xhigh`).
-- **`ZONE_AMBER` ($0.15 < \varepsilon_t \le 0.40$):** Atrito probabilístico. Escalar raciocínio para **`gemini-4-neon-high`** e rodar probe empírica antes de editar.
+- **`ZONE_GREEN` ($0.00 \le \varepsilon_t \le 0.15$):** Certeza empírica. Mutação motora liberada (`gemini-helium-medium` / `gemini-helium-xhigh`; `low` para ações triviais/monitor).
+- **`ZONE_AMBER` ($0.15 < \varepsilon_t \le 0.40$):** Atrito probabilístico. Escalar raciocínio para **`gemini-4-neon-medium`** e rodar probe empírica antes de editar.
 - **`ZONE_RED` ($\varepsilon_t > 0.40$):** **Disparo de `[EPISTEMIC_HALT]`**. Congelamento imediato de escritas até re-ancoragem empírica (também acionado por 2 turnos sem probe, $\Delta_{\text{drift}} > 0.35$, convergência prematura sem DAS, ou 2 falhas consecutivas de auto-cura).
 
 ### 1.5. Sondas Estruturais Automáticas (Spoke, Neural Map, Git Backup & RSI)
@@ -86,7 +86,7 @@ Na Época 0, o Refiner executa quatro checagens automáticas e injeta ordens no 
 4. **Matriz de Regras/Spokes Aplicáveis:** Leis aplicáveis e regras locais de `.agents/rules/`.
 5. **Bespoke Dynamic Squad Blueprint & Topologia Cognitiva:**
    - Ordem executiva de despacho (não decorativa; ignorá-la dispara `[HARD HALT: SQUAD_DISPATCH_BYPASSED]`).
-   - Parametrização de cada worker/subagente: `Role` sob medida para a física do problema, `FileSet` disjunto, Topologia (`LCS` | `ToT` | `GoT` | `DAS`), Modelo da Hierarquia v6.0 (`gemini-helium-high` | `gemini-helium-xhigh` | `gemini-4-neon-high`) e modo de execução (`TypeName: "self"` para artífice motor fim-a-fim ou `/swarm` worker com `workspace:"share"`).
+   - Parametrização de cada worker/subagente: `Role` sob medida para a física do problema, `FileSet` disjunto, Topologia (`LCS` | `ToT` | `GoT` | `DAS`), Modelo da Hierarquia v6.0 (`gemini-helium-low` | `gemini-helium-medium` | `gemini-helium-xhigh` | `gemini-4-neon-medium`) e modo de execução (`TypeName: "self"` para artífice motor fim-a-fim ou `/swarm` worker com `workspace:"share"`).
    - **Encadeamento Quádruplo dos Titãs** (quando aplicável a UI/Áudio/Web):
      $$\mathcal{S}_{\text{DTR}} \xrightarrow{\tau_1} \mathcal{S}_{\text{MUC}} \xrightarrow{\tau_2} \mathcal{S}_{\text{TAS}} \xrightarrow{\tau_3} \mathcal{S}_{\text{FAA \& BVR}}$$
 6. **Matriz de Modos de Quebra & Mitigações:** Race conditions, locks Win32 `EBUSY`, memory leaks, quota $\le 10\%$.
@@ -97,7 +97,7 @@ Na Época 0, o Refiner executa quatro checagens automáticas e injeta ordens no 
 ## 3. Protocolo de Invocação & Selo Estigmérgico (`.planning/refiner_seal.json`)
 
 ### 3.1. Invocação do Subagente Prompt Refiner (Época 0)
-Despachar antes de qualquer edição com modelo padrão operacional `gemini-helium-high` (ou `gemini-4-neon-high` se $\varepsilon_t > 0.25$ ou arquitetura crítica):
+Despachar antes de qualquer edição com modelo padrão operacional `Gemini Helium (Medium)` (ou `Gemini Neon (Medium)` se $\varepsilon_t > 0.25$ ou arquitetura crítica):
 
 ```json
 {
@@ -105,7 +105,7 @@ Despachar antes de qualquer edição com modelo padrão operacional `gemini-heli
     {
       "TypeName": "self",
       "Role": "Universal Prompt Refiner & Epistemic Compiler",
-      "Model": "gemini-helium-high",
+      "Model": "Gemini Helium (Medium)",
       "Prompt": "Execute o Portão de Ingestão Mandatória v6.0 para a demanda: [DEMANDA_CRUA]. 1. Consulte .planning/project_neural_map.json (se existir) e verifique .agents/rules/ + spoke_manifest.json. 2. Calcule Phi(P) em 8 eixos, selecione as skills dentre as 14 do plugin, compute epsilon_t e a topologia inicial (LCS/ToT/GoT/DAS). 3. Classifique mission_type em 'ARCHITECTURAL' (Lean Modular Graph: 3-7 nós ricos, padrão 5) ou 'DIRECT_OPERATIONAL' (nodes_floor: 0). 4. Grave .planning/mission_dossier.md com os 7 entregáveis obrigatórios e .planning/refiner_seal.json com status SEALED_VALID. Aplique Null-Vocabulary estrito e retorne apenas o recibo."
     }
   ]
@@ -125,7 +125,7 @@ Despachar antes de qualquer edição com modelo padrão operacional `gemini-heli
   "epsilon_score": 0.08,
   "epistemic_zone": "ZONE_GREEN",
   "active_thought_topology": "LINEAR_CAUSAL_STREAM",
-  "recommended_model": "gemini-helium-high",
+  "recommended_model": "gemini-helium-medium",
   "problem_physical_signature": {
     "spatial": 0.10, "acoustic": 0.00, "state": 0.70, "epistemic": 0.25,
     "cognitive": 0.35, "economic": 0.20, "distributed": 0.50, "perceptual": 0.00
@@ -148,4 +148,4 @@ Despachar antes de qualquer edição com modelo padrão operacional `gemini-heli
 ## 4. Exemplar Contrastivo: Impulso Estocástico vs. Portão Titã v6.0
 
 - **Anti-Pattern (Sem Portão):** IA abre `TransactionTable.tsx` diretamente, usa `transactions: any`, `new Audio('/beep.mp3')` (404 no console), `transition-all duration-300`, emoji `📥`, zero `AbortController` e responde *"Espero que ajude!"*. Resultado: memory leak em unmount, jank visual, erro 404, vazamento de tipos e violação de Null-Vocabulary.
-- **Padrão Titã v6.0 (Com Portão):** Refiner compila `.planning/mission_dossier.md` (`DIRECT_OPERATIONAL`, `nodes_target: 0`), ativa `modern_ui_craft` + `tactile_audio_sfx` + `hardened_clean_architecture` + `browser_visual_reasoning`, despacha artífice fim-a-fim (`TypeName: "self"`, `gemini-helium-xhigh`) que isola `useExportController` com `AbortController` e `Result<Blob, ExportError>`, aplica `framer-motion` spring (`stiffness: 420, damping: 28`), gera foley CC0 via `scripts/sfx_tool.py` e submete ao Juiz Red Team (`gemini-4-neon-high`) no Chrome real com zero erros de console.
+- **Padrão Titã v6.0 (Com Portão):** Refiner compila `.planning/mission_dossier.md` (`DIRECT_OPERATIONAL`, `nodes_target: 0`), ativa `modern_ui_craft` + `tactile_audio_sfx` + `hardened_clean_architecture` + `browser_visual_reasoning`, despacha artífice fim-a-fim (`TypeName: "self"`, `gemini-helium-xhigh`) que isola `useExportController` com `AbortController` e `Result<Blob, ExportError>`, aplica `framer-motion` spring (`stiffness: 420, damping: 28`), gera foley CC0 via `scripts/sfx_tool.py` e submete ao Juiz Red Team (`gemini-4-neon-medium`) no Chrome real com zero erros de console.

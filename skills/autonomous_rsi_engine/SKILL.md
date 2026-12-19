@@ -53,7 +53,7 @@ Toda mutação de auto-melhoria deve ser classificada em **exatamente um polo**,
 
 ### Segregação de Autoridade (Classe A vs. Classe B)
 - **Classe A — Constituição Global (`rules/AGENTS.md`, `rules/rule1..3.md`):** Protegida contra mutação autônoma silenciosa. Se uma falha exigir mudança constitucional de Layer 0, o RSI grava a proposta em `.planning/rsi/candidates/` e apresenta o diff ao usuário para aprovação explícita.
-- **Classe B-Global — Skills & Heurísticas Cross-Project (`skills/*/SKILL.md`):** Atualização cirúrgica ou criação autônoma autorizada somente após passar pelo **Portão Anti-Bloat/Dedup** e pelo **Gauntlet Adversarial** (`gemini-4-neon-high`).
+- **Classe B-Global — Skills & Heurísticas Cross-Project (`skills/*/SKILL.md`):** Atualização cirúrgica ou criação autônoma autorizada somente após passar pelo **Portão Anti-Bloat/Dedup** e pelo **Gauntlet Adversarial** (`gemini-4-neon-medium`).
 - **Classe B-Project — Spoke Rules & Skills Locais (`<repo_root>/.agents/rules/`, `.agents/skills/`):** Criação e atualização autônoma autorizada após validação nativa do stack + sincronização via [`spoke_rule_factory`](../spoke_rule_factory/SKILL.md) e `PROJECT_NEURAL_MAP.md`.
 
 ---
@@ -82,7 +82,7 @@ Antes de gerar qualquer patch candidato, o RSI Engine executa **4 travas obrigat
 1. **Fase 1 — Extração de Fatos Brutos:** Ler logs reais e consolidar `.planning/post_mortem/pm_<timestamp>.json` com tuplas `<TargetFile, ToolCalled, ExitCode, StderrRaw, RetriesCount>` (zero avaliações subjetivas).
 2. **Fase 2 — Classificação Causal & de Polo:** Isolar a causa raiz e decidir `GLOBAL_POLE` vs `PROJECT_POLE` (+ verificação de deduplicação).
 3. **Fase 3 — Patch Candidato em Sandbox:** Gravar proposta mínima em `.tmp/rsi_candidate_patch.json` com contraste `anti_pattern` vs `target_standard`.
-4. **Fase 4 — Gauntlet Adversarial Independente:** Subagente juiz em contexto limpo (preferencialmente `gemini-4-neon-high` para Global Pole; `gemini-helium-xhigh` para Project Pole) verifica:
+4. **Fase 4 — Gauntlet Adversarial Independente:** Subagente juiz em contexto limpo (preferencialmente `gemini-4-neon-medium` para Global Pole; `gemini-helium-xhigh` para Project Pole) verifica:
    - Ausência de contaminação entre polos (`POLE_CONTAMINATION`).
    - Zero duplicação / zero bloat.
    - Severidade monótona intacta e Layer 0 inalterada.

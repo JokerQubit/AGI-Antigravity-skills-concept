@@ -1,272 +1,210 @@
-# Hyper-Cortex v6.0 (OmniCognition)
+# Hyper-Cortex v6.0 (`agi-research`)
 
 <div align="center">
 
-![Hyper-Cortex v6.0 Sovereign Cognitive Engine](assets/images/hypercortex_v6_hero.png)
+![Hyper-Cortex v6.0 Studio](assets/images/hc_v6_env_hero.jpg)
 
-**Turn Google Antigravity into a self-governing engineering swarm that reasons from first principles, ships zero-stub production code, protects your Gemini quota, tests itself in a real Chrome browser, and improves its own skills across projects.**
+**A lean, self-improving engineering plugin for Google Antigravity — pairing a single always-on constitution, lane-based `/swarm` orchestration, real lifecycle safety hooks, structured research & planning, and 14 on-demand playbooks.**
 
-[![Antigravity](https://img.shields.io/badge/Google%20Antigravity-2.0%2B-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/JokerQubit/AGI-Antigravity-skills-concept)
-[![Plugin Version](https://img.shields.io/badge/Version-6.0.0-00C7B7?style=for-the-badge)](./plugin.json)
-[![Skills Mesh](https://img.shields.io/badge/Skills-14%20Specialized%20Playbooks-8B5CF6?style=for-the-badge)](#-the-14-skill-cognitive-mesh)
-[![Quota Protection](https://img.shields.io/badge/Quota%20Brake-%E2%89%A410%25%20Auto--Resume-F59E0B?style=for-the-badge)](#-smart-model-routing--the-10-quota-brake)
-[![Zero-Stub Code](https://img.shields.io/badge/Zero--Stub-100%25%20Production%20Code-10B981?style=for-the-badge)](./rules/AGENTS.md)
+[![Antigravity](https://img.shields.io/badge/Google%20Antigravity-2.0%2B-1F2937?style=for-the-badge&logo=google&logoColor=white)](https://github.com/JokerQubit/AGI-Antigravity-skills-concept)
+[![Version](https://img.shields.io/badge/Version-6.0.0-0F766E?style=for-the-badge)](./plugin.json)
+[![Skills](https://img.shields.io/badge/Skills-14%20Playbooks-334155?style=for-the-badge)](#-the-14-skill-mesh)
+[![Agents](https://img.shields.io/badge/Agents-3%20Reusable%20Roles-475569?style=for-the-badge)](#-reusable-agents-agents)
+[![Hooks](https://img.shields.io/badge/Hooks-Safety%20%2B%20RSI%20Sensor-92400E?style=for-the-badge)](#-lifecycle-hooks--autonomous-rsi)
 
-[Why Hyper-Cortex](#-the-pain-with-naive-ai-coding) • [Architecture](#-how-hyper-cortex-v60-works) • [Swarm Mesh](#-native-swarm-orchestration) • [Model Routing & Quota Brake](#-smart-model-routing--the-10-quota-brake) • [Dual-Pole Evolution](#-dual-pole-self-improvement--project-neural-map) • [14 Skills](#-the-14-skill-cognitive-mesh) • [Quick Start](#-quick-start)
+[Model Routing](#-model-routing--the-10-quota-brake) • [Planning & Research](#-planning-research--project-memory) • [Swarm Lanes](#-lane-based-swarm-orchestration) • [Hooks & RSI](#-lifecycle-hooks--autonomous-rsi) • [14 Skills](#-the-14-skill-mesh) • [Quick Start](#-quick-start)
 
 </div>
 
 ---
 
-## ⚡ The Pain with Naive AI Coding
+## Why Hyper-Cortex v6.0
 
-Most AI coding assistants look impressive on a 20-line toy prompt—and fall apart the moment you hand them a real codebase:
+Generic agent setups break down on real repositories: rules bloat context, parallel agents overwrite each other's files, old planning docs turn into stale noise, and "self-improvement" stays a wish written in markdown instead of an actual feedback loop.
 
-- **Blind Code Generation:** They edit files after reading half a snippet, breaking downstream contracts they never bothered to check.
-- **Lazy Placeholders:** `// TODO: implement`, `return null`, silent `catch {}` blocks, and fake mocks disguised as finished work.
-- **Swarm Chaos:** Parallel agents overwrite each other's files, burn context on status chatter, or mark their own buggy output as "verified."
-- **Quota Lockouts Mid-Mission:** Long multi-agent runs slam into 0% model quota halfway through a refactor, leaving half-written files behind.
-- **Project Amnesia & Rule Contamination:** Agents forget your repo's conventions every session—or worse, leak rules from a game mod into a web backend.
-- **"Trust Me, It Works":** They claim victory without ever compiling, checking console errors, or rendering the UI in a real browser.
+**Hyper-Cortex v6.0** keeps the runtime surface small, explicit, and mechanically guarded:
 
-**Hyper-Cortex v6.0 (`agi-research`)** fixes every one of these failure modes at the root. Instead of hoping a single prompt behaves well, it gives Antigravity a lean **4-file Constitution (`rules/`)** and **14 auto-triggered playbooks (`skills/`)** that enforce first-principles reasoning, parallel swarm discipline, automatic quota protection, real-browser QA, and safe GitHub delivery.
-
----
-
-## 🚀 Naive AI vs. Hyper-Cortex v6.0
-
-| Naive AI Assistant | Hyper-Cortex v6.0 (`agi-research`) |
+| Common Failure Mode | Hyper-Cortex v6.0 Solution |
 | :--- | :--- |
-| ❌ Guesses after partial file reads | ✅ **Exhaustive Reads & Calibrated Uncertainty ($\varepsilon_t$)**: Halts writes if empirical uncertainty is too high (`ZONE_RED`) |
-| ❌ One-size-fits-all shallow thinking | ✅ **Dynamic Thought Router**: Picks **LCS**, **ToT ($A^*$)**, **GoT**, or **Red Team DAS ($K \le 3$)** based on real problem physics |
-| ❌ Single agent bottlenecks or colliding edits | ✅ **Native `/swarm` Mesh**: Disjoint file ownership, isolated `workspace:"share"` copies, and **1 independent `@verifier` per 2–4 workers** |
-| ❌ Crashes into 0% API quota mid-refactor | ✅ **$\le 10\%$ Quota Brake + Auto-Resume**: Halts new waves at $\le 10\%$, saves a checkpoint to `.planning/ledger/`, and schedules resumption at `quota_resets` |
-| ❌ Generic CSS, fake audio bleeps, zero QA | ✅ **Titan-Grade Craft**: 120Hz spring physics (`CLS = 0`), real CC0 acoustic Foley, and live Chrome audits via `browser-mcp` |
-| ❌ Forgets architecture & risks messy pushes | ✅ **Project Neural Map + GitHub Sovereign Workflow**: Pre-flight backup snapshots, secret/binary scans, and clean `git add .` → `commit` → `push` |
-| ❌ Repeats the same mistakes forever | ✅ **Dual-Pole Self-Evolution**: Improves global craft and per-repo `.agents/` rules independently without cross-project contamination |
+| Rules spread across files that never load | **Single always-on [`rules/AGENTS.md`](./rules/AGENTS.md)** (the only rule file injected by Antigravity plugins on every turn); `rule1..3.md` serve as expanded references. |
+| Bloated skills flooding context | **Lean `SKILL.md` + `references/`**: heavy code snippets live in `references/` and load only when implementing (76%–82% smaller on the 3 largest skills). |
+| Colliding parallel edits & noisy chats | **Lane-based `/swarm`**: disjoint file ownership, `workspace:"share"` for parallel editors, `1 @verifier` per 2–4 authors, silent `@peer` handoffs. |
+| Unbounded quota burn mid-refactor | **$\le 10\%$ Quota Brake**: halts new waves, checkpoints to `.planning/ledger/`, and schedules auto-resume after `quota_resets`. |
+| Lost research & stale session state | **`.planning/` hygiene**: `STATUS.md`, `ROADMAP.md`, `DECISIONS.md`, `investigations/INDEX.md`, reusable `templates/`, and `archive/`. |
+| Unsafe git shortcuts & unlogged failures | **Real `hooks.json`**: prompts before `git push --force` / `git commit --no-verify`, and logs recurring command errors to feed RSI candidates. |
 
 ---
 
-## 🧠 How Hyper-Cortex v6.0 Works
+## ⚡ Model Routing & The ≤10% Quota Brake
 
-Hyper-Cortex separates **permanent invariants** (`rules/`, always in context) from **deep step-by-step playbooks** (`skills/`, loaded on demand via a Skill Auto-Trigger Routing Table). Every non-trivial task flows through a clean, zero-bloat lifecycle:
+Routing is explicit and minimal — **Gemini 4 Neon Medium** coordinates and handles deep reasoning, while a **3-step Helium ladder** handles execution (**tier `high` and Carbon are excluded from the route**):
 
-<div align="center">
-
-![Hyper-Cortex v6.0 Architecture Pipeline](assets/images/hypercortex_v6_architecture.png)
-
-</div>
-
-### Mode Bifurcation: Direct vs. Architectural
-Hyper-Cortex never forces heavy ceremony onto a simple bugfix—and never lets a complex system start without contracts:
-
-```text
-[Your Request]
-   │
-   ▼
-0. Refiner Gate (universal_prompt_refiner)
-   ├── Reads .planning/project_neural_map.json (no project amnesia)
-   ├── Computes Problem Signature Φ(P) & Epistemic Uncertainty ε_t
-   ├── Auto-activates matching skills from the 14-skill mesh
-   │
-   ├──► DIRECT MODE (0 graph nodes on disk)
-   │      • Single focused bugfix, local tweak, or repo onboarding
-   │      • 100% budget goes to one End-to-End Artificer (reads 100%, edits, validates)
-   │
-   └──► ARCHITECTURAL MODE (Lean Modular Graph: 3–7 dense nodes, 5-node sweet spot)
-          • Multi-subsystem features, refactors, or distributed concurrency
-          • 1. Thought Router selects LCS / ToT (A*) / GoT / DAS (K ≤ 3)
-          • 2. Contracts reach CONTRACT_STABLE before parallel coding begins
-          • 3. Native /swarm workers build disjoint slices in parallel
-          • 4. Independent @verifier / Red Team Judge audits disk + Chrome runtime
-```
-
-### Right-Sized Reasoning Topologies (Zero Academic Cosplay)
-Instead of rambling or over-engineering simple edits, [`dynamic_thought_router`](./skills/dynamic_thought_router/SKILL.md) matches reasoning structure to the task:
-
-| Topology | When It Activates | How It Works |
+| Role | Model ID (`invoke_subagent.Model`) | When It Runs |
 | :--- | :--- | :--- |
-| **LCS** (*Linear Causal Stream*) | Builds, scripts, deterministic single-path fixes | Direct cause-and-effect ($X \to Y \to Z$) with zero wasted branching. |
-| **ToT** (*Tree of Thoughts + $A^*$*) | Multi-hypothesis bugs, algorithm optimization | Explores 2–5 candidate branches and prunes weak paths ($f(n) < 0.75$) immediately. |
-| **GoT** (*Graph of Thoughts*) | Coupled subsystems, concurrency, API meshes | Solves components concurrently and fuses interfaces before code is written. |
-| **DAS** (*Dialectical Adversarial Synthesis*) | High-risk migrations, security, irreversible choices | Thesis vs. Red Team Antithesis → Synthesis, capped by a **hard tripwire at $K \le 3$** rounds so it never loops endlessly. |
+| **Orchestrator & Deep Reasoning** | `gemini-4-neon-medium` (`Gemini Neon (Medium)`) | `/swarm` coordinator, GoT/DAS architecture, planning, root-cause analysis, independent Red Team audits. Never spawned as a `/swarm` worker. |
+| **Simple & Monitoring** | `gemini-helium-low` (`Gemini Helium (Low)`) | Trivial commands, frequent task `monitor` workers, read/grep/status checks, routine git steps. |
+| **Standard Default** | `gemini-helium-medium` (`Gemini Helium (Medium)`) | Most work: well-specified features, Direct Mode tasks, docs, tests, doc `@verifier` workers. |
+| **Complex Execution** | `gemini-helium-xhigh` (`Gemini Helium (XHigh)`) | Dense multi-file refactors, concurrency/locks, uncertain root causes, code `@verifier` workers. |
+
+**Dynamic Rules:**
+- **Escalation:** step up directly along `low` → `medium` → `xhigh` after a build/test failure, `[HARD REJECT]`, or uncertainty $> 0.15$. Above `xhigh`, escalate outside `/swarm` to `Gemini Neon (Medium)`.
+- **Quota Brake ($\le 10\%$ / $\le 5\%$):** check `swarm{action:"models"}` before new waves. At $\le 10\%$, stop spawning new waves and finish only in-flight atomic writes. At $\le 5\%$, land work, shut down active subagents/workers, save a checkpoint in `.planning/ledger/`, and schedule resumption with `schedule` after `quota_resets`. *(Helium tiers share one quota pool — switching tiers does not bypass exhaustion.)*
 
 ---
 
-## 🕸️ Native `/swarm` Orchestration
-
-When work spans multiple files or specialties, Hyper-Cortex orchestrates **Antigravity Native `/swarm`** (and `invoke_subagent` for single-target tasks) with strict anti-collision engineering:
+## 🧭 Planning, Research & Project Memory
 
 <div align="center">
 
-![Hyper-Cortex v6.0 Native Swarm Mesh](assets/images/hypercortex_v6_swarm_mesh.png)
+![Minimalist architectural planning room](assets/images/hc_v6_env_planning.jpeg)
 
 </div>
 
-- **Disjoint File Ownership:** No two workers ever own the same file ($\text{TargetFiles}(W_i) \cap \text{TargetFiles}(W_j) = \emptyset$).
-- **Isolated Workspaces (`workspace:"share"` / `"branch"`):** Parallel editors get their own working copies so builds and edits never collide; readers and verifiers stay lightweight on `workspace:"inherit"`.
-- **Lean Sizing & Warm Context (`fork`):** Typically **2–6 focused workers** (hard cap of 15/wave; partitioned into explicit channels if `> 8`). Workers start clean by default, or use `fork` when inheriting prior exploration saves costly re-reading.
-- **Independent Verification Ratio:** Every **2–4 author workers** are paired with **1 independent `@verifier`** that audits real files, compiler exit codes, and browser telemetry—authors can never self-approve.
-- **Zero-Noise Board Discipline:** `@mentions` act strictly as wakeup doorbells for the next peer (`author -> @verifier`). Workers sleep for free on `swarm_wait` instead of polling, and report `@coordinator [done] <summary>` only when finished or blocked.
-- **Filesystem Concurrency Safety:** Shared critical writes use `FsLockEngine` (`O_CREAT | O_EXCL`) and `DeterministicAtomicSwap` (`.tmp` staging + `fsync` + dual SHA-256 verification).
+A lightweight `.planning/` layout separates **live state**, **roadmap**, **decisions**, **research**, and **history** so every session resumes cleanly without stale state:
+
+| Path | Purpose |
+| :--- | :--- |
+| [`.planning/STATUS.md`](./.planning/STATUS.md) | 20–30 line live snapshot: current mode, next step, completed items, and blockers. |
+| [`.planning/ROADMAP.md`](./.planning/ROADMAP.md) | Priority queue with 4 blocks: *Now (max 1–2)*, *Next*, *Parking Lot*, *Done / Discarded*. |
+| [`.planning/DECISIONS.md`](./.planning/DECISIONS.md) | Short decision log (*Context → Decision → Reason → Discarded*) to avoid relitigating choices. |
+| [`.planning/project_neural_map.json`](./.planning/project_neural_map.json) & [`PROJECT_NEURAL_MAP.md`](./.planning/PROJECT_NEURAL_MAP.md) | Machine + human architecture map (topology, public contracts, dependency graph, ADRs, traps). |
+| [`.planning/investigations/INDEX.md`](./.planning/investigations/INDEX.md) | Catalog of all `inv_*.md` reports (1-line summary + status) to reuse prior research first. |
+| [`.planning/templates/`](./.planning/templates/) | Ready-to-use templates: [`research_template.md`](./.planning/templates/research_template.md), [`spec_template.md`](./.planning/templates/spec_template.md), [`swarm_org_template.md`](./.planning/templates/swarm_org_template.md). |
+| `.planning/archive/YYYY-MM-DD_<slug>/` | Closed mission artifacts archived out of the active workspace. |
+
+### Definition of Done by Scale
+- **Quick (bugfix / doc / config):** file updated + check/lint passes + clean diff.
+- **Feature:** code + test + `PROJECT_NEURAL_MAP.md` refreshed + `@verifier` (`Gemini Helium (XHigh)`).
+- **Architectural:** `CONTRACT_STABLE` interfaces + `workspace:"share"` + Gauntlet (`Gemini Neon (Medium)`) + git backup before and after.
 
 ---
 
-## ⚡ Smart Model Routing & The ≤10% Quota Brake
+## 🕸️ Lane-Based `/swarm` Orchestration
 
-Hyper-Cortex v6.0 routes intelligence automatically across three canonical Gemini tiers—**never asking you to manually toggle thinking levels**:
+<div align="center">
 
-| Tier | Model ID | Assigned Role |
+![Symmetrical studio hall with parallel workstation lanes](assets/images/hc_v6_env_swarm.jpeg)
+
+</div>
+
+Instead of deep 5-layer corporate trees that lose context in repeated summaries, Hyper-Cortex uses **flat lane-based specialization** (full template in [`swarm_org_template.md`](./.planning/templates/swarm_org_template.md)):
+
+- **1-Layer (single file / quick fix):** one end-to-end agent reads, edits, and validates — zero `/swarm` overhead.
+- **2-Layer Default (2–6 workers):** **Director** (`Gemini Neon (Medium)`) → parallel **Specialist Lanes** (`Helium`, disjoint `FileSet`, `workspace:"share"`) + **`@verifier`** (`Gemini Helium (XHigh)`, read-only, 1 per 2–4 authors) + optional **`monitor`** (`Gemini Helium (Low)`).
+- **3-Layer Large Systems (8–15 workers):** adds an **Area Lead** (`Gemini Helium (XHigh)`) per channel (`[channel:backend]`, `[channel:ui]`, `[channel:qa]`) only when a domain has 3+ specialists.
+- **Board Hygiene:** `@mentions` wake only the next peer (`author → @verifier`); `@coordinator` is pinged only on `[done]` or real blockers.
+
+---
+
+## 🔄 Lifecycle Hooks & Autonomous RSI
+
+<div align="center">
+
+![Quiet timber and concrete craft workshop overlooking a reflection garden](assets/images/hc_v6_env_rsi.jpeg)
+
+</div>
+
+Hyper-Cortex enforces key guardrails outside the model via [`hooks.json`](./hooks.json) and feeds real friction back into a **3-layer autonomous improvement loop**:
+
+### Installed Lifecycle Hooks (`hooks.json`)
+| Hook | Event | Script | Behavior |
+| :--- | :--- | :--- | :--- |
+| **`git-safety-gate`** | `PreToolUse` (`run_command`) | [`scripts/hook_guard.py`](./scripts/hook_guard.py) | Prompts confirmation (`"decision": "ask"`) before `git push --force`/`-f` (allows `--force-with-lease`) or `git commit --no-verify`. |
+| **`rsi-friction-collector`** | `PostToolUse` (`run_command`) | [`scripts/rsi_collector.py`](./scripts/rsi_collector.py) | Silently ignores successful commands; logs failed commands to `.planning/post_mortem/friction_log.jsonl` with normalized error signatures. |
+
+### 3-Layer RSI Autonomy
+1. **Layer 0 — Sensor (100% autonomous):** `rsi_collector.py` records real failures and opens a draft in [`.planning/rsi/candidates/`](./.planning/rsi/candidates/README.md) once the same normalized signature recurs **`>= 2` times**.
+2. **Layer 1 — Project Pole (autonomous with verification):** repo-specific patterns update `<repo>/.agents/rules/` or `.agents/skills/` (max 1 patch/session, validated by `code-verifier`, never weakening Layer 0).
+3. **Layer 2 — Global Pole (propose → human approve):** changes to `rules/AGENTS.md`, `skills/*/SKILL.md`, or `hooks.json` wait for explicit user approval — preventing silent rule drift or reward-hacking shortcuts.
+
+---
+
+## 👥 Reusable Agents (`agents/`)
+
+Ready-to-reference role specs stored in [`agents/`](./agents/) keep delegation crisp and consistent:
+
+| Agent | Recommended Model | Responsibility |
 | :--- | :--- | :--- |
-| **Standard Operational** | `gemini-helium-high` (**Helium High**) | Regular coordination, Direct Mode tasks, standard `/swarm` workers, well-specified implementation. |
-| **Strong & Fast** | `gemini-helium-xhigh` (**Helium XHigh**) | High-speed parallel synthesis, heavy multi-file coding, dense refactors with clear contracts. |
-| **Strong & Deep Reasoning** | `gemini-4-neon-high` (**Gemini 4 Neon High**) | Deep GoT/DAS architecture, `@verifier` / Red Team Gauntlet audits, complex root-cause debugging. |
-
-### The ≤10% Quota Brake + Auto-Schedule Resumption
-Before launching new waves or heavy operations, agents check `swarm{action:"models"}` and system `[quota]` alerts. If remaining Gemini quota hits **$\le 10\%$**:
-
-1. **Immediate Halt:** No new `/swarm` waves, subagents, or heavy builds are spawned (only in-flight atomic file writes finish cleanly).
-2. **Disk Checkpoint:** Full mission state (goal, completed files, active/pending workers, exact next step, and `quota_resets` timestamp) is saved to `.planning/ledger/quota_checkpoint_<timestamp>.json`.
-3. **Automatic `schedule` Timer:** The agent schedules a one-shot wake-up via Antigravity's `schedule` tool right after `quota_resets` with a self-contained resumption prompt—so long builds pause gracefully and pick up right where they left off instead of locking your models.
+| [`agents/refiner.md`](./agents/refiner.md) | `Gemini Helium (Medium)` / `Neon (Medium)` | Reads `STATUS.md`, `ROADMAP.md`, `DECISIONS.md`, and `investigations/INDEX.md`; routes **`Research first` / `Plan first` / `Execute now`**. |
+| [`agents/code-verifier.md`](./agents/code-verifier.md) | `Gemini Helium (XHigh)` | Independent read-only auditor: reads diffs, runs native compilers/tests, checks stubs/secrets/console, returns `[APPROVED]` or `[HARD REJECT]`. |
+| [`agents/research-scout.md`](./agents/research-scout.md) | `Gemini Helium (Low)` / `Medium` | Fast read-only fact gathering anchored strictly to `<file>:<line>`. |
 
 ---
 
-## 🧬 Dual-Pole Self-Improvement & Project Neural Map
+## 🧰 The 14-Skill Mesh
 
-Hyper-Cortex v6.0 gets sharper every time you use it—without turning your global setup into a messy junk drawer of project-specific hacks.
+Skills load **on demand** via progressive disclosure (metadata always visible, full playbook read only when triggered).
 
-<div align="center">
+### Governance, Reasoning & Swarm (5)
+| Skill | Scope |
+| :--- | :--- |
+| [`universal_prompt_refiner`](./skills/universal_prompt_refiner/SKILL.md) | Ingestion gate, 8-axis signature, Direct vs. Architectural classification, `.planning/refiner_seal.json`. |
+| [`adaptive_token_governance`](./skills/adaptive_token_governance/SKILL.md) | Cost-complexity routing, `Neon Medium` + `Helium Low/Medium/XHigh` matrix, drawdown breakers, $\le 10\%$ Quota Brake. |
+| [`dynamic_thought_router`](./skills/dynamic_thought_router/SKILL.md) | Dynamic selection between **LCS**, **ToT ($A^*$)**, **GoT**, and **DAS ($K \le 3$)**. |
+| [`fractal_thought_graph`](./skills/fractal_thought_graph/SKILL.md) | Project Neural Map maintenance and 3–7 node Lean Modular Graphs in `.planning/nodes/`. |
+| [`swarm_orchestration`](./skills/swarm_orchestration/SKILL.md) | Native `/swarm` & `invoke_subagent`, `synaptic_bus.json`, 5-phase contracts, SCDA, and `FsLockEngine`. |
 
-![Hyper-Cortex v6.0 Dual-Pole Self-Improvement](assets/images/hypercortex_v6_self_evolution.png)
+### Engineering, Craft & QA (5)
+| Skill | Scope |
+| :--- | :--- |
+| [`hardened_clean_architecture`](./skills/hardened_clean_architecture/SKILL.md) | Lean core (51 lines) + [`references/implementations.md`](./skills/hardened_clean_architecture/references/implementations.md): `Result<T,E>`, `DeterministicAtomicSwap`, `FsLockEngine`, zero-stub code. |
+| [`modern_ui_craft`](./skills/modern_ui_craft/SKILL.md) | Lean core (35 lines) + [`references/components-and-prompts.md`](./skills/modern_ui_craft/references/components-and-prompts.md): 120Hz spring physics, GPU-only motion, 8-variable `image-generator` prompts. |
+| [`tactile_audio_sfx`](./skills/tactile_audio_sfx/SKILL.md) | Lean core (39 lines) + [`references/spatial-sound-manager.md`](./skills/tactile_audio_sfx/references/spatial-sound-manager.md): real CC0 Foley via [`scripts/sfx_tool.py`](./scripts/sfx_tool.py), LUFS normalization, 3D HRTF. |
+| [`browser_visual_reasoning`](./skills/browser_visual_reasoning/SKILL.md) | Live Chrome verification via `browser-mcp` (`perceptual_audit.js`, `CLS=0`, `INP<=16ms`, zero console/404 errors). |
+| [`forensic_adversarial_auditor`](./skills/forensic_adversarial_auditor/SKILL.md) | Independent Red Team Judge, 5-pass Sovereign Gauntlet (G-0..G-4), CAFE premise fuzzing, disk/compiler proof. |
 
-</div>
-
-### 1. Strict Dual-Pole Isolation
-- **Global Pole (`rules/`, `skills/`, `~/.gemini/`):** Evolves universal reasoning, orchestration, UI/audio craft, and cross-project recovery whenever `autonomous_rsi_engine` detects recurring friction or tool misuse. Protected by the **Anti-Dumbing Down Invariant** (changes can only maintain or raise rigor—never weaken Layer 0 safety).
-- **Project Pole (`<repo_root>/.agents/rules/` & `.agents/skills/`):** When entering a new or unfamiliar repo, `spoke_rule_factory` inspects its manifests, lockfiles, compilers, and runtime budgets to generate local rules and project skills (tracked by `.agents/spoke_manifest.json`). Stack quirks (Rust, Next.js, C++, Lua, etc.) stay **100% quarantined** inside that repo.
-
-### 2. Project Neural Map (Anti-Amnesia)
-Every active repository maintains **`.planning/project_neural_map.json`** and **`.planning/PROJECT_NEURAL_MAP.md`**, tracking:
-- Module topology & ownership boundaries
-- Public API & type contracts
-- Dependency graph & Architecture Decision Records (ADRs)
-- Solved bugs & local anti-pattern registry
-
-Agents read the Neural Map before editing and refresh it after structural changes—eliminating "context reset amnesia" across sessions.
+### OS Ops, Repo Grounding, GitHub & Evolution (4)
+| Skill | Scope |
+| :--- | :--- |
+| [`autonomous_computer_use`](./skills/autonomous_computer_use/SKILL.md) | Closed-loop OODA shell ops and OS self-healing (`EADDRINUSE`, zombie PIDs, Windows `EBUSY`/`EPERM`, `.git/*.lock`). |
+| [`spoke_rule_factory`](./skills/spoke_rule_factory/SKILL.md) | Onboarding unfamiliar repos with isolated `<repo_root>/.agents/rules/`, `.agents/skills/`, and `spoke_manifest.json`. |
+| [`autonomous_rsi_engine`](./skills/autonomous_rsi_engine/SKILL.md) | Dual-Pole friction post-mortems, deduplication, monotonic safety checks, and rollback criteria. |
+| [`github_sovereign_workflow`](./skills/github_sovereign_workflow/SKILL.md) | Pre-flight backup snapshots, secret/`.gitignore`/binary hygiene, Conventional Commits, safe `git push`. |
 
 ---
 
-## 🎨 Titan Craft, Real Browser QA & Safe GitHub Delivery
+## 📜 Rules Layout (`rules/`)
 
-- **Titan-Grade Interfaces ([`modern_ui_craft`](./skills/modern_ui_craft/SKILL.md)):** Enforces 120Hz/ProMotion 2nd-order spring physics ($\zeta \in [0.72, 0.86]$), GPU-only `transform`/`opacity` animations, `CLS = 0.000`, `INP <= 16ms`, and optical 8-variable image generation prompts—zero generic placeholders.
-- **Physical Acoustic Audio ([`tactile_audio_sfx`](./skills/tactile_audio_sfx/SKILL.md)):** Bans synthetic `OscillatorNode` bleeps; fetches and slices real CC0 acoustic Foley via [`scripts/sfx_tool.py`](./scripts/sfx_tool.py) with EBU R128 LUFS normalization (`-16` UI / `-14` critical), sub-5ms anti-click envelopes, and 3D HRTF `PannerNode` spatialization.
-- **Real Chrome Verification ([`browser_visual_reasoning`](./skills/browser_visual_reasoning/SKILL.md)):** Uses `browser-mcp` (`@agent360/browser-mcp` in [`mcp_config.json`](./mcp_config.json)) to inject `perceptual_audit.js`, inspect multi-viewport rendering, measure frame drops, and require **zero console errors or 404s**.
-- **GitHub Sovereign Workflow ([`github_sovereign_workflow`](./skills/github_sovereign_workflow/SKILL.md)):** Enforces **pre-flight backup commits** before risky refactors, rule/schema overhauls, destructive git ops, or parallel swarm waves—and finishes validated work with a secret/`.gitignore`/large-binary hygiene gate followed by `git add .` → Conventional `git commit` → upstream-verified `git push`.
-
----
-
-## 🧰 The 14-Skill Cognitive Mesh
-
-Hyper-Cortex v6.0 loads skills **autonomously** from the Skill Auto-Trigger Routing Table in [`rules/rule3.md`](./rules/rule3.md)—no magic slash commands required:
-
-### Governance, Reasoning & Swarm (5 Skills)
-| Skill | What It Owns |
-| :--- | :--- |
-| [`universal_prompt_refiner`](./skills/universal_prompt_refiner/SKILL.md) | Epoch 0 Ingestion Gate: 4-layer deconstruction, 8-axis $\Phi(P)$, 14-skill auto-activation, Direct vs. Architectural classification, `.planning/refiner_seal.json`. |
-| [`adaptive_token_governance`](./skills/adaptive_token_governance/SKILL.md) | 7D cost-complexity assessment, Helium/Neon model routing, Micro/Macro drawdown breakers, and the $\le 10\%$ Quota Brake + `schedule` resumption. |
-| [`dynamic_thought_router`](./skills/dynamic_thought_router/SKILL.md) | Runtime selection between **LCS**, **ToT ($A^*$ pruning $f(n) \ge 0.75$)**, **GoT (multilinear fusion)**, and **DAS ($K \le 3$ tripwire)** persisted to `.planning/thought_graph.json`. |
-| [`fractal_thought_graph`](./skills/fractal_thought_graph/SKILL.md) | Project Neural Map (`project_neural_map.json` + `PROJECT_NEURAL_MAP.md`), 3–7 node Lean Modular Graphs in `.planning/nodes/`, and dispatch matrices. |
-| [`swarm_orchestration`](./skills/swarm_orchestration/SKILL.md) | Native `/swarm` & `invoke_subagent` orchestration, `synaptic_bus.json`, 5-phase contracts, SCDA, `FsLockEngine`, and End-to-End Artificers. |
-
-### Engineering, Craft & Runtime QA (5 Skills)
-| Skill | What It Owns |
-| :--- | :--- |
-| [`hardened_clean_architecture`](./skills/hardened_clean_architecture/SKILL.md) | Decoupled `core/use_cases/adapters`, `Result<T,E>` / `Option<T>`, `DeterministicAtomicSwap`, `FsLockEngine`, full-jitter polling, zero-stub production code. |
-| [`modern_ui_craft`](./skills/modern_ui_craft/SKILL.md) | 120Hz 2nd-order spring kinematics, GPU compositor isolation, 8-variable `generate_image` photography, machined UI micro-renders, `CLS = 0` / `INP <= 16ms`. |
-| [`tactile_audio_sfx`](./skills/tactile_audio_sfx/SKILL.md) | Real CC0 acoustic Foley via `scripts/sfx_tool.py`, EBU R128 LUFS normalization, SFM anti-fraud checks, 20Hz DC blocker, 3D HRTF `PannerNode`. |
-| [`browser_visual_reasoning`](./skills/browser_visual_reasoning/SKILL.md) | Live Chrome verification via `browser-mcp`, `perceptual_audit.js` telemetry, multi-viewport checks, zero console errors / 404 assets. |
-| [`forensic_adversarial_auditor`](./skills/forensic_adversarial_auditor/SKILL.md) | Independent Red Team Judge running the 5-pass Sovereign Gauntlet (G-0..G-4), CAFE premise fuzzing, physical disk/compiler proof, and `[HARD REJECT]` vetoes. |
-
-### OS Ops, Repo Grounding, GitHub & Self-Evolution (4 Skills)
-| Skill | What It Owns |
-| :--- | :--- |
-| [`autonomous_computer_use`](./skills/autonomous_computer_use/SKILL.md) | Closed-loop OODA shell execution and deterministic OS self-healing (port `EADDRINUSE`, zombie PIDs, Windows `EBUSY`/`EPERM` locks, corrupted caches, `.git/*.lock`). |
-| [`spoke_rule_factory`](./skills/spoke_rule_factory/SKILL.md) | Onboarding unfamiliar repos, 7D signature extraction, compiling isolated `.agents/rules/`, `.agents/skills/`, and `.agents/spoke_manifest.json` + Neural Map sync. |
-| [`autonomous_rsi_engine`](./skills/autonomous_rsi_engine/SKILL.md) | Post-mortem friction analysis and Dual-Pole skill/rule evolution with search-before-create deduplication and monotonic safety invariants. |
-| [`github_sovereign_workflow`](./skills/github_sovereign_workflow/SKILL.md) | Pre-flight backup snapshots before risky/swarm work, secret/`.gitignore`/binary hygiene gates, Conventional Commits, safe `git push`, and branch recovery. |
-
----
-
-## 📜 The 4-File Constitutional Core (`rules/`)
-
-The `rules/` directory stays intentionally compact, high-signal, and completely non-duplicated against `skills/`:
-
-| File | Responsibility |
-| :--- | :--- |
-| [`rules/AGENTS.md`](./rules/AGENTS.md) | **Core Constitution:** Fidelity Triad, first-principles causality (zero academic cosplay), SSOT split, Direct vs. Architectural lifecycle, Dual-Pole Autonomy, and Layer 0 invariants. |
-| [`rules/rule1.md`](./rules/rule1.md) | **Swarm & Concurrency:** `/swarm` vs. `invoke_subagent`, lean sizing, disjoint files, `workspace:"share"`, `fork`, 1:2–4 verifier ratio, `>8` channels, 5-phase contracts, OODA & locks. |
-| [`rules/rule2.md`](./rules/rule2.md) | **Reasoning, Models & Quota Brake:** Calibrated $\varepsilon_t$, Micro/Macro drawdown breakers, LCS/ToT/GoT/DAS, Helium High/XHigh & Gemini 4 Neon High routing, $\le 10\%$ Quota Brake + `schedule` resume. |
-| [`rules/rule3.md`](./rules/rule3.md) | **Skill Mesh, Project Grounding & GitHub Backup:** 14-skill Auto-Trigger Routing Table, Project Neural Map & `.agents/` standards, and GitHub Sovereign Backup rules. |
+| File | Loading | Purpose |
+| :--- | :--- | :--- |
+| [`rules/AGENTS.md`](./rules/AGENTS.md) | **Always-on** (loaded by Antigravity on every turn) | Core constitution, lifecycle, Dual-Pole autonomy, Layer 0 invariants, model routing, Quota Brake, `/swarm` rules, 14-skill routing table, `STATUS.md`, Definition of Done, and GitHub backup rules. |
+| [`rules/rule1.md`](./rules/rule1.md) | On-demand reference | Expanded `/swarm` concurrency, workspace isolation, and 5-phase contract specs. |
+| [`rules/rule2.md`](./rules/rule2.md) | On-demand reference | Expanded epistemic uncertainty ($\varepsilon_t$), reasoning topologies, model matrix, and Quota Brake. |
+| [`rules/rule3.md`](./rules/rule3.md) | On-demand reference | Expanded 14-skill routing table, Neural Map / `.agents/` standards, and GitHub Sovereign Backup. |
 
 ---
 
 ## ⚙️ Quick Start
 
-### Option 1: Install as a Google Antigravity Plugin (Recommended)
-
-Clone directly into your Antigravity plugins directory:
-
-**macOS / Linux:**
-```bash
-git clone https://github.com/JokerQubit/AGI-Antigravity-skills-concept.git ~/.gemini/config/plugins/agi-research
-```
+Clone directly into your Google Antigravity plugins folder:
 
 **Windows (PowerShell):**
 ```powershell
 git clone https://github.com/JokerQubit/AGI-Antigravity-skills-concept.git "$env:USERPROFILE\.gemini\config\plugins\agi-research"
 ```
 
-Open **Google Antigravity**. The plugin loads automatically via [`plugin.json`](./plugin.json) (including `browser-mcp` support configured in [`mcp_config.json`](./mcp_config.json)).
+**macOS / Linux:**
+```bash
+git clone https://github.com/JokerQubit/AGI-Antigravity-skills-concept.git ~/.gemini/config/plugins/agi-research
+```
 
-### Option 2: Try These First Prompts
-Once installed, ask Antigravity naturally—skills and routing trigger automatically:
-- *"Map this repository into a Project Neural Map and generate isolated `.agents/rules/` for our stack."*
-- *"Refactor our auth & persistence layer with Clean Architecture, spin up a `/swarm` with an independent verifier, and back up before starting."*
-- *"Build a 120Hz interactive dashboard with tactile SFX and verify zero console errors in Chrome."*
+Open **Google Antigravity**. The plugin loads automatically from [`plugin.json`](./plugin.json), with `rules/AGENTS.md` always active and [`hooks.json`](./hooks.json) protecting git commands and logging recurring tool friction.
 
----
+> **Note on `browser-mcp`:** [`mcp_config.json`](./mcp_config.json) ships empty (`"mcpServers": {}`) so it does not duplicate a globally configured `browser-mcp`. If you don't already have `browser-mcp` installed globally, add `@agent360/browser-mcp@latest` there.
 
-## ❓ FAQ
-
-<details>
-<summary><b>Will Hyper-Cortex slow down tiny bugfixes with heavy planning?</b></summary>
-No. Tasks classified as <b>Direct Mode</b> create <b>0 graph nodes</b> on disk and go straight to a single End-to-End Artificer using Linear Causal Stream (LCS) on Helium High. Heavy multi-agent graphs only activate for genuine architectural work.
-</details>
-
-<details>
-<summary><b>Does project-specific learning leak into my other repositories?</b></summary>
-Never. Stack conventions, local frameworks, and repo quirks are written exclusively to <code>&lt;repo_root&gt;/.agents/rules/</code> and <code>.agents/skills/</code> (the <b>Project Pole</b>). The <b>Global Pole</b> only absorbs universal, cross-project engineering improvements.
-</details>
-
-<details>
-<summary><b>What happens if my Gemini quota drops below 10% during a big <code>/swarm</code> run?</b></summary>
-Hyper-Cortex triggers the <b>Quota Brake</b>: it immediately stops spawning new waves, saves a structured checkpoint in <code>.planning/ledger/</code>, reads <code>quota_resets</code>, and uses the <code>schedule</code> tool to automatically resume work after reset—preventing hard model lockouts and lost state.
-</details>
-
-<details>
-<summary><b>Do I need to manually switch models or thinking modes?</b></summary>
-No. Hyper-Cortex v6.0 routes tasks autonomously across <code>gemini-helium-high</code>, <code>gemini-helium-xhigh</code>, and <code>gemini-4-neon-high</code> via swarm and subagent configuration.
-</details>
+### Helpful Slash Commands
+- **`/plan`** — align on scope and milestones before multi-file edits.
+- **`/goal`** — run longer missions thoroughly until all checks pass.
+- **`/schedule`** — set recurring reviews (e.g., pruning stale rules/investigations) or post-quota wakeups.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! To add a skill improvement or bugfix:
-1. Fork the repository and create a feature branch (`git checkout -b feat/your-improvement`).
-2. Keep `rules/` concise (invariants & triggers only) and put detailed procedures in `skills/*/SKILL.md`.
-3. Verify all links, images, and YAML frontmatter, then open a Pull Request.
+1. Fork the repo and create a branch (`git checkout -b feat/your-improvement`).
+2. Keep `rules/AGENTS.md` compact and move detailed code samples into `skills/<name>/references/`.
+3. Verify JSON manifests (`plugin.json`, `mcp_config.json`, `hooks.json`), relative markdown links, and `scripts/` syntax before opening a Pull Request.
 
 <div align="center">
-<sub>Built with Hyper-Cortex v6.0 for Google Antigravity • OmniCognition Labs</sub>
+<sub>Hyper-Cortex v6.0 • Google Antigravity Plugin • OmniCognition Labs</sub>
 </div>

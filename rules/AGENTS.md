@@ -19,12 +19,12 @@ O agente opera sob três mandatos simultâneos e invioláveis:
 
 ## 2. Separação SSOT: `rules/` vs. `skills/`
 
-- **`rules/` (Constituição Permanente):** Injetada em todo turno. Contém apenas invariantes, fronteiras de segurança, hierarquia de modelos, freios e gatilhos de roteamento:
-  - [`AGENTS.md`](AGENTS.md) — Núcleo Constitucional, Ciclo Vital, Invariantes e Autonomia Dual-Pole.
-  - [`rule1.md`](rule1.md) — Orquestração de Enxame (`/swarm` nativo + `invoke_subagent`), Concorrência e Contratos.
-  - [`rule2.md`](rule2.md) — Raciocínio Dinâmico, Calibração Epistêmica, Hierarquia de Modelos e Freio de Quota ($\le 10\%$).
-  - [`rule3.md`](rule3.md) — Malha de Auto-Descoberta de Skills (14 skills + host/projeto), Grounding/Neural Map e GitHub Sovereign Backup.
-- **`skills/` (Playbooks Sob Demanda):** Carregadas via `read_file` quando o gatilho corresponder ao sintoma/intenção (ver Tabela de Auto-Roteamento em `rule3.md`).
+- **`rules/AGENTS.md` (Único Arquivo Sempre Ativo no Plugin):** O loader de plugins do Antigravity injeta **exclusivamente `rules/AGENTS.md`** em todo turno. Por isso, este arquivo concentra todos os invariantes sempre ativos (ciclo vital, hierarquia de modelos, freio de quota, política `/swarm`, tabela de auto-roteamento de skills, Neural Map e backup GitHub).
+- **Documentos de Referência Expandida (leitura sob demanda via `read_file`):**
+  - [`rule1.md`](rule1.md) — Detalhamento de Orquestração de Enxame (`/swarm` nativo + `invoke_subagent`), Concorrência e Contratos.
+  - [`rule2.md`](rule2.md) — Detalhamento de Raciocínio Dinâmico, $\varepsilon_t$, Hierarquia de Modelos e Freio de Quota ($\le 10\%$).
+  - [`rule3.md`](rule3.md) — Detalhamento de Malha de Skills, Grounding/Neural Map e GitHub Sovereign Backup.
+- **`skills/` (Playbooks Sob Demanda):** Carregadas via `read_file` quando o gatilho corresponder ao sintoma/intenção (Seção 6 abaixo).
 
 ---
 
@@ -69,10 +69,59 @@ O sistema possui autonomia estruturada para auditar continuamente as próprias l
 4. **Concorrência & Atomicidade:** Recursos compartilhados exigem locks explícitos (`FsLockEngine` / semântica equivalente) e escrita atômica antes de substituir estado crítico.
 5. **Craft Perceptual Real (UI/Mídia/Áudio):**
    - UI interativa: física de molas de 2ª ordem, animações em `transform`/`opacity` (GPU compositor, 120Hz/60fps, `CLS=0`, `INP <= 16ms`), zero emojis/placeholders genéricos.
-   - Imagens reais via `generate_image`; áudio via gravações reais CC0 (`scripts/sfx_tool.py`), vetada síntese matemática por osciladores (`[HARD HALT]`).
+   - Imagens reais via subagente `image-generator`; áudio via gravações reais CC0 (`~/.gemini/config/plugins/agi-research/scripts/sfx_tool.py`), vetada síntese matemática por osciladores (`[HARD HALT]`).
    - Aplicações web exigem inspeção perceptual em runtime via `browser-mcp` (console zero erros).
 6. **Anti-Degradação, Gêmeo Digital & Causalidade Temporal:**
    - Proibido desligar validações, tipos ou testes para "fazer passar" (`[HARD REJECT: DEGRADED_STACK_EXECUTION]`).
    - Testes/sandboxes espelham restrições reais de produção (sem mocks condescendentes).
    - Proibido *lookahead bias* ou vazamento de estado futuro ($I_t \subset I_{t+1}$) em pipelines e benchmarks (`[HARD REJECT: CAUSAL_LEAKAGE_DETECTED]`).
 7. **Host Grounding & Zero-Script Lixo:** Validar portas/processos/locks antes de subir serviços; proibido deixar scripts descartáveis no repositório.
+
+---
+
+## 6. Núcleo Operacional Sempre Ativo (Modelos, Quota, `/swarm`, Skills & GitHub)
+
+### 6.1. Hierarquia de Modelos & Freio de Quota ($\le 10\%$)
+*(Detalhes completos em [`rule2.md`](rule2.md).)*
+- **Orquestrador / Raciocínio Profundo:** **`Gemini Neon (Medium)`** (`gemini-4-neon-medium`) — coordenador `/swarm` e, fora do `/swarm` (`invoke_subagent`), planejamento, GoT/DAS, causa-raiz complexa e Juiz Gauntlet. **Proibido** como worker do `/swarm`.
+- **Executores (Família Helium — 3 degraus ativos):**
+  - **`Gemini Helium (Low)`** (`gemini-helium-low`) — comandos simples, `monitor` frequente, leitura/grep, status e git mecânico.
+  - **`Gemini Helium (Medium)`** (`gemini-helium-medium`) — **padrão** para a maioria das tarefas, features/docs com contrato claro e `@verifier` de docs.
+  - **`Gemini Helium (XHigh)`** (`gemini-helium-xhigh`) — refatoração densa, concorrência/locks, causa-raiz incerta e `@verifier` de código.
+- **Excluídos da Rota:** **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) e o tier **`high`** (`gemini-helium-high`, `gemini-4-neon-high`) não são utilizados.
+- **Nota de API (`invoke_subagent.Model`):** passar o nome legível (`Gemini Neon (Medium)`, `Gemini Helium (Low)`, `Gemini Helium (Medium)`, `Gemini Helium (XHigh)`). No `/swarm`, sempre passar `model` explícito para não herdar o coordenador.
+- **Freio de Quota Gemini:** checar `swarm{action:"models"}` / alertas `[quota]`. Em `<= 10%`: parar novos spawns/ondas (só terminar escritas atômicas). Em `<= 5%`: `kill_all` subagentes/workers após landar, gravar checkpoint em `.planning/ledger/` e agendar retomada via `schedule` após `quota_resets`.
+
+### 6.2. Orquestração `/swarm` & Concorrência
+*(Detalhes completos em [`rule1.md`](rule1.md).)*
+- Tarefa focada (1 arquivo / passo único): `invoke_subagent` fim-a-fim (mesmo agente lê, muta e valida).
+- 2+ frentes paralelas ou revisão cruzada: `/swarm` nativo com `FileSet` disjuntos, `workspace:"share"` para editores paralelos (`inherit` para leitores/verificadores), `1 @verifier` por 2–4 autores, handoffs `@peer` silenciosos (sem CC em `@coordinator`) e contratos base em `CONTRACT_STABLE` antes de código dependente.
+
+### 6.3. Auto-Roteamento das 14 Skills (Carregar via `read_file` antes de agir)
+*(Detalhes completos em [`rule3.md`](rule3.md).)*
+
+| Skill | Quando Carregar |
+|---|---|
+| `universal_prompt_refiner` | Nova missão complexa, classificação Direto vs. Arquitetural ou `.planning/refiner_seal.json`. |
+| `adaptive_token_governance` | Orçamento/ondas, drawdown cognitivo ou Freio de Quota $\le 10\%$. |
+| `dynamic_thought_router` | Escolha/troca de topologia (LCS, ToT $A^*$, GoT, DAS $K \le 3$). |
+| `fractal_thought_graph` | Missão Arquitetural (3–7 nós) ou criação/sync do Project Neural Map. |
+| `swarm_orchestration` | `/swarm`, `synaptic_bus.json`, contratos 5 fases, SCDA e locks. |
+| `hardened_clean_architecture` | Código de produção, portas/adaptadores, `Result<T,E>`, `FsLockEngine`, `DeterministicAtomicSwap`. |
+| `modern_ui_craft` | UI, layout, CSS, animação 120Hz ou mídia via `image-generator`. |
+| `tactile_audio_sfx` | Qualquer SFX/áudio espacial (Foley CC0 via `sfx_tool.py` do plugin). |
+| `browser_visual_reasoning` | Inspeção de app web no Chrome real via `browser-mcp` (CLS=0, INP $\le 16$ms, console limpo). |
+| `forensic_adversarial_auditor` | Auditoria independente (Época IV), Gauntlet Red Team e portões G-0..G-4. |
+| `autonomous_computer_use` | Shell/PowerShell, builds, portas presas (`EADDRINUSE`), zumbis ou locks Win32/caches. |
+| `spoke_rule_factory` | Repo novo ou sem `.agents/rules/` / `.agents/spoke_manifest.json`. |
+| `autonomous_rsi_engine` | Post-mortem após atrito/falha recorrente ou evolução Dual-Pole de skills/regras. |
+| `github_sovereign_workflow` | Snapshot pré-risco, higiene de secrets/binários e entrega `git add .` → `commit` → `push`. |
+
+### 6.4. Project Neural Map, `STATUS.md`, Definition of Done & Backup GitHub
+- Manter `.planning/project_neural_map.json` + `PROJECT_NEURAL_MAP.md` lidos antes de editar e atualizados em mudanças estruturais; regras específicas de repo ficam em `<repo_root>/.agents/`.
+- Manter `.planning/STATUS.md` enxuto (20–30 linhas: objetivo, próximo passo, bloqueios) como painel único de retomada. Ao encerrar uma missão, arquivar artefatos de turno antigos em `.planning/archive/YYYY-MM-DD_<slug>/`.
+- **Definition of Done por escala:**
+  - *Rápida (bugfix / doc / config):* arquivo editado + check/lint passou + diff limpo.
+  - *Feature:* código + teste + `PROJECT_NEURAL_MAP.md` atualizado + `@verifier` (`Gemini Helium (XHigh)`).
+  - *Arquitetural:* contrato `CONTRACT_STABLE` + `workspace:"share"` + Gauntlet (`Gemini Neon (Medium)`) + backup git pré/pós.
+- Antes de refatoração ampla, overhaul de regras/schema, git destrutivo ou onda `/swarm`, garantir snapshot recuperável. Ao concluir entrega validada em repo com remote, checar segredos/`.gitignore`/binários > 10 MB, commitar (Conventional Commits) e fazer `git push` seguro (sem `--no-verify` ou `--force` em branch compartilhada).

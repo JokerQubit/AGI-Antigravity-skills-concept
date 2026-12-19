@@ -1,5 +1,7 @@
 # Rule 3: Malha de Skills, Grounding de Projeto & GitHub Sovereign Backup
 
+> *Referência expandida de [`AGENTS.md`](AGENTS.md) §6.3–6.4 (único arquivo carregado automaticamente pelo plugin).*
+
 Governa a auto-descoberta de skills, o padrão de contexto permanente de projeto (Spoke + Project Neural Map) e o protocolo obrigatório de backup e publicação segura no GitHub.
 
 ---
@@ -16,8 +18,8 @@ As skills não dependem de comando literal do usuário. Ao detectar o **intent o
 | [`fractal_thought_graph`](../skills/fractal_thought_graph/SKILL.md) | Missão Arquitetural (3–7 nós em `.planning/nodes/`) ou criação/atualização do Project Neural Map. |
 | [`swarm_orchestration`](../skills/swarm_orchestration/SKILL.md) | Coordenação de enxames, `.planning/synaptic_bus.json`, contratos 5 fases, SCDA e locks concorrentes. |
 | [`hardened_clean_architecture`](../skills/hardened_clean_architecture/SKILL.md) | Qualquer criação/refatoração de código de produção, portas/adaptadores, `Result<T,E>`, `FsLockEngine`, `DeterministicAtomicSwap`. |
-| [`modern_ui_craft`](../skills/modern_ui_craft/SKILL.md) | Qualquer interface visual, layout, CSS, animação, componente interativo ou geração de mídia via `generate_image`. |
-| [`tactile_audio_sfx`](../skills/tactile_audio_sfx/SKILL.md) | Qualquer feedback sonoro, SFX ou spatial audio (gravações reais CC0 via `scripts/sfx_tool.py`; veto a síntese). |
+| [`modern_ui_craft`](../skills/modern_ui_craft/SKILL.md) | Qualquer interface visual, layout, CSS, animação, componente interativo ou geração de mídia via subagente `image-generator`. |
+| [`tactile_audio_sfx`](../skills/tactile_audio_sfx/SKILL.md) | Qualquer feedback sonoro, SFX ou spatial audio (gravações reais CC0 via `~/.gemini/config/plugins/agi-research/scripts/sfx_tool.py`; veto a síntese). |
 | [`browser_visual_reasoning`](../skills/browser_visual_reasoning/SKILL.md) | Inspeção/validação de aplicação web no Chrome real via `browser-mcp` (120Hz, CLS=0, INP $\le 16$ms, console limpo). |
 | [`forensic_adversarial_auditor`](../skills/forensic_adversarial_auditor/SKILL.md) | Auditoria independente (Época IV), Gauntlet Red Team, verificação de portões G-0..G-4 e emissão de `[HARD REJECT]`. |
 | [`autonomous_computer_use`](../skills/autonomous_computer_use/SKILL.md) | Comandos shell/PowerShell, builds, servidores, portas presas (`EADDRINUSE`), processos zumbis ou locks Win32/caches. |

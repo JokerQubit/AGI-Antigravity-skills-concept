@@ -14,7 +14,7 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 
 - **Proibição da Auto-Auditoria:** Quem implementou ou coordenou a mutação não pode homologar o próprio trabalho. Despache obrigatoriamente um auditor independente em contexto limpo via `invoke_subagent` ou worker dedicado no `/swarm`.
 - **Modelo Recomendado (Hierarquia v6.0):**
-  - **Gauntlet Soberano (Portão G-4) & Análise Complexa:** **`gemini-4-neon-high`** (**Gemini 4 Neon High** — raciocínio profundo de alta precisão para Red Team, falsificação de premissas e auditoria arquitetural).
+  - **Gauntlet Soberano (Portão G-4) & Análise Complexa:** **`gemini-4-neon-medium`** (**Gemini 4 Neon Medium** — orquestração, planejamento, Red Team, falsificação de premissas e auditoria arquitetural).
   - **Portões Inline Rápidos (G-0 a G-3) / Fallback de Cota:** **`gemini-helium-xhigh`** (**Helium XHigh** — forte e rápido para checagens concorrentes).
 - **Trava de Cota (`<= 10%`) & Checkpoint:** Antes de despachar o subagente Juiz, verifique a cota restante (`swarm{action:"models"}` / alertas `[quota]`). Se a cota Gemini restante estiver **`<= 10%`**:
   1. **NÃO dispare** novas ondas de Gauntlet para evitar travar o modelo no meio da auditoria.
@@ -27,7 +27,7 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
     {
       "TypeName": "self",
       "Role": "Epistemic Red Team Lead / Adversarial Judge",
-      "Model": "gemini-4-neon-high",
+      "Model": "Gemini Neon (Medium)",
       "Prompt": "Audite a entrega no disco com ceticismo forense e contexto limpo. Verifique evidência física linha a linha via read_file, execute o compilador/linter/testes nativos do stack ($LASTEXITCODE === 0), audite ausência de stubs/placeholders/prompt bleed e, em entregas visuais, inspecione o Chrome real via browser-mcp (CLS=0.000, INP<=16ms, zero erros de console/404). Se qualquer critério falhar, emita [HARD REJECT: RESTART FRACTAL CYCLE] com evidência exata e vetores bloqueados."
     }
   ]
@@ -119,7 +119,7 @@ Principais códigos de rejeição imediata emitidos pela Mente Juíza:
 ```text
 [HARD REJECT: RESTART FRACTAL CYCLE]
 ================================================================================
-AUDITOR: Epistemic Red Team Lead (gemini-4-neon-high)
+AUDITOR: Epistemic Red Team Lead (gemini-4-neon-medium)
 PORTÃO / PASSADA: <G-0..G-4 | Passada 0..4>
 INFRAÇÃO: <NON_ACCEPTANCE_*>
 ARQUIVO / LINHAS: <path>:<lines>

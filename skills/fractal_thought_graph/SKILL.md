@@ -112,13 +112,13 @@ Todo repositório ativo mantém dois artefatos sincronizados: `.planning/project
 
 ## 3. Época I: Chief Ontologist (Modo Arquitetural) & Grafo Modular Denso (3–7 Nós)
 
-Em missões `ARCHITECTURAL`, o **Chief Ontologist** (`gemini-4-neon-high`) consome o `project_neural_map.json` e o `mission_dossier.md`, varre empiricamente o código existente e decompõe o sistema em **3 a 7 nós densos** (âncora em **5 nós**) cobrindo os **8 Eixos Ontológicos Nativos**:
+Em missões `ARCHITECTURAL`, o **Chief Ontologist** (`gemini-4-neon-medium`) consome o `project_neural_map.json` e o `mission_dossier.md`, varre empiricamente o código existente e decompõe o sistema em **3 a 7 nós densos** (âncora em **5 nós**) cobrindo os **8 Eixos Ontológicos Nativos**:
 1. *Domain Logic & Business Invariants* (`Result<T,E>`, máquinas de estado)
 2. *Data Contracts & Atomic Persistence* (schemas, WAL, `DeterministicAtomicSwap`)
 3. *Concurrency & Real-Time Synchronization* (`FsLockEngine`, filas lock-free, zero alocação em frame quente)
 4. *HCI, Gestures & Spring Kinematics* (molas 2ª ordem, 60fps/120Hz)
-5. *Specular Visuals & Photorealistic Micro-Assets* (`generate_image`, zero SVG genérico/emoji)
-6. *Physical Acoustic Foley & Micro-Audio* (`scripts/sfx_tool.py` CC0, Spatial HRTF)
+5. *Specular Visuals & Photorealistic Micro-Assets* (subagente `image-generator`, zero SVG genérico/emoji)
+6. *Physical Acoustic Foley & Micro-Audio* (`~/.gemini/config/plugins/agi-research/scripts/sfx_tool.py` CC0, Spatial HRTF)
 7. *Silent Failure Modes & Chaos Engineering* (desconexões, Win32 `EBUSY`, pressão de memória)
 8. *Forensic Telemetry & Auditable State Trails* (logs estruturados, zero erros de console)
 
@@ -139,7 +139,7 @@ Consolida `nodes[]` (com `id`, `axis`, `status: "SATURATED"`, `target_files[]`, 
 ## 4. Época II: Matriz Neural de Despacho (`implementation_plan.md`)
 
 Emitida antes da Época III com `RequestFeedback: true` para aprovação humana única (`"Proceed"`):
-1. **Matriz 1:1 Nó/Arquivo vs. Worker/Artífice:** `FileSet` estritamente disjuntos, modelo atribuído (`gemini-helium-high` / `gemini-helium-xhigh` / `gemini-4-neon-high`) e dependências.
+1. **Matriz 1:1 Nó/Arquivo vs. Worker/Artífice:** `FileSet` estritamente disjuntos, modelo atribuído (`gemini-helium-low` / `gemini-helium-medium` / `gemini-helium-xhigh` / `gemini-4-neon-medium`) e dependências.
 2. **Mapa de Contratos Sinápticos:** Todos os contratos estruturais em `CONTRACT_STABLE` (zero `DRAFT`/`VERIFYING` restantes).
 3. **Checklists Forenses Binários:** Critérios específicos por alvo (zero-stub, tipagem, stack completa Lei 51, digital twin Lei 52, causalidade Lei 53).
 4. **Sequenciamento de Handoffs & Backup Git:** Ordem das ondas, proporção de verificadores (1 verificador para 2–4 autores) e ponto de backup via `github_sovereign_workflow`.

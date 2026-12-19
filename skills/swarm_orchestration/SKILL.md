@@ -7,7 +7,7 @@ description: "Hyper-Cortex v6.0 Antigravity Swarm, Subagent & Synaptic Bus Orche
 
 Playbook operacional para coordenação de múltiplos agentes em **Antigravity Native `/swarm`**, **`invoke_subagent`** e **Barramento Sináptico Neural (`synaptic_bus.json` v6.0)**.
 
-> **SSOT & Cross-References:** Hierarquia de modelos (`gemini-helium-high`, `gemini-helium-xhigh`, `gemini-4-neon-high`), Work Shifts e Quota Brake $\le 10\%$ detalham-se em [`adaptive_token_governance`](../adaptive_token_governance/SKILL.md). Portão Época 0 e selo residem em [`universal_prompt_refiner`](../universal_prompt_refiner/SKILL.md). *Project Neural Map* e Grafo Modular (3–7 nós) residem em [`fractal_thought_graph`](../fractal_thought_graph/SKILL.md). Topologias LCS/ToT/GoT/DAS residem em [`dynamic_thought_router`](../dynamic_thought_router/SKILL.md).
+> **SSOT & Cross-References:** Hierarquia de modelos (`gemini-4-neon-medium` orquestrador/raciocínio; `gemini-helium-low` / `-medium` / `-xhigh` executores; sem `high` nem Carbon), Work Shifts e Quota Brake $\le 10\%$ detalham-se em [`adaptive_token_governance`](../adaptive_token_governance/SKILL.md). Portão Época 0 e selo residem em [`universal_prompt_refiner`](../universal_prompt_refiner/SKILL.md). *Project Neural Map* e Grafo Modular (3–7 nós) residem em [`fractal_thought_graph`](../fractal_thought_graph/SKILL.md). Topologias LCS/ToT/GoT/DAS residem em [`dynamic_thought_router`](../dynamic_thought_router/SKILL.md).
 
 ---
 
@@ -16,12 +16,12 @@ Playbook operacional para coordenação de múltiplos agentes em **Antigravity N
 ### 1.1. Quando Usar `/swarm` vs. `invoke_subagent`
 | Mecanismo | Quando Usar | Modelo Padrão |
 |---|---|---|
-| **Native `/swarm`** (`swarm`, `post_message`, `read_board`, `swarm_wait`) | Missões paralelas multi-frente, pipelines autor $\leftrightarrow$ verificador com feedback iterativo, ou tarefas longas com comunicação ponto-a-ponto no board. | **Somente família Helium** (`low` / `medium` / `high` / `xhigh`) roteada pela Matriz de Roteamento Inteligente ([`rule2.md`](../../rules/rule2.md) §3.1), sempre com `model` explícito no `add` (nunca omitir: herdaria o coordenador). **Proibido Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) como worker — Carbon é exclusivo do orquestrador. |
-| **`invoke_subagent`** | Delegação pontual e isolada (Época 0 Prompt Refiner, Artífice Autônomo Fim-a-Fim no Modo Direto, geração de imagem, consulta focada). | `gemini-helium-high` / `xhigh` / `neon-high` conforme criticidade. |
+| **Native `/swarm`** (`swarm`; dentro do `/swarm` ativo também `post_message`, `read_board`, `swarm_wait`) | Missões paralelas multi-frente, pipelines autor $\leftrightarrow$ verificador com feedback iterativo, ou tarefas longas com comunicação ponto-a-ponto no board. | **Coordenador:** `gemini-4-neon-medium`. **Workers:** somente família Helium (`low` / `medium` / `xhigh`; tier `high` fora da rota) roteada pela Matriz de Roteamento Inteligente ([`rule2.md`](../../rules/rule2.md) §3.1), sempre com `model` explícito no `add` (nunca omitir: herdaria o coordenador). **Carbon fora de uso.** |
+| **`invoke_subagent`** | Delegação pontual e isolada (Época 0 Prompt Refiner, Artífice Autônomo Fim-a-Fim no Modo Direto, geração de imagem, consulta focada). | `gemini-helium-low` / `medium` (padrão) / `xhigh` / `gemini-4-neon-medium` conforme criticidade. |
 
-> **Briefing com Tier:** Ao planejar o enxame, atribua o tier Helium por worker conforme a física da tarefa (ex: `docs` → `medium`, `feature` → `high`, `refactor-concorrência` → `xhigh`, `verifier` de código → `xhigh`, `monitor` → `low`). Escalone/desescalone com `swarm{action:"model"}` sem matar o worker.
+> **Briefing com Tier:** Ao planejar o enxame, atribua o tier Helium por worker conforme a física da tarefa (ex: `monitor` / comandos simples → `low`, maioria/`docs`/`feature` → `medium`, `refactor-concorrência`/`verifier` de código → `xhigh`). Escalone/desescalone com `swarm{action:"model"}` sem matar o worker (pulando `high`).
 >
-> **Quota:** Tiers Helium compartilham o mesmo pool; trocar de tier não contorna quota esgotada. Aplicar o Freio de Quota (§2) — nunca rebaixar workers para Carbon.
+> **Quota:** Tiers Helium compartilham o mesmo pool; trocar de tier não contorna quota esgotada. Aplicar o Freio de Quota (§2) — nunca cair para Carbon.
 
 ### 1.2. Regras de Ouro de Topologia e Comunicação no `/swarm`
 1. **Lean Sizing & Canais (> 8 Workers):** Mantenha o enxame enxuto (3–6 workers para a maioria das missões; teto de **15 por onda**). Acima de 8 workers simultâneos, organize por subgrupos/canais temáticos e ondas sincronizadas no `synaptic_bus.json` para evitar ruído no board.
@@ -114,7 +114,7 @@ Reprovações no Gauntlet, Verifier ou Peer Veto gravam `.planning/rejections/re
    - Workers de código usam `TypeName: "self"` (ou worker `/swarm` com ferramentas de escrita).
    - No Modo Direto, **o mesmo agente lê 100% do arquivo, diagnostica, muta no disco e valida (`$LASTEXITCODE === 0`)** — proibida a cisão investigador $\to$ codificador (`[HARD REJECT: FRAGMENTED_SUBAGENT_PIPELINE]`).
    - Proibido devolver código no chat sem gravar no disco (`[HARD REJECT: ADVISORY_CODE_DUMP]`) e proibido ao coordenador digitar código pelo worker (`[HARD HALT: PARENT_DIRECT_MUTATION_BREACH]`).
-4. **Handoff de Alta Fidelidade na Época I Arquitetural (Lei 42):** Quando pesquisas extensas gravam laudos em `.planning/investigations/inv_<id>.md`, o worker downstream recebe o caminho físico e lê 100% via `read_file`/`view_file` — proibido resumo pré-frontal com perda (*telefone sem fio*).
+4. **Handoff de Alta Fidelidade na Época I Arquitetural (Lei 42):** Quando pesquisas extensas gravam laudos em `.planning/investigations/inv_<id>.md`, o worker downstream recebe o caminho físico e lê 100% via `read_file` — proibido resumo pré-frontal com perda (*telefone sem fio*).
 
 ---
 

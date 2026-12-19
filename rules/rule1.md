@@ -1,5 +1,7 @@
 # Rule 1: Orquestração de Enxame (`/swarm` & `invoke_subagent`) & Concorrência
 
+> *Referência expandida de [`AGENTS.md`](AGENTS.md) §6.2 (único arquivo carregado automaticamente pelo plugin).*
+
 Governa quando delegar, como dimensionar workers, isolamento de workspace, comunicação entre pares e integridade concorrente no disco. Procedimentos de barramento e lock residem em [`swarm_orchestration`](../skills/swarm_orchestration/SKILL.md) e [`autonomous_computer_use`](../skills/autonomous_computer_use/SKILL.md).
 
 ---
@@ -9,7 +11,7 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
 | Cenário | Mecanismo | Regra Operacional |
 |---|---|---|
 | Tarefa focada / 1 arquivo ou passo único | `invoke_subagent` (Artífice Fim-a-Fim) | Mesmo agente lê 100%, diagnostica, muta no disco e valida (`$LASTEXITCODE === 0`). Proibido cindir em subagente investigador + codificador no Modo Direto (`[HARD REJECT: FRAGMENTED_SUBAGENT_PIPELINE]`). |
-| 2+ frentes paralelas, múltiplos arquivos ou revisão cruzada | `/swarm` nativo (`swarm`, `post_message`, `read_board`, `swarm_wait`) | Dimensionamento enxuto ditado pela física da tarefa (tipicamente 2–6 workers; teto de 15 por onda). Zero workers redundantes ou ociosos. |
+| 2+ frentes paralelas, múltiplos arquivos ou revisão cruzada | `/swarm` nativo (`swarm`; dentro do `/swarm` ativo também `post_message`, `read_board`, `swarm_wait`) | Dimensionamento enxuto ditado pela física da tarefa (tipicamente 2–6 workers; teto de 15 por onda). Zero workers redundantes ou ociosos. |
 
 ---
 
@@ -35,9 +37,10 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
    - Proibido mensagens vazias de saudação ou confirmação ("olá", "entendido"); todo post carrega reivindicação, dúvida acionável ou resultado concreto.
 6. **Canais para Enxames Maiores (`> 8` Workers):**
    - Quando um enxame exceder **8 workers**, particionar a coordenação em canais/domínios explícitos (ex: prefixos `[channel:backend]`, `[channel:ui]`, `[channel:verify]` e fatiamento no `.planning/synaptic_bus.json`), evitando broadcasts `@all` desnecessários que acordam todo o enxame.
-7. **Política de Modelos no `/swarm` (Carbon Apenas como Orquestrador):**
-   - **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) é **proibido como worker do enxame**; uso permitido **exclusivamente** como orquestrador/coordenador.
-   - Todo worker do `/swarm` recebe `model` **explícito** da família Helium em `swarm{action:"add"}`, escolhido pela **Matriz de Roteamento Inteligente** (`rule2.md` §3.1). Nunca omitir `model` (omitir herda o modelo do coordenador, que pode ser Carbon).
+7. **Política de Modelos no `/swarm` (Orquestrador Neon Medium; Workers Helium):**
+   - **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) está **fora de uso** no plugin (nem orquestrador, nem worker, nem reserva).
+   - O orquestrador/coordenador do `/swarm` usa **Gemini 4 Neon Medium** (`gemini-4-neon-medium`); **proibido** spawná-lo como worker do enxame.
+   - Todo worker do `/swarm` recebe `model` **explícito** da família Helium (`low` / `medium` / `xhigh`; tier `high` fora da rota) em `swarm{action:"add"}`, escolhido pela **Matriz de Roteamento Inteligente** (`rule2.md` §3.1). Nunca omitir `model` (omitir herda o modelo do coordenador).
    - Quota esgotada não se resolve trocando de tier Helium (pool compartilhado): aplicar o Freio de Quota (`rule2.md` §4), nunca cair para Carbon.
 
 ---
