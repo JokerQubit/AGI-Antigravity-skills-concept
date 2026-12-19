@@ -15,7 +15,7 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 - **Proibição da Auto-Auditoria:** Quem implementou ou coordenou a mutação não pode homologar o próprio trabalho. Despache obrigatoriamente um auditor independente em contexto limpo via `invoke_subagent` ou worker dedicado no `/swarm`.
 - **Modelo Recomendado (Hierarquia v6.0):**
   - **Gauntlet Soberano (Portão G-4) & Análise Complexa:** **`gemini-4-neon-high`** (**Gemini 4 Neon High** — raciocínio profundo de alta precisão para Red Team, falsificação de premissas e auditoria arquitetural).
-  - **Portões Inline Rápidos (G-0 a G-3) / Fallback de Cota:** **`gemini-4-hydrogen-xhigh`** (**Hydrogen 4 XHigh** — forte e rápido para checagens concorrentes).
+  - **Portões Inline Rápidos (G-0 a G-3) / Fallback de Cota:** **`gemini-helium-xhigh`** (**Helium XHigh** — forte e rápido para checagens concorrentes).
 - **Trava de Cota (`<= 10%`) & Checkpoint:** Antes de despachar o subagente Juiz, verifique a cota restante (`swarm{action:"models"}` / alertas `[quota]`). Se a cota Gemini restante estiver **`<= 10%`**:
   1. **NÃO dispare** novas ondas de Gauntlet para evitar travar o modelo no meio da auditoria.
   2. Persista o estado da auditoria pendente, artefatos alvo e checklist em `.planning/ledger/`.

@@ -10,7 +10,7 @@ Manual operacional de interação motora e sensorial com o sistema operacional (
 
 > **Fronteiras & Delegação (SSOT):**
 > - **Git/GitHub (`git add .`, `commit`, `push`, backup pré-voo, `.gitignore`, segredos):** delegado integralmente à skill [`github_sovereign_workflow`](../github_sovereign_workflow/SKILL.md). Esta skill mantém apenas o **Playbook E** para reparo de travas físicas do SO (`.git/*.lock`).
-> - **Roteamento de Modelos:** Workers motores padrão operam em **Hydrogen 4 High** (`gemini-4-hydrogen-high`) ou **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`) para codificação paralela pesada.
+> - **Roteamento de Modelos:** Workers motores padrão operam em **Helium High** (`gemini-helium-high`) ou **Helium XHigh** (`gemini-helium-xhigh`) para codificação paralela pesada.
 
 ---
 

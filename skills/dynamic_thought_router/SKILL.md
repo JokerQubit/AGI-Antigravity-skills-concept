@@ -7,7 +7,7 @@ description: "Hyper-Cortex v6.0 Dynamic Reasoning Topology Router. Use when choo
 
 Motor de roteamento cognitivo dinâmico em tempo de execução. Seleciona matematicamente a topologia de raciocínio ótima para a física do problema — eliminando tanto a linearização cega de problemas combinatórios quanto a prolixidade artificial (*cosplay acadêmico*) em alterações determinísticas.
 
-> **SSOT & Cross-References:** O vetor $\mathbf{x} \in [0, 1]^7$ e a Hierarquia de Modelos (`gemini-4-hydrogen-high`, `gemini-4-hydrogen-xhigh`, `gemini-4-neon-high`) residem em [`adaptive_token_governance`](../adaptive_token_governance/SKILL.md). A persistência de nós modulares (3–7 nós) e do *Project Neural Map* reside em [`fractal_thought_graph`](../fractal_thought_graph/SKILL.md). A propagação de contratos fundidos para `synaptic_bus.json` reside em [`swarm_orchestration`](../swarm_orchestration/SKILL.md).
+> **SSOT & Cross-References:** O vetor $\mathbf{x} \in [0, 1]^7$ e a Hierarquia de Modelos (`gemini-helium-high`, `gemini-helium-xhigh`, `gemini-4-neon-high`) residem em [`adaptive_token_governance`](../adaptive_token_governance/SKILL.md). A persistência de nós modulares (3–7 nós) e do *Project Neural Map* reside em [`fractal_thought_graph`](../fractal_thought_graph/SKILL.md). A propagação de contratos fundidos para `synaptic_bus.json` reside em [`swarm_orchestration`](../swarm_orchestration/SKILL.md).
 
 ---
 
@@ -15,8 +15,8 @@ Motor de roteamento cognitivo dinâmico em tempo de execução. Seleciona matema
 
 | Topologia | Estrutura & Limite | Complexidade | Modelo Recomendado | Caso de Uso Primário |
 |---|---|---|---|---|
-| **LCS (Linear Causal Stream)** | Cadeia $\text{in/out} \le 1$ ($b=1$) | $\mathcal{O}(L)$ | `gemini-4-hydrogen-high` | Micro-mutações determinísticas, builds, testes, checklists com causa raiz comprovada. |
-| **ToT (Tree of Thoughts)** | Árvore $b \in [2, 5], d \le 4$ + Poda $A^*$ | $\mathcal{O}(b^d)$ podado | `gemini-4-hydrogen-xhigh` | Otimização algorítmica, isolamento de bug multi-hipótese, design de schemas. |
+| **LCS (Linear Causal Stream)** | Cadeia $\text{in/out} \le 1$ ($b=1$) | $\mathcal{O}(L)$ | `gemini-helium-high` | Micro-mutações determinísticas, builds, testes, checklists com causa raiz comprovada. |
+| **ToT (Tree of Thoughts)** | Árvore $b \in [2, 5], d \le 4$ + Poda $A^*$ | $\mathcal{O}(b^d)$ podado | `gemini-helium-xhigh` | Otimização algorítmica, isolamento de bug multi-hipótese, design de schemas. |
 | **GoT (Graph of Thoughts)** | Grafo geral + $\mathcal{F}_{\text{fuse}}, \mathcal{R}_{\text{relax}}$ | $\mathcal{O}(\vert\mathcal{V}\vert + \vert\mathcal{E}\vert)$ | `gemini-4-neon-high` | Sistemas em malha, Clean Architecture cross-domain, contratos concorrentes. |
 | **DAS (Dialectical Synthesis)** | Tríade $\langle \mathcal{T}_k, \mathcal{A}_k, \mathcal{S}_k \rangle$, **$K \le 3$** | $\mathcal{O}(K \cdot \text{Delib})$ | `gemini-4-neon-high` | Trade-offs críticos de alto risco ($P_{\text{risk}} \ge 0.85$), Red Team Gauntlet (Época IV). |
 
@@ -65,7 +65,7 @@ $$\Phi(\mathbf{x}) = \arg\max_{T \in \{\text{LCS}, \text{ToT}, \text{GoT}, \text
 ### Regras de Override Fiduciário (Precedência sobre $S_T$):
 1. **Override Dialético:** Se $P_{\text{risk}} \ge 0.85$ e $B_{\text{bif}} \ge 0.50 \implies$ **DAS** obrigatório (`gemini-4-neon-high`).
 2. **Override de Malha Concorrente:** Se $C_{\text{conc}} \ge 0.70$ e $D_{\text{ont}} \ge 0.60 \implies$ **GoT** obrigatório (`gemini-4-neon-high`).
-3. **Override de Tração Mecânica:** Se $B_{\text{bif}} \le 0.20$, $U_{\text{unc}} \le 0.20$ e $D_{\text{ont}} \le 0.30 \implies$ **LCS** obrigatório (`gemini-4-hydrogen-high`). Usar ToT/DAS aqui é *Cosplay Acadêmico* e é podado.
+3. **Override de Tração Mecânica:** Se $B_{\text{bif}} \le 0.20$, $U_{\text{unc}} \le 0.20$ e $D_{\text{ont}} \le 0.30 \implies$ **LCS** obrigatório (`gemini-helium-high`). Usar ToT/DAS aqui é *Cosplay Acadêmico* e é podado.
 
 ---
 
@@ -100,7 +100,7 @@ $$\Phi(\mathbf{x}) = \arg\max_{T \in \{\text{LCS}, \text{ToT}, \text{GoT}, \text
 
 ### Checklist Forense (Época IV):
 - [ ] $\Phi(\mathbf{x})$ calculado e persistido em `.planning/thought_graph.json` sem *Cosplay Acadêmico*.
-- [ ] Regras de Override aplicadas; modelo alinhado à topologia (`hydrogen-high`/`xhigh` ou `neon-high`).
+- [ ] Regras de Override aplicadas; modelo alinhado à topologia (`helium-high`/`xhigh` ou `neon-high`).
 - [ ] Se **ToT**: ramos $f(n) < 0.75$ podados; zero stubs/violações constitucionais.
 - [ ] Se **GoT**: $\mathcal{F}_{\text{fuse}}$ e $\mathcal{R}_{\text{relax}}$ resolveram acoplamentos circulares e emitiram contratos no `synaptic_bus.json`.
 - [ ] Se **DAS**: convergência em $K \le 3$ iterações (ou desempate defensivo automático) e colapso imediato em ação física.

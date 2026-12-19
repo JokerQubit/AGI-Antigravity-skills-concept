@@ -118,8 +118,8 @@ Hyper-Cortex v6.0 routes intelligence automatically across three canonical Gemin
 
 | Tier | Model ID | Assigned Role |
 | :--- | :--- | :--- |
-| **Standard Operational** | `gemini-4-hydrogen-high` (**Hydrogen 4 High**) | Regular coordination, Direct Mode tasks, standard `/swarm` workers, well-specified implementation. |
-| **Strong & Fast** | `gemini-4-hydrogen-xhigh` (**Hydrogen 4 XHigh**) | High-speed parallel synthesis, heavy multi-file coding, dense refactors with clear contracts. |
+| **Standard Operational** | `gemini-helium-high` (**Helium High**) | Regular coordination, Direct Mode tasks, standard `/swarm` workers, well-specified implementation. |
+| **Strong & Fast** | `gemini-helium-xhigh` (**Helium XHigh**) | High-speed parallel synthesis, heavy multi-file coding, dense refactors with clear contracts. |
 | **Strong & Deep Reasoning** | `gemini-4-neon-high` (**Gemini 4 Neon High**) | Deep GoT/DAS architecture, `@verifier` / Red Team Gauntlet audits, complex root-cause debugging. |
 
 ### The ≤10% Quota Brake + Auto-Schedule Resumption
@@ -173,7 +173,7 @@ Hyper-Cortex v6.0 loads skills **autonomously** from the Skill Auto-Trigger Rout
 | Skill | What It Owns |
 | :--- | :--- |
 | [`universal_prompt_refiner`](./skills/universal_prompt_refiner/SKILL.md) | Epoch 0 Ingestion Gate: 4-layer deconstruction, 8-axis $\Phi(P)$, 14-skill auto-activation, Direct vs. Architectural classification, `.planning/refiner_seal.json`. |
-| [`adaptive_token_governance`](./skills/adaptive_token_governance/SKILL.md) | 7D cost-complexity assessment, Hydrogen/Neon model routing, Micro/Macro drawdown breakers, and the $\le 10\%$ Quota Brake + `schedule` resumption. |
+| [`adaptive_token_governance`](./skills/adaptive_token_governance/SKILL.md) | 7D cost-complexity assessment, Helium/Neon model routing, Micro/Macro drawdown breakers, and the $\le 10\%$ Quota Brake + `schedule` resumption. |
 | [`dynamic_thought_router`](./skills/dynamic_thought_router/SKILL.md) | Runtime selection between **LCS**, **ToT ($A^*$ pruning $f(n) \ge 0.75$)**, **GoT (multilinear fusion)**, and **DAS ($K \le 3$ tripwire)** persisted to `.planning/thought_graph.json`. |
 | [`fractal_thought_graph`](./skills/fractal_thought_graph/SKILL.md) | Project Neural Map (`project_neural_map.json` + `PROJECT_NEURAL_MAP.md`), 3–7 node Lean Modular Graphs in `.planning/nodes/`, and dispatch matrices. |
 | [`swarm_orchestration`](./skills/swarm_orchestration/SKILL.md) | Native `/swarm` & `invoke_subagent` orchestration, `synaptic_bus.json`, 5-phase contracts, SCDA, `FsLockEngine`, and End-to-End Artificers. |
@@ -205,7 +205,7 @@ The `rules/` directory stays intentionally compact, high-signal, and completely 
 | :--- | :--- |
 | [`rules/AGENTS.md`](./rules/AGENTS.md) | **Core Constitution:** Fidelity Triad, first-principles causality (zero academic cosplay), SSOT split, Direct vs. Architectural lifecycle, Dual-Pole Autonomy, and Layer 0 invariants. |
 | [`rules/rule1.md`](./rules/rule1.md) | **Swarm & Concurrency:** `/swarm` vs. `invoke_subagent`, lean sizing, disjoint files, `workspace:"share"`, `fork`, 1:2–4 verifier ratio, `>8` channels, 5-phase contracts, OODA & locks. |
-| [`rules/rule2.md`](./rules/rule2.md) | **Reasoning, Models & Quota Brake:** Calibrated $\varepsilon_t$, Micro/Macro drawdown breakers, LCS/ToT/GoT/DAS, Hydrogen 4 High/XHigh & Gemini 4 Neon High routing, $\le 10\%$ Quota Brake + `schedule` resume. |
+| [`rules/rule2.md`](./rules/rule2.md) | **Reasoning, Models & Quota Brake:** Calibrated $\varepsilon_t$, Micro/Macro drawdown breakers, LCS/ToT/GoT/DAS, Helium High/XHigh & Gemini 4 Neon High routing, $\le 10\%$ Quota Brake + `schedule` resume. |
 | [`rules/rule3.md`](./rules/rule3.md) | **Skill Mesh, Project Grounding & GitHub Backup:** 14-skill Auto-Trigger Routing Table, Project Neural Map & `.agents/` standards, and GitHub Sovereign Backup rules. |
 
 ---
@@ -240,7 +240,7 @@ Once installed, ask Antigravity naturally—skills and routing trigger automatic
 
 <details>
 <summary><b>Will Hyper-Cortex slow down tiny bugfixes with heavy planning?</b></summary>
-No. Tasks classified as <b>Direct Mode</b> create <b>0 graph nodes</b> on disk and go straight to a single End-to-End Artificer using Linear Causal Stream (LCS) on Hydrogen 4 High. Heavy multi-agent graphs only activate for genuine architectural work.
+No. Tasks classified as <b>Direct Mode</b> create <b>0 graph nodes</b> on disk and go straight to a single End-to-End Artificer using Linear Causal Stream (LCS) on Helium High. Heavy multi-agent graphs only activate for genuine architectural work.
 </details>
 
 <details>
@@ -255,7 +255,7 @@ Hyper-Cortex triggers the <b>Quota Brake</b>: it immediately stops spawning new 
 
 <details>
 <summary><b>Do I need to manually switch models or thinking modes?</b></summary>
-No. Hyper-Cortex v6.0 routes tasks autonomously across <code>gemini-4-hydrogen-high</code>, <code>gemini-4-hydrogen-xhigh</code>, and <code>gemini-4-neon-high</code> via swarm and subagent configuration.
+No. Hyper-Cortex v6.0 routes tasks autonomously across <code>gemini-helium-high</code>, <code>gemini-helium-xhigh</code>, and <code>gemini-4-neon-high</code> via swarm and subagent configuration.
 </details>
 
 ---

@@ -9,9 +9,9 @@ description: "Use when verifying, testing, inspecting, or debugging any web app,
 Playbook de validação visual, funcional e cinemática em navegador real via **Browser MCP** (`@agent360/browser-mcp`). Estabelece o portão empírico de runtime: **nenhuma interface web é homologada sem inspeção no Chrome real por um verificador em contexto limpo medindo $CLS = 0.000$, $INP \le 16\text{ms}$, estabilidade a 120Hz/60Hz e zero erros/404s no console.**
 
 > **Integração & Roteamento v6.0:** Acione esta skill sempre que construir, alterar ou depurar UIs web/CEF. Para padrões de design/animação, consulte `modern_ui_craft`; para áudio tátil, consulte `tactile_audio_sfx`; para protocolo de auditoria completa, consulte `forensic_adversarial_auditor`.
-> - **Verificação Padrão de Runtime:** **Hydrogen 4 High** (`gemini-4-hydrogen-high`)
+> - **Verificação Padrão de Runtime:** **Helium High** (`gemini-helium-high`)
 > - **Auditoria Perceptual Profunda / Causa Raiz de Regressões:** **Gemini 4 Neon High** (`gemini-4-neon-high`)
-> - **Correções Paralelas de UI:** **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`)
+> - **Correções Paralelas de UI:** **Helium XHigh** (`gemini-helium-xhigh`)
 
 ---
 
@@ -180,7 +180,7 @@ Aplique `browser-mcp` onde há renderização web real:
                 │ Sign-Off Aprovado   │   │ Relatório Objetivo de Falha:             │
                 │ com telemetria real │   │ 1. Registrar métrica/DOM/console exato   │
                 │ e screenshots.      │   │ 2. Causa raiz (Gemini 4 Neon High se     │
-                └─────────────────────┘   │    sistêmica) + fix (Hydrogen 4 XHigh)   │
+                └─────────────────────┘   │    sistêmica) + fix (Helium XHigh)   │
                                           │ 3. Revalidar do zero no Chrome real      │
                                           └──────────────────────────────────────────┘
 ```

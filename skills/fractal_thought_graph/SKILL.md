@@ -139,7 +139,7 @@ Consolida `nodes[]` (com `id`, `axis`, `status: "SATURATED"`, `target_files[]`, 
 ## 4. Época II: Matriz Neural de Despacho (`implementation_plan.md`)
 
 Emitida antes da Época III com `RequestFeedback: true` para aprovação humana única (`"Proceed"`):
-1. **Matriz 1:1 Nó/Arquivo vs. Worker/Artífice:** `FileSet` estritamente disjuntos, modelo atribuído (`gemini-4-hydrogen-high` / `gemini-4-hydrogen-xhigh` / `gemini-4-neon-high`) e dependências.
+1. **Matriz 1:1 Nó/Arquivo vs. Worker/Artífice:** `FileSet` estritamente disjuntos, modelo atribuído (`gemini-helium-high` / `gemini-helium-xhigh` / `gemini-4-neon-high`) e dependências.
 2. **Mapa de Contratos Sinápticos:** Todos os contratos estruturais em `CONTRACT_STABLE` (zero `DRAFT`/`VERIFYING` restantes).
 3. **Checklists Forenses Binários:** Critérios específicos por alvo (zero-stub, tipagem, stack completa Lei 51, digital twin Lei 52, causalidade Lei 53).
 4. **Sequenciamento de Handoffs & Backup Git:** Ordem das ondas, proporção de verificadores (1 verificador para 2–4 autores) e ponto de backup via `github_sovereign_workflow`.

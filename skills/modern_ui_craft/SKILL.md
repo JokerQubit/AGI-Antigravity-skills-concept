@@ -9,7 +9,7 @@ description: "Use when building, styling, or refining UI components, web pages, 
 Playbook de engenharia perceptual e design de interfaces em padrão de excelência (referências Linear, Apple, Stripe, Teenage Engineering). Governa cinemática tátil de 120Hz/ProMotion baseada em **física dinâmica de molas de 2ª ordem com amortecimento sub-crítico ($\zeta \in [0.72, 0.86]$)**, isolamento na thread do compositor da GPU, direção fotográfica de 8 variáveis via `generate_image`, micro-renders táteis dedicados e metas objetivas de runtime (`CLS = 0.000`, `INP <= 16ms`).
 
 > **Escopo Universal & Roteamento v6.0:** Aplicável a qualquer alteração visual, componente interativo, layout ou animação — sem distinção entre "ajuste rápido de CSS" e "redesign completo". Para verificação real no Chrome via `browser-mcp` e script `perceptual_audit.js`, acione `browser_visual_reasoning`; para feedback sonoro tátil, acione `tactile_audio_sfx`.
-> - **Implementação Paralela de Componentes & Motion:** **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`) ou **Hydrogen 4 High** (`gemini-4-hydrogen-high`)
+> - **Implementação Paralela de Componentes & Motion:** **Helium XHigh** (`gemini-helium-xhigh`) ou **Helium High** (`gemini-helium-high`)
 > - **Arquitetura Visual Complexa & Auditoria Perceptual Final:** **Gemini 4 Neon High** (`gemini-4-neon-high`)
 
 ---

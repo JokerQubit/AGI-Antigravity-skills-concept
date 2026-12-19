@@ -82,7 +82,7 @@ Antes de gerar qualquer patch candidato, o RSI Engine executa **4 travas obrigat
 1. **Fase 1 — Extração de Fatos Brutos:** Ler logs reais e consolidar `.planning/post_mortem/pm_<timestamp>.json` com tuplas `<TargetFile, ToolCalled, ExitCode, StderrRaw, RetriesCount>` (zero avaliações subjetivas).
 2. **Fase 2 — Classificação Causal & de Polo:** Isolar a causa raiz e decidir `GLOBAL_POLE` vs `PROJECT_POLE` (+ verificação de deduplicação).
 3. **Fase 3 — Patch Candidato em Sandbox:** Gravar proposta mínima em `.tmp/rsi_candidate_patch.json` com contraste `anti_pattern` vs `target_standard`.
-4. **Fase 4 — Gauntlet Adversarial Independente:** Subagente juiz em contexto limpo (preferencialmente `gemini-4-neon-high` para Global Pole; `gemini-4-hydrogen-xhigh` para Project Pole) verifica:
+4. **Fase 4 — Gauntlet Adversarial Independente:** Subagente juiz em contexto limpo (preferencialmente `gemini-4-neon-high` para Global Pole; `gemini-helium-xhigh` para Project Pole) verifica:
    - Ausência de contaminação entre polos (`POLE_CONTAMINATION`).
    - Zero duplicação / zero bloat.
    - Severidade monótona intacta e Layer 0 inalterada.
@@ -137,7 +137,7 @@ Antes de gerar qualquer patch candidato, o RSI Engine executa **4 travas obrigat
     "silent_failure_prevented": "Falha de carregamento no interpretador luac"
   },
   "gauntlet_attestation": {
-    "auditor_model": "gemini-4-hydrogen-xhigh",
+    "auditor_model": "gemini-helium-xhigh",
     "pole_isolation_verified": true,
     "monotonic_severity_verified": true,
     "verdict": "RATIFIED"

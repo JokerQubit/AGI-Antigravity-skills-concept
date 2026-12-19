@@ -9,7 +9,7 @@ description: "Use when adding sound effects, tactile click/hover/confirmation au
 Playbook para aquisição, processamento espectral e reprodução espacial de efeitos sonoros táteis capturados do mundo físico. Proíbe integralmente síntese matemática por script e impõe **Spatial Audio HRTF binaural com projeção cartesiana de viewport**, **normalização LUFS diferencial (-16 UI / -14 Crítico)**, **envelopes anti-click sub-5ms** e **verificação espectral via Spectral Flatness Measure (SFM)** com `scripts/sfx_tool.py`.
 
 > **Escopo Universal & Roteamento v6.0:** Aplicável a qualquer adição de feedback sonoro — inclusive um único clique de botão. Para verificação final sem erros de console no Chrome real, acione `browser_visual_reasoning` e `forensic_adversarial_auditor`.
-> - **Implementação de Assets & Manager TS:** **Hydrogen 4 High** (`gemini-4-hydrogen-high`) ou **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`)
+> - **Implementação de Assets & Manager TS:** **Helium High** (`gemini-helium-high`) ou **Helium XHigh** (`gemini-helium-xhigh`)
 > - **Auditoria Acústica/Espectral & Console:** **Gemini 4 Neon High** (`gemini-4-neon-high`)
 
 ---

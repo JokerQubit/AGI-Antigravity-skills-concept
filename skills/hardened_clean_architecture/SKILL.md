@@ -10,7 +10,7 @@ Playbook de engenharia de software defensiva em nível de produção. Define pad
 
 > **Escopo Universal & Roteamento v6.0:** Aplicável a qualquer alteração em código de produção, APIs, domínio ou persistência — inclusive correções pontuais. Para orquestração multiagente e travas de contrato entre workers, consulte `swarm_orchestration` e `rules/`. Para auditoria independente pós-implementação, acione `forensic_adversarial_auditor`.
 > - **Modelagem de Domínio & Concorrência Crítica:** **Gemini 4 Neon High** (`gemini-4-neon-high`)
-> - **Implementação Paralela de Camadas & Adaptadores:** **Hydrogen 4 XHigh** (`gemini-4-hydrogen-xhigh`) ou **Hydrogen 4 High** (`gemini-4-hydrogen-high`)
+> - **Implementação Paralela de Camadas & Adaptadores:** **Helium XHigh** (`gemini-helium-xhigh`) ou **Helium High** (`gemini-helium-high`)
 
 ---
 

@@ -37,8 +37,8 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
    - Quando um enxame exceder **8 workers**, particionar a coordenação em canais/domínios explícitos (ex: prefixos `[channel:backend]`, `[channel:ui]`, `[channel:verify]` e fatiamento no `.planning/synaptic_bus.json`), evitando broadcasts `@all` desnecessários que acordam todo o enxame.
 7. **Política de Modelos no `/swarm` (Carbon Apenas como Orquestrador):**
    - **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) é **proibido como worker do enxame**; uso permitido **exclusivamente** como orquestrador/coordenador.
-   - Todo worker do `/swarm` recebe `model` **explícito** da família Hydrogen em `swarm{action:"add"}`, escolhido pela **Matriz de Roteamento Inteligente** (`rule2.md` §3.1). Nunca omitir `model` (omitir herda o modelo do coordenador, que pode ser Carbon).
-   - Quota esgotada não se resolve trocando de tier Hydrogen (pool compartilhado): aplicar o Freio de Quota (`rule2.md` §4), nunca cair para Carbon.
+   - Todo worker do `/swarm` recebe `model` **explícito** da família Helium em `swarm{action:"add"}`, escolhido pela **Matriz de Roteamento Inteligente** (`rule2.md` §3.1). Nunca omitir `model` (omitir herda o modelo do coordenador, que pode ser Carbon).
+   - Quota esgotada não se resolve trocando de tier Helium (pool compartilhado): aplicar o Freio de Quota (`rule2.md` §4), nunca cair para Carbon.
 
 ---
 
