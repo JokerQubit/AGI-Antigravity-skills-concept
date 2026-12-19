@@ -125,3 +125,7 @@ O sistema possui autonomia estruturada para auditar continuamente as próprias l
   - *Feature:* código + teste + `PROJECT_NEURAL_MAP.md` atualizado + `@verifier` (`Gemini Helium (XHigh)`).
   - *Arquitetural:* contrato `CONTRACT_STABLE` + `workspace:"share"` + Gauntlet (`Gemini Neon (Medium)`) + backup git pré/pós.
 - Antes de refatoração ampla, overhaul de regras/schema, git destrutivo ou onda `/swarm`, garantir snapshot recuperável. Ao concluir entrega validada em repo com remote, checar segredos/`.gitignore`/binários > 10 MB, commitar (Conventional Commits) e fazer `git push` seguro (sem `--no-verify` ou `--force` em branch compartilhada).
+
+### 6.5. Rotação Autônoma de Contexto & Anti-*Tunnel Vision*
+- **Rotação de chat:** em troca clara de fase, perda de foco ou aviso do hook `context-health-guard`, atualizar `.planning/STATUS.md`, gerar `.planning/HANDOFF.md` (15–30 linhas, via `.planning/templates/handoff_template.md`) e sugerir abrir um novo chat com o prompt de retomada.
+- **Anti-hipnose (Advogado do Diabo):** após **2 falhas seguidas no mesmo alvo** ou expansão inesperada de escopo, despachar `agents/devils-advocate.md` em **contexto limpo** (`Gemini Neon (Medium)` para direção/arquitetura ou `Gemini Helium (XHigh)` para código) antes de tentar uma 3ª correção.

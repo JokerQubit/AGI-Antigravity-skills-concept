@@ -26,5 +26,14 @@
         ]
       }
     ]
+  },
+  "context-health-guard": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python scripts/context_guard.py",
+        "timeout": 5
+      }
+    ]
   }
 }

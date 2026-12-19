@@ -4,11 +4,11 @@
 
 - **Modo atual:** `DIRECT_OPERATIONAL` (manutenção e governança do plugin)
 - **Última atualização:** 2026-12-19
-- **Branch / Base:** working tree com melhorias v6.0 pendentes de commit
+- **Branch / Base:** `main` sincronizada com `origin/main`
 
 ## Em andamento / Próximo passo
-- [ ] Revisar `git diff` e commitar as melhorias de roteamento, regras, skills, `agents/` e `hooks.json`
-- [ ] Quando necessário, atualizar `.planning/project_neural_map.json` + `PROJECT_NEURAL_MAP.md` para refletir `agents/`, `hooks.json` e `references/`
+- [ ] Atualizar `.planning/project_neural_map.json` + `PROJECT_NEURAL_MAP.md` quando entrar nova mudança estrutural
+- [ ] Validar em uma tarefa real em outro repositório o fluxo `/goal` + `hooks.json` + `agents/`
 
 ## Concluído nesta rodada
 - [x] Matriz de modelos atualizada: `Gemini Neon (Medium)` (orquestrador/raciocínio) + `Gemini Helium (Low / Medium / XHigh)` (sem `high` e sem Carbon)
@@ -21,6 +21,7 @@
 - [x] Template `/swarm` por raias (2–3 camadas) adicionado em `.planning/templates/swarm_org_template.md` e registrado em `DECISIONS.md`
 - [x] `README.md` totalmente atualizado com as 4 imagens ambientais sem texto (`hc_v6_env_hero.jpg`, `hc_v6_env_planning.jpeg`, `hc_v6_env_swarm.jpeg`, `hc_v6_env_rsi.jpeg`)
 - [x] Memória e research evoluídos: `Válido até` + `Destino` em `investigations/INDEX.md` e `research_template.md`, `Gotchas` em `DECISIONS.md` e busca local `scripts/search_memory.py`
+- [x] Rotação autônoma de contexto e anti-hipnose ativos: `scripts/context_guard.py` (`PreInvocation` em `hooks.json`), `.planning/templates/handoff_template.md`, `agents/devils-advocate.md` e `AGENTS.md` §6.5
 
 ## Bloqueios / Decisões pendentes
-- Nenhum. Aguardando decisão de commit/push quando o usuário quiser publicar.
+- Nenhum. Repositório limpo e pronto para a próxima sessão.

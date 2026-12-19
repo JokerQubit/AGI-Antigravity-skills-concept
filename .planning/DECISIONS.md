@@ -25,6 +25,10 @@
 - **Motivo:** entrega especialização real sem *telefone sem fio*; travas externas (`hooks.json` + aprovação humana no Polo Global do RSI) evitam atalhos fora do escopo.
 - **Descartado:** hierarquia rígida de 5 camadas (`diretor → gerente → coordenador → gestor → especialista`).
 
+## 2026-12-19 — Rotação Autônoma de Chat & Advogado do Diabo
+- **Decisão:** hook `context-health-guard` (`PreInvocation`, debounce em 120/200/280 passos) + `.planning/templates/handoff_template.md` + `agents/devils-advocate.md` (contexto limpo após 2 falhas seguidas ou expansão de escopo).
+- **Motivo:** previne perda de precisão em chats longos e quebra viés de confirmação sem teatro de "auto-debate" no mesmo contexto.
+
 ---
 
 ## Gotchas (Armadilhas Já Resolvidas)
