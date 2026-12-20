@@ -10,7 +10,7 @@ Playbook de engenharia defensiva em nível de produção. As implementações co
 
 > **Escopo & Roteamento v6.0:** Aplicável a qualquer alteração em código de produção, APIs, domínio ou persistência.
 > - **Modelagem de Domínio & Concorrência Crítica:** **Gemini 4 Neon Medium** (`gemini-4-neon-medium`)
-> - **Implementação Paralela de Camadas & Adaptadores:** **Helium Medium** (`gemini-helium-medium`, padrão) ou **Helium XHigh** (`gemini-helium-xhigh`, complexas/concorrência)
+> - **Implementação Paralela de Camadas & Adaptadores:** **Helium Medium** (`gemini-helium-medium`, padrão) ou **Helium XHigh** (`gemini-helium-xhigh`, último caso em concorrência/estado extremo)
 
 ## 1. Camadas Desacopladas
 - **`core/`** (`entities/`, `types/`, `ports/`): domínio puro, invariantes, `Result<T,E>`/`Option<T>` e interfaces abstratas (zero importação de I/O).

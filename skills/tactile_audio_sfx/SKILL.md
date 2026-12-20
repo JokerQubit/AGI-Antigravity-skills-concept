@@ -9,7 +9,7 @@ description: "Use when adding sound effects, tactile click/hover/confirmation au
 Playbook para aquisição, processamento espectral e reprodução espacial de SFX físicos reais. A implementação completa do `SpatialSoundManager` (TypeScript) reside em [`references/spatial-sound-manager.md`](references/spatial-sound-manager.md) (leia sob demanda).
 
 > **Escopo & Roteamento v6.0:** Aplicável a qualquer adição de feedback sonoro. Para verificação final no Chrome real, acione `browser_visual_reasoning` e `forensic_adversarial_auditor`.
-> - **Implementação de Assets & Manager TS:** **Helium Medium** (`gemini-helium-medium`, padrão) ou **Helium XHigh** (`gemini-helium-xhigh`, complexas)
+> - **Implementação de Assets & Manager TS:** **Helium Medium** (`gemini-helium-medium`, padrão) ou **Helium XHigh** (`gemini-helium-xhigh`, último caso)
 > - **Auditoria Acústica/Espectral & Console:** **Gemini 4 Neon Medium** (`gemini-4-neon-medium`)
 
 ## 1. Banimento de Síntese

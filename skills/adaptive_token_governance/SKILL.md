@@ -1,6 +1,6 @@
 ---
 name: adaptive_token_governance
-description: "Hyper-Cortex v6.0 Token Economics, Model Hierarchy Routing & Gemini Quota Brake. Use when assessing cost-complexity (ACC), selecting models (Gemini 4 Carbon orchestrator only, Helium Low/Medium/High/XHigh tier routing with High default, Gemini 4 Neon High for deep reasoning outside /swarm), partitioning work shifts/waves, enforcing Micro/Macro cognitive drawdown circuit breakers, or halting and scheduling resumption via the schedule tool when Gemini quota drops to <= 10%."
+description: "Hyper-Cortex v6.0 Token Economics, Model Hierarchy Routing & Gemini Quota Brake. Use when assessing cost-complexity (ACC), selecting models (Gemini Neon Medium orchestrator/deep reasoning, Helium Low/Medium/XHigh tier routing with Medium as general default including research & default verification and XHigh as last resort only), partitioning work shifts/waves, enforcing Micro/Macro cognitive drawdown circuit breakers, or halting and scheduling resumption via the schedule tool when Gemini quota drops to <= 10%."
 ---
 
 # Adaptive Token Governance & Model Routing Playbook — v6.0
@@ -13,15 +13,14 @@ Playbook soberano de economia computacional, roteamento de modelos e blindagem c
 
 ## 1. Hierarquia Oficial de Modelos v6.0 (Proibido Usar Tiers Legados ou `inherit`)
 
-O roteamento cognitivo é decidido autonomamente (zero solicitação manual ao usuário para trocar modo de thinking). A **Matriz de Roteamento Inteligente Helium** (tiers Low/Medium/High/XHigh, com **High** como padrão, escalonamento, desescalonamento, pisos e quota compartilhada) é SSOT em [`rule2.md`](../../rules/rule2.md) §3.1:
+O roteamento cognitivo é decidido autonomamente (zero solicitação manual ao usuário para trocar modo de thinking). A **Matriz de Roteamento Inteligente Helium** (escada ativa `low` / `medium` padrão / `xhigh`, sem `Carbon` e sem tier `high`) é SSOT em [`AGENTS.md`](../../rules/AGENTS.md) §6.1 e [`rule2.md`](../../rules/rule2.md) §3.1:
 
 | Papel | ID Canônico do Modelo | Quando Usar |
 |---|---|---|
-| **Orquestrador / Coordenador** | `gemini-4-carbon-*` / `gemini-pro-orchestrator` | **Somente** como orquestrador/coordenador. **Proibido** como worker do `/swarm`. |
-| **Executores Helium** | `gemini-4-helium-low` / `-medium` / `-high` / `-xhigh` | Todo worker do `/swarm` e subagente executor; menor tier que satisfaça todos os sinais da tarefa (**High = padrão**, `low` = mecânica/monitor, `medium` = 1–2 arquivos especificados, `xhigh` = complexa/`@verifier` de código). |
-| **Raciocínio Profundo (Fora do `/swarm`)** | `gemini-4-neon-high` | **Apenas fora do `/swarm`** (`invoke_subagent`): arquitetura profunda (**GoT**/**DAS**), causa-raiz complexa, decisões críticas e Juiz Gauntlet independente. |
+| **Orquestrador / Coordenador & Raciocínio Profundo** | `gemini-4-neon-medium` (`Gemini Neon (Medium)`) | Coordenador `/swarm` e, **fora do `/swarm`** (`invoke_subagent`), planejamento, arquitetura (**GoT**/**DAS**), causa-raiz complexa, decisões críticas e Juiz Gauntlet. **Proibido** como worker do `/swarm`. |
+| **Executores Helium** | `gemini-helium-low` / `-medium` / `-xhigh` | Todo worker do `/swarm` e subagente executor; menor tier que satisfaça os sinais da tarefa (**Medium = padrão geral**, incluindo pesquisa, análise e `@verifier` padrão; `low` = mecânica/monitor; `xhigh` = **último recurso** para codificação/análise extremamente complexa ou `@verifier` arquitetural/alto risco). |
 
-> **Invariante do `/swarm`:** Workers usam exclusivamente a família Helium (`gemini-4-helium-*`), sempre com `model` explícito no `add` (omitir herda o coordenador, que pode ser Carbon). Dentro do enxame, substituir `gemini-4-neon-high` por `gemini-4-helium-xhigh`.
+> **Exclusões & Invariante do `/swarm`:** **Gemini 4 Carbon** e o tier **`high`** (`gemini-helium-high`, `gemini-4-neon-high`) não são utilizados. Workers usam exclusivamente `gemini-helium-{low,medium,xhigh}`, sempre com `model` explícito no `add`. Dentro do enxame, usar `gemini-helium-medium` por padrão e `gemini-helium-xhigh` apenas em último caso.
 
 > **Regra de Troca Limpa:** Para trocar o modelo de um worker ou de si mesmo após aviso de quota/capacidade ou escalonamento de complexidade, use `swarm{action:"model", name, model}` mantendo a conversa — nunca mate e recrie um worker apenas para trocar de modelo.
 
@@ -56,7 +55,7 @@ Para evitar travamento permanente de modelos em meio a mutações ou ondas ativa
 2. **Ação no Limite ($\le 10\%$):**
    - Não inicie novos workers nem novas ondas. Workers já em execução terminam apenas a escrita atômica corrente.
    - Grave em `.planning/expediente_state.json` (`status: "PAUSED_QUOTA_BRAKE"`, `resume_at: "<quota_resets>"`, `next_action: "..."`) e registre a transação em `.planning/ledger/txn_XXXX.json`.
-   - Tiers Helium compartilham o mesmo pool de quota: trocar entre `low`/`medium`/`high`/`xhigh` **não** contorna o limite. Só trocar de família (ex: fora do `/swarm` para `gemini-4-neon-high`) se o pool dela estiver $> 10\%$ em `swarm{action:"models"}`; se toda a família Gemini estiver $\le 10\%$, acione `schedule` obrigatoriamente.
+   - Tiers Helium compartilham o mesmo pool de quota: trocar entre `low`/`medium`/`xhigh` **não** contorna o limite. Só trocar de família (ex: fora do `/swarm` para `Gemini Neon (Medium)`) se o pool dela estiver $> 10\%$ em `swarm{action:"models"}`; se toda a família Gemini estiver $\le 10\%$, acione `schedule` obrigatoriamente.
 3. **Chamada `schedule`:** Calcule `DurationSeconds = ceil(quota_resets - now) + 30` e agende com `Prompt` contendo: *"Gemini quota reset reached. Read .planning/expediente_state.json and .planning/ledger/txn_XXXX.json, verify swarm{action:'models'} > 10%, and resume [próxima ação exata]."*
 
 ---
@@ -70,7 +69,7 @@ $$\mathbf{x} = \langle D_{\text{ont}}, U_{\text{unc}}, B_{\text{bif}}, C_{\text{
 | Dimensão | Significado Operacional | Limiar de Escalonamento |
 |---|---|---|
 | **$D_{\text{ont}}$** | Subsistemas ortogonais impactados | $\ge 0.60 \implies$ Modo Arquitetural (3–7 nós) + GoT. |
-| **$U_{\text{unc}}$** | Incerteza epistêmica / APIs opacas | $> 0.15 \implies$ Probe empírica + `gemini-4-neon-high` (fora do `/swarm`) ou `gemini-4-helium-xhigh`. |
+| **$U_{\text{unc}}$** | Incerteza epistêmica / APIs opacas | $> 0.15 \implies$ Probe empírica em `gemini-helium-medium`; escalar para `Gemini Neon (Medium)` (fora do `/swarm`) ou `gemini-helium-xhigh` apenas em último caso se a incerteza crítica persistir. |
 | **$B_{\text{bif}}$** | Abordagens arquiteturais concorrentes | $\ge 0.40 \implies$ ToT com poda $A^*$. |
 | **$C_{\text{conc}}$** | Concorrência, locks Win32/NTFS, estado partilhado | $\ge 0.50 \implies$ `FsLockEngine` + `DeterministicAtomicSwap`. |
 | **$S_{\text{sens}}$** | Cinemática 120Hz, GPU, mídia/áudio real | $\ge 0.40 \implies$ `modern_ui_craft` + `tactile_audio_sfx` + `browser_visual_reasoning`. |
@@ -89,12 +88,12 @@ Toda missão complexa é rastreada em `.planning/expediente_state.json` e audita
 
 | Expediente / Época | Operação Primária | Topologia | Modelo v6.0 | Entregável Físico |
 |---|---|---|---|---|
-| **Exp 0 (Época 0)** | Prompt Refiner & ACC | LCS / DAS | `gemini-4-helium-medium` | `mission_dossier.md`, `refiner_seal.json`. |
-| **Exp 1 (Época I-A)** | Chief Ontologist (Arq.) ou Artífice (Dir.) | GoT / ToT | `gemini-4-neon-high` (Arq.) / `gemini-4-helium-medium` (Dir.) | `node_000_root.md` + `hypergraph_seed.json` ou correção direta. |
-| **Exp 2 (Época I-B)** | Saturação de Grafo Modular Denso (3–7 nós) | GoT / ToT | `gemini-4-helium-high` | 3–7 nós em `.planning/nodes/` + `synaptic_bus.json`. |
-| **Exp 3 (Época II)** | Matriz Neural de Despacho | LCS | `gemini-4-helium-high` | `implementation_plan.md` + pausa única para `"Proceed"`. |
-| **Exp 4 (Época III)** | Execução Concorrente 1:1 / Artífice Fim-a-Fim | LCS / GoT | `gemini-4-helium-xhigh` (ou `gemini-4-helium-high`) | Código no disco, `Result<T,E>`, `$LASTEXITCODE = 0`. |
-| **Exp 5 (Época IV)** | Juiz Red Team Independente (Gauntlet) | DAS | `gemini-4-neon-high` | Passadas 0–4 + `browser-mcp` + `pm_<session>.json`. |
+| **Exp 0 (Época 0)** | Prompt Refiner & ACC | LCS / DAS | `gemini-helium-medium` | `mission_dossier.md`, `refiner_seal.json`. |
+| **Exp 1 (Época I-A)** | Chief Ontologist (Arq.) ou Artífice (Dir.) | GoT / ToT | `Gemini Neon (Medium)` (Arq.) / `gemini-helium-medium` (Dir.) | `node_000_root.md` + `hypergraph_seed.json` ou correção direta. |
+| **Exp 2 (Época I-B)** | Saturação de Grafo Modular Denso (3–7 nós) | GoT / ToT | `gemini-helium-medium` | 3–7 nós em `.planning/nodes/` + `synaptic_bus.json`. |
+| **Exp 3 (Época II)** | Matriz Neural de Despacho | LCS | `gemini-helium-medium` | `implementation_plan.md` + pausa única para `"Proceed"` (só se Arquitetural/irreversível). |
+| **Exp 4 (Época III)** | Execução Concorrente 1:1 / Artífice Fim-a-Fim | LCS / GoT | `gemini-helium-medium` (padrão; `gemini-helium-xhigh` apenas em último caso) | Código no disco, `Result<T,E>`, `$LASTEXITCODE = 0`. |
+| **Exp 5 (Época IV)** | Juiz Red Team Independente (Gauntlet) | DAS | `Gemini Neon (Medium)` | Passadas 0–4 + `browser-mcp` + `pm_<session>.json`. |
 
 > **Unificação no Modo Direto (Lei 42):** Em bugfixes e ajustes diretos, os Expedientes 1 e 4 colapsam em um único **Artífice Autônomo Fim-a-Fim** (`TypeName: "self"`), que lê 100% do arquivo, diagnostica, mutaciona no disco e valida no mesmo ciclo (`[HARD REJECT: FRAGMENTED_SUBAGENT_PIPELINE]`).
 
@@ -104,7 +103,7 @@ Toda missão complexa é rastreada em `.planning/expediente_state.json` e audita
 
 | Horizonte | Gatilho Mecânico | Trava Disparada & Ação Corretiva |
 |---|---|---|
-| **Micro-Drawdown** | **2 falhas consecutivas** de auto-cura/build no mesmo alvo | `[EPISTEMIC_HALT: CONSECUTIVE_REPAIR_COLLAPSE]` — 3ª tentativa cega banida; escalar para `gemini-4-neon-high` ou humano. |
+| **Micro-Drawdown** | **2 falhas consecutivas** de auto-cura/build no mesmo alvo | `[EPISTEMIC_HALT: CONSECUTIVE_REPAIR_COLLAPSE]` — 3ª tentativa cega banida; escalar para `Gemini Neon (Medium)` ou `agents/devils-advocate.md`. |
 | **Micro-Drawdown** | **> 2 leituras ociosas** consecutivas em turno motor sem escrita | *Idle Read Tripwire* — força mutação física imediata ou parada. |
 | **Micro-Drawdown** | Ignorar checagem de portas/processos antes de subir servidor | `[HARD REJECT: HOST_BLINDNESS]` — executar Playbooks A–E de `autonomous_computer_use`. |
 | **Macro-Drawdown** | $\varepsilon_t > 0.40$ por > 2 turnos, $\Delta_{\text{drift}} > 0.35$, DAS sem síntese em $K=3$, ou > 3 ondas sem entrega | `MACRO_DRAWDOWN_FROZEN` — congela workers, grava `.planning/ledger/txn_XXXX.json` e escala ao usuário. |

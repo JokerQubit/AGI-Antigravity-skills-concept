@@ -6,7 +6,7 @@ Governa a auto-descoberta de skills, o padrão de contexto permanente de projeto
 
 ---
 
-## 1. Tabela de Auto-Roteamento de Skills (14 Skills do Plugin + Host/Projeto)
+## 1. Tabela de Auto-Roteamento de Skills (15 Skills do Plugin + Host/Projeto)
 
 As skills não dependem de comando literal do usuário. Ao detectar o **intent ou sintoma** correspondente, carregue o `SKILL.md` via `read_file` antes de executar:
 
@@ -26,6 +26,7 @@ As skills não dependem de comando literal do usuário. Ao detectar o **intent o
 | [`spoke_rule_factory`](../skills/spoke_rule_factory/SKILL.md) | Repositório novo ou sem `.agents/rules/`, necessidade de regras/skills isoladas de nicho (Polo de Projeto). |
 | [`autonomous_rsi_engine`](../skills/autonomous_rsi_engine/SKILL.md) | Post-Mortem após atrito/falha recorrente ou criação/refinamento autônomo de skills/regras (Dual-Pole RSI). |
 | [`github_sovereign_workflow`](../skills/github_sovereign_workflow/SKILL.md) | Backup pré-risco, validação de secrets/binários e conclusão segura com `git add .`, `git commit` e `git push`. |
+| [`rigorous_analysis_protocol`](../skills/rigorous_analysis_protocol/SKILL.md) | Research/análise rigorosa, engenharia reversa e código de produção (sem stubs, edições cirúrgicas, build/testes reais), separação epistêmica, checklists de sistemas e relatório em 4 partes (`rule4.md`). |
 
 **Descoberta Complementar (Host & Polo de Projeto):**
 - Verificar também skills do **Polo de Projeto** em `<repo_root>/.agents/skills/*/SKILL.md` quando existirem.

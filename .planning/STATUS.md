@@ -11,7 +11,7 @@
 - [ ] Validar em uma tarefa real em outro repositório o fluxo `/goal` + `hooks.json` + `agents/`
 
 ## Concluído nesta rodada
-- [x] Matriz de modelos atualizada: `Gemini Neon (Medium)` (orquestrador/raciocínio) + `Gemini Helium (Low / Medium / XHigh)` (sem `high` e sem Carbon)
+- [x] Matriz de modelos atualizada: `Gemini Neon (Medium)` (orquestrador/raciocínio) + `Gemini Helium (Low / Medium / XHigh)` (`Medium` padrão geral; `XHigh` restrito a último caso; sem `high` e sem Carbon)
 - [x] Núcleo sempre ativo consolidado em `rules/AGENTS.md` (único arquivo de regra injetado pelo loader de plugins)
 - [x] Ferramentas e caminhos corrigidos (`image-generator`, `read_file`, caminho absoluto de `sfx_tool.py`, enums de `invoke_subagent.Model`)
 - [x] `browser-mcp` duplicado removido de `mcp_config.json`

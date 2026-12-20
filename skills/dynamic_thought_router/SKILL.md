@@ -16,7 +16,7 @@ Motor de roteamento cognitivo dinâmico em tempo de execução. Seleciona matema
 | Topologia | Estrutura & Limite | Complexidade | Modelo Recomendado | Caso de Uso Primário |
 |---|---|---|---|---|
 | **LCS (Linear Causal Stream)** | Cadeia $\text{in/out} \le 1$ ($b=1$) | $\mathcal{O}(L)$ | `gemini-helium-medium` | Micro-mutações determinísticas, builds, testes, checklists com causa raiz comprovada (`low` para comandos triviais/monitoramento). |
-| **ToT (Tree of Thoughts)** | Árvore $b \in [2, 5], d \le 4$ + Poda $A^*$ | $\mathcal{O}(b^d)$ podado | `gemini-helium-xhigh` | Otimização algorítmica, isolamento de bug multi-hipótese, design de schemas. |
+| **ToT (Tree of Thoughts)** | Árvore $b \in [2, 5], d \le 4$ + Poda $A^*$ | $\mathcal{O}(b^d)$ podado | `gemini-helium-medium` (`gemini-helium-xhigh` apenas em último caso) | Otimização algorítmica, isolamento de bug multi-hipótese, design de schemas. |
 | **GoT (Graph of Thoughts)** | Grafo geral + $\mathcal{F}_{\text{fuse}}, \mathcal{R}_{\text{relax}}$ | $\mathcal{O}(\vert\mathcal{V}\vert + \vert\mathcal{E}\vert)$ | `gemini-4-neon-medium` | Sistemas em malha, Clean Architecture cross-domain, contratos concorrentes. |
 | **DAS (Dialectical Synthesis)** | Tríade $\langle \mathcal{T}_k, \mathcal{A}_k, \mathcal{S}_k \rangle$, **$K \le 3$** | $\mathcal{O}(K \cdot \text{Delib})$ | `gemini-4-neon-medium` | Trade-offs críticos de alto risco ($P_{\text{risk}} \ge 0.85$), Red Team Gauntlet (Época IV). |
 

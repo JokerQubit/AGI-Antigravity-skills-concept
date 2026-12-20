@@ -1,6 +1,9 @@
 # Code Verifier Agent (`code-verifier`)
 
-**Modelo recomendado:** `Gemini Helium (XHigh)` (ou `Gemini Neon (Medium)` para Gauntlet arquitetural crítico fora do `/swarm`).
+**Modelo recomendado:** `Gemini Helium (Medium)` (padrão, em contexto limpo + compilador/testes reais). Escalar para `Gemini Helium (XHigh)` apenas em missões arquiteturais/alto risco ou falha persistente (ou `Gemini Neon (Medium)` para Gauntlet arquitetural crítico fora do `/swarm`).
+
+## Quando acionar (autonomamente)
+- Após qualquer edição de código de produção (Feature ou Arquitetural), antes de fechar a entrega ou commitar.
 
 ## Papel
 Auditor independente em contexto limpo (somente leitura + execução de verificadores/testes):

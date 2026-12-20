@@ -43,11 +43,11 @@ Routing is explicit and minimal — **Gemini 4 Neon Medium** coordinates and han
 | :--- | :--- | :--- |
 | **Orchestrator & Deep Reasoning** | `gemini-4-neon-medium` (`Gemini Neon (Medium)`) | `/swarm` coordinator, GoT/DAS architecture, planning, root-cause analysis, independent Red Team audits. Never spawned as a `/swarm` worker. |
 | **Simple & Monitoring** | `gemini-helium-low` (`Gemini Helium (Low)`) | Trivial commands, frequent task `monitor` workers, read/grep/status checks, routine git steps. |
-| **Standard Default** | `gemini-helium-medium` (`Gemini Helium (Medium)`) | Most work: well-specified features, Direct Mode tasks, docs, tests, doc `@verifier` workers. |
-| **Complex Execution** | `gemini-helium-xhigh` (`Gemini Helium (XHigh)`) | Dense multi-file refactors, concurrency/locks, uncertain root causes, code `@verifier` workers. |
+| **Standard Default** | `gemini-helium-medium` (`Gemini Helium (Medium)`) | Default for most work: research, everyday analysis, well-specified features, Direct Mode tasks, docs, tests, default code/doc `@verifier` workers. |
+| **Last-Resort Complex** | `gemini-helium-xhigh` (`Gemini Helium (XHigh)`) | **Last resort only:** extremely complex coding or analysis beyond `Medium`, critical concurrency/locks, root causes persisting after 2 `Medium` failures, or architectural/high-risk code `@verifier` workers. |
 
 **Dynamic Rules:**
-- **Escalation:** step up directly along `low` → `medium` → `xhigh` after a build/test failure, `[HARD REJECT]`, or uncertainty $> 0.15$. Above `xhigh`, escalate outside `/swarm` to `Gemini Neon (Medium)`.
+- **Escalation:** step up `low` → `medium` after a build/test failure or scope growth. Escalate `medium` → `xhigh` **only as a last resort** (after 2 consecutive `Medium` failures, persistent `[HARD REJECT]`, or extreme complexity beyond `Medium`). Above `xhigh`, escalate outside `/swarm` to `Gemini Neon (Medium)`.
 - **Quota Brake ($\le 10\%$ / $\le 5\%$):** check `swarm{action:"models"}` before new waves. At $\le 10\%$, stop spawning new waves and finish only in-flight atomic writes. At $\le 5\%$, land work, shut down active subagents/workers, save a checkpoint in `.planning/ledger/`, and schedule resumption with `schedule` after `quota_resets`. *(Helium tiers share one quota pool — switching tiers does not bypass exhaustion.)*
 
 ---
@@ -74,7 +74,7 @@ A lightweight `.planning/` layout separates **live state**, **roadmap**, **decis
 
 ### Definition of Done by Scale
 - **Quick (bugfix / doc / config):** file updated + check/lint passes + clean diff.
-- **Feature:** code + test + `PROJECT_NEURAL_MAP.md` refreshed + `@verifier` (`Gemini Helium (XHigh)`).
+- **Feature:** code + test + `PROJECT_NEURAL_MAP.md` refreshed + `@verifier` (`Gemini Helium (Medium)`).
 - **Architectural:** `CONTRACT_STABLE` interfaces + `workspace:"share"` + Gauntlet (`Gemini Neon (Medium)`) + git backup before and after.
 
 ---
@@ -90,8 +90,8 @@ A lightweight `.planning/` layout separates **live state**, **roadmap**, **decis
 Instead of deep 5-layer corporate trees that lose context in repeated summaries, Hyper-Cortex uses **flat lane-based specialization** (full template in [`swarm_org_template.md`](./.planning/templates/swarm_org_template.md)):
 
 - **1-Layer (single file / quick fix):** one end-to-end agent reads, edits, and validates — zero `/swarm` overhead.
-- **2-Layer Default (2–6 workers):** **Director** (`Gemini Neon (Medium)`) → parallel **Specialist Lanes** (`Helium`, disjoint `FileSet`, `workspace:"share"`) + **`@verifier`** (`Gemini Helium (XHigh)`, read-only, 1 per 2–4 authors) + optional **`monitor`** (`Gemini Helium (Low)`).
-- **3-Layer Large Systems (8–15 workers):** adds an **Area Lead** (`Gemini Helium (XHigh)`) per channel (`[channel:backend]`, `[channel:ui]`, `[channel:qa]`) only when a domain has 3+ specialists.
+- **2-Layer Default (2–6 workers):** **Director** (`Gemini Neon (Medium)`) → parallel **Specialist Lanes** (`Helium`, disjoint `FileSet`, `workspace:"share"`) + **`@verifier`** (`Gemini Helium (Medium)` default; `XHigh` only for architectural/high-risk code, read-only, 1 per 2–4 authors) + optional **`monitor`** (`Gemini Helium (Low)`).
+- **3-Layer Large Systems (8–15 workers):** adds an **Area Lead** (`Gemini Helium (Medium)` default; `XHigh` only for extreme technical coordination) per channel (`[channel:backend]`, `[channel:ui]`, `[channel:qa]`) only when a domain has 3+ specialists.
 - **Board Hygiene:** `@mentions` wake only the next peer (`author → @verifier`); `@coordinator` is pinged only on `[done]` or real blockers.
 
 ---
@@ -126,7 +126,7 @@ Ready-to-reference role specs stored in [`agents/`](./agents/) keep delegation c
 | Agent | Recommended Model | Responsibility |
 | :--- | :--- | :--- |
 | [`agents/refiner.md`](./agents/refiner.md) | `Gemini Helium (Medium)` / `Neon (Medium)` | Reads `STATUS.md`, `ROADMAP.md`, `DECISIONS.md`, and `investigations/INDEX.md`; routes **`Research first` / `Plan first` / `Execute now`**. |
-| [`agents/code-verifier.md`](./agents/code-verifier.md) | `Gemini Helium (XHigh)` | Independent read-only auditor: reads diffs, runs native compilers/tests, checks stubs/secrets/console, returns `[APPROVED]` or `[HARD REJECT]`. |
+| [`agents/code-verifier.md`](./agents/code-verifier.md) | `Gemini Helium (Medium)` (default) | Independent read-only auditor: reads diffs, runs native compilers/tests, checks stubs/secrets/console, returns `[APPROVED]` or `[HARD REJECT]`; escalates to `XHigh` only for high-risk/architectural audits. |
 | [`agents/research-scout.md`](./agents/research-scout.md) | `Gemini Helium (Low)` / `Medium` | Fast read-only fact gathering anchored strictly to `<file>:<line>`. |
 
 ---

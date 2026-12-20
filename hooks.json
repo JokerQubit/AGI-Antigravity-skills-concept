@@ -35,5 +35,14 @@
         "timeout": 5
       }
     ]
+  },
+  "rsi-learn-reminder": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python scripts/rsi_learn_reminder.py",
+        "timeout": 5
+      }
+    ]
   }
 }

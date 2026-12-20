@@ -70,6 +70,45 @@ def _write_candidate(
     cand_path.write_text(content, encoding="utf-8")
 
 
+def _extract_error_text(payload: dict[str, object]) -> str:
+    err = str(payload.get("error") or "").strip()
+    if err:
+        return err
+    # Also detect non-zero exit codes reported inside stdout/result when `error` is blank.
+    for key in ("result", "output"):
+        raw_val = payload.get(key)
+        if not raw_val:
+            continue
+        text = str(raw_val)
+        m = re.search(r"Command exited with code ([1-9]\d*)", text)
+        if m:
+            snippet = text.strip().splitlines()
+            tail = " | ".join(snippet[-3:]) if snippet else m.group(0)
+            return f"{m.group(0)}: {tail[:240]}"
+    return ""
+
+
+def _update_runtime_failure_counter(artifact_dir: str, failed: bool) -> None:
+    if not artifact_dir:
+        return
+    rt_path = Path(artifact_dir) / "scratch" / ".rsi_runtime.json"
+    try:
+        state: dict[str, int] = {}
+        if rt_path.is_file():
+            loaded = json.loads(rt_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                state = {str(k): int(v) for k, v in loaded.items()}
+        if failed:
+            state["consecutive_failures"] = state.get("consecutive_failures", 0) + 1
+            state["failure_seq"] = state.get("failure_seq", 0) + 1
+        else:
+            state["consecutive_failures"] = 0
+        rt_path.parent.mkdir(parents=True, exist_ok=True)
+        rt_path.write_text(json.dumps(state), encoding="utf-8")
+    except Exception:
+        pass
+
+
 def main() -> int:
     try:
         raw = sys.stdin.read()
@@ -78,7 +117,9 @@ def main() -> int:
         print("{}")
         return 0
 
-    error = str(payload.get("error") or "").strip()
+    artifact_dir = str(payload.get("artifactDirectoryPath") or "")
+    error = _extract_error_text(payload)
+    _update_runtime_failure_counter(artifact_dir, failed=bool(error))
     if not error:
         print("{}")
         return 0

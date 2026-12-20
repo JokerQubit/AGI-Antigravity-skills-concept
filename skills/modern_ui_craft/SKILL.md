@@ -9,7 +9,7 @@ description: "Use when building, styling, or refining UI components, web pages, 
 Playbook de engenharia perceptual e design de interfaces em padrão de excelência. Os snippets `framer-motion`, CSS de grão analógico e prompts de micro-renders residem em [`references/components-and-prompts.md`](references/components-and-prompts.md) (leia sob demanda).
 
 > **Escopo & Roteamento v6.0:** Aplicável a qualquer alteração visual, componente interativo, layout ou animação. Para validação real no Chrome via `browser-mcp`, acione `browser_visual_reasoning`; para feedback sonoro, acione `tactile_audio_sfx`.
-> - **Implementação Paralela de Componentes & Motion:** **Helium Medium** (`gemini-helium-medium`, padrão) ou **Helium XHigh** (`gemini-helium-xhigh`, complexas)
+> - **Implementação Paralela de Componentes & Motion:** **Helium Medium** (`gemini-helium-medium`, padrão) ou **Helium XHigh** (`gemini-helium-xhigh`, último caso)
 > - **Arquitetura Visual Complexa & Auditoria Perceptual Final:** **Gemini 4 Neon Medium** (`gemini-4-neon-medium`)
 
 ## 1. Cinemática 120Hz (Física de Molas de 2ª Ordem)

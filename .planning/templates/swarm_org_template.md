@@ -5,15 +5,15 @@
 ## Padrão (2–6 workers — 2 Camadas)
 - **Diretor (`Gemini Neon (Medium)`):** define escopo (`specs/`), trava contratos (`CONTRACT_STABLE`), integra `workspace:"share"` e atualiza `.planning/STATUS.md`.
 - **Raias de Especialistas:** `FileSet` disjuntos, `workspace:"share"`:
-  - `raia-core` (`Gemini Helium (Medium)` ou `XHigh` se concorrência/estado)
+  - `raia-core` (`Gemini Helium (Medium)`; `XHigh` só em último caso para concorrência/estado extremo)
   - `raia-ui` (`Gemini Helium (Medium)`)
   - `raia-tests` (`Gemini Helium (Medium)`)
 - **Qualidade & Monitoramento (`workspace:"inherit"`):**
-  - `@verifier` (`Gemini Helium (XHigh)`) — 1 para cada 2–4 autores; somente leitura + testes.
+  - `@verifier` (`Gemini Helium (Medium)` padrão; `XHigh` apenas em missões arquiteturais/alto risco) — 1 para cada 2–4 autores; somente leitura + testes.
   - `monitor` (`Gemini Helium (Low)`) — apenas em tarefas longas.
 
 ## Sistemas Grandes (8–15 workers — 3 Camadas)
-Ative um **Lead de Área** (`Gemini Helium (XHigh)`) apenas quando uma área tiver 3+ especialistas:
+Ative um **Lead de Área** (`Gemini Helium (Medium)`; `XHigh` apenas em coordenação técnica extrema) apenas quando uma área tiver 3+ especialistas:
 - **Diretor (`Gemini Neon (Medium)`)** → **Leads por canal:** `[channel:backend]`, `[channel:ui]`, `[channel:qa]` → **Especialistas** + **1 `@verifier` por área**.
 
 ## Regras Anti-Caos & Segurança

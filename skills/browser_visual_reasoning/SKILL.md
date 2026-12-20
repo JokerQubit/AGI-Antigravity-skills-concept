@@ -11,7 +11,7 @@ Playbook de validação visual, funcional e cinemática em navegador real via **
 > **Integração & Roteamento v6.0:** Acione esta skill sempre que construir, alterar ou depurar UIs web/CEF. Para padrões de design/animação, consulte `modern_ui_craft`; para áudio tátil, consulte `tactile_audio_sfx`; para protocolo de auditoria completa, consulte `forensic_adversarial_auditor`.
 > - **Verificação Padrão de Runtime:** **Helium Medium** (`gemini-helium-medium`)
 > - **Auditoria Perceptual Profunda / Causa Raiz de Regressões:** **Gemini 4 Neon Medium** (`gemini-4-neon-medium`)
-> - **Correções Paralelas Complexas de UI:** **Helium XHigh** (`gemini-helium-xhigh`)
+> - **Correções Paralelas de UI:** **Helium Medium** (`gemini-helium-medium`, padrão; `gemini-helium-xhigh` apenas em último caso)
 
 ---
 
@@ -53,7 +53,7 @@ Para checar conectividade antes da auditoria, solicite um `browser_screenshot` d
 | **Cumulative Layout Shift (CLS)** | `report.cls.value === 0.000`. | Qualquer deslocamento visual ($CLS > 0.000$) durante carga de fontes ou imagens. |
 | **Interaction to Next Paint (INP)** | Resposta visual ao input $\le 16\text{ms}$. | Atraso perceptível entre clique/toque e pintura do próximo frame. |
 | **Direção Fotográfica & Controles** | Imagens editoriais reais (8 variáveis de `modern_ui_craft`) e micro-renders 1:1 / tipografia suíça. | Clichês neon/hologramas de IA, glifos Unicode (`▶`, `❚❚`, `→`) ou emojis como botões. |
-| **Vídeo & Foley Real** | `<video>` com `poster` local; áudio via `scripts/sfx_tool.py` + `SpatialSoundManager` (`tactile_audio_sfx`). | Tela preta em vídeo ou síntese sonora via `OscillatorNode`/`Math.sin`. |
+| **Vídeo & Foley Real** | `<video>` com `poster` local; áudio via `~/.gemini/config/plugins/agi-research/scripts/sfx_tool.py` + `SpatialSoundManager` (`tactile_audio_sfx`). | Tela preta em vídeo ou síntese sonora via `OscillatorNode`/`Math.sin`. |
 | **Conteúdo Real de Produção** | Copy e dados coerentes com o produto final. | Presença de "Lorem Ipsum" ou placeholders inacabados. |
 | **Console & Rede DevTools** | `browser_console_logs` limpo (0 `error`, 0 warnings críticos, 0 404). | Qualquer exceção não tratada, warning de hidratação ou asset 404. |
 
@@ -180,7 +180,7 @@ Aplique `browser-mcp` onde há renderização web real:
                 │ Sign-Off Aprovado   │   │ Relatório Objetivo de Falha:             │
                 │ com telemetria real │   │ 1. Registrar métrica/DOM/console exato   │
                 │ e screenshots.      │   │ 2. Causa raiz (Gemini 4 Neon Medium se   │
-                └─────────────────────┘   │    sistêmica) + fix (Helium XHigh)   │
+                └─────────────────────┘   │    sistêmica) + fix (Helium Medium)  │
                                           │ 3. Revalidar do zero no Chrome real      │
                                           └──────────────────────────────────────────┘
 ```

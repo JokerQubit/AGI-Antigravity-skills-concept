@@ -3,7 +3,7 @@
 > Log curto de decisões de arquitetura e workflow (evita rediscutir escolhas já feitas). Formato: **Contexto → Decisão → Motivo → Descartado**.
 
 ## 2026-12-19 — Hierarquia de Modelos v6.0
-- **Decisão:** `Gemini Neon (Medium)` como orquestrador/raciocínio; `Gemini Helium (Low / Medium / XHigh)` como executores (`Medium` padrão, `Low` simples/monitor, `XHigh` complexas/`@verifier` de código).
+- **Decisão:** `Gemini Neon (Medium)` como orquestrador/raciocínio; `Gemini Helium (Low / Medium / XHigh)` como executores (`Medium` padrão geral para pesquisa, análise, execução e `@verifier`; `Low` simples/monitor; `XHigh` último recurso para codificação ou análise extremamente complexa).
 - **Motivo:** separação clara sem zonas cinzentas e melhor custo-benefício no uso real.
 - **Descartado:** **Gemini 4 Carbon** (fora de uso) e tier **`high`** (fora da rota padrão).
 
@@ -21,7 +21,7 @@
 - **Motivo:** reduziu 76%–82% do tamanho carregado por ativação sem perder nenhum exemplo.
 
 ## 2026-12-19 — `/swarm` por Raias (2–3 Camadas) + Limites Externos
-- **Decisão:** organizar enxames com **Diretor (`Gemini Neon (Medium)`) → [Lead opcional em 8+ workers] → Raias de Especialistas (`Helium`) + `@verifier` (`XHigh`)**, usando [`templates/swarm_org_template.md`](templates/swarm_org_template.md).
+- **Decisão:** organizar enxames com **Diretor (`Gemini Neon (Medium)`) → [Lead opcional em 8+ workers] → Raias de Especialistas (`Helium`) + `@verifier` (`Medium` padrão; `XHigh` só alto risco)**, usando [`templates/swarm_org_template.md`](templates/swarm_org_template.md).
 - **Motivo:** entrega especialização real sem *telefone sem fio*; travas externas (`hooks.json` + aprovação humana no Polo Global do RSI) evitam atalhos fora do escopo.
 - **Descartado:** hierarquia rígida de 5 camadas (`diretor → gerente → coordenador → gestor → especialista`).
 

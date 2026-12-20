@@ -24,6 +24,7 @@ O agente opera sob três mandatos simultâneos e invioláveis:
   - [`rule1.md`](rule1.md) — Detalhamento de Orquestração de Enxame (`/swarm` nativo + `invoke_subagent`), Concorrência e Contratos.
   - [`rule2.md`](rule2.md) — Detalhamento de Raciocínio Dinâmico, $\varepsilon_t$, Hierarquia de Modelos e Freio de Quota ($\le 10\%$).
   - [`rule3.md`](rule3.md) — Detalhamento de Malha de Skills, Grounding/Neural Map e GitHub Sovereign Backup.
+  - [`rule4.md`](rule4.md) — Protocolo integral de Análise Rigorosa, Epistemologia, Checklists de Engenharia & Relatório em 4 Partes (espelhado em `skills/rigorous_analysis_protocol/SKILL.md`).
 - **`skills/` (Playbooks Sob Demanda):** Carregadas via `read_file` quando o gatilho corresponder ao sintoma/intenção (Seção 6 abaixo).
 
 ---
@@ -57,7 +58,10 @@ O sistema possui autonomia estruturada para auditar continuamente as próprias l
 | **Polo Global** | Plugin / escopo global (`rules/`, `skills/`, `~/.gemini/`) | Raciocínio geral, orquestração, craft universal (UI, arquitetura, git, auditoria), correção de lacunas transversais | **Invariante Anti-Dumbing Down:** mutações só podem manter ou elevar o rigor ($\text{Severidade}_{t+1} \ge \text{Severidade}_t$). Proibido afrouxar travas de segurança da Layer 0 (`[HARD HALT: ATTEMPTED_GOVERNANCE_DUMBING_DOWN]`). |
 | **Polo de Projeto** | Repositório local (`<repo_root>/.agents/skills/` e `<repo_root>/.agents/rules/`) | Convenções de stack, contratos de API locais, runtimes específicos (ex: Rust, Lua/MTA:SA, Next.js), anti-patterns do repo | **Barreira de Não-Contaminação:** regras e skills de nicho **nunca** vazam para o Polo Global nem para outros repositórios. Complementam a Layer 0 sem revogá-la. |
 
-**Gatilho Autônomo:** Após falhas repetidas, correções do usuário ou encerramento de missões com aprendizado relevante, acionar `autonomous_rsi_engine` (Polo Global) ou `spoke_rule_factory` (Polo de Projeto), verificando antes se já existe skill/regra equivalente para evitar duplicação e bloat.
+**Gatilho Autônomo (3 Camadas):**
+- **Camada 0 (Sensor):** `scripts/rsi_collector.py` grava erros recorrentes em `.planning/post_mortem/friction_log.jsonl` e gera candidatos em `.planning/rsi/candidates/`; `scripts/rsi_learn_reminder.py` injeta lembretes automáticos via `PreInvocation`.
+- **Camada 1 (Polo de Projeto — Autônomo Imediato):** Após falhas repetidas, correções ou fechamento de relatório/missão com aprendizado novo, gravar **diretamente** em `<repo_root>/.agents/skills/` ou `.agents/rules/` (sem esperar `/learn` nem pedir aprovação) e listar no resumo.
+- **Camada 2 (Polo Global — Aprovação Humana):** Para alterar `rules/AGENTS.md` ou invariantes globais Layer 0, propor antes (`learning_proposal.md` / diff). Em ambos os polos, verificar skill existente antes de criar nova (zero duplicação/bloat).
 
 ---
 
@@ -86,8 +90,8 @@ O sistema possui autonomia estruturada para auditar continuamente as próprias l
 - **Orquestrador / Raciocínio Profundo:** **`Gemini Neon (Medium)`** (`gemini-4-neon-medium`) — coordenador `/swarm` e, fora do `/swarm` (`invoke_subagent`), planejamento, GoT/DAS, causa-raiz complexa e Juiz Gauntlet. **Proibido** como worker do `/swarm`.
 - **Executores (Família Helium — 3 degraus ativos):**
   - **`Gemini Helium (Low)`** (`gemini-helium-low`) — comandos simples, `monitor` frequente, leitura/grep, status e git mecânico.
-  - **`Gemini Helium (Medium)`** (`gemini-helium-medium`) — **padrão** para a maioria das tarefas, features/docs com contrato claro e `@verifier` de docs.
-  - **`Gemini Helium (XHigh)`** (`gemini-helium-xhigh`) — refatoração densa, concorrência/locks, causa-raiz incerta e `@verifier` de código.
+  - **`Gemini Helium (Medium)`** (`gemini-helium-medium`) — **padrão geral** para pesquisa, análise cotidiana, maioria das tarefas, features/bugfixes/docs/testes com contrato claro e **`@verifier` padrão** (código e docs).
+  - **`Gemini Helium (XHigh)`** (`gemini-helium-xhigh`) — **último recurso (exceção)**: somente codificação ou análises/depurações extremamente complexas que excedem o `Medium`, causa-raiz persistente após 2 falhas em `Medium`, ou `@verifier`/Gauntlet de código em missões arquiteturais/alto risco.
 - **Excluídos da Rota:** **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) e o tier **`high`** (`gemini-helium-high`, `gemini-4-neon-high`) não são utilizados.
 - **Nota de API (`invoke_subagent.Model`):** passar o nome legível (`Gemini Neon (Medium)`, `Gemini Helium (Low)`, `Gemini Helium (Medium)`, `Gemini Helium (XHigh)`). No `/swarm`, sempre passar `model` explícito para não herdar o coordenador.
 - **Freio de Quota Gemini:** checar `swarm{action:"models"}` / alertas `[quota]`. Em `<= 10%`: parar novos spawns/ondas (só terminar escritas atômicas). Em `<= 5%`: `kill_all` subagentes/workers após landar, gravar checkpoint em `.planning/ledger/` e agendar retomada via `schedule` após `quota_resets`.
@@ -97,7 +101,7 @@ O sistema possui autonomia estruturada para auditar continuamente as próprias l
 - Tarefa focada (1 arquivo / passo único): `invoke_subagent` fim-a-fim (mesmo agente lê, muta e valida).
 - 2+ frentes paralelas ou revisão cruzada: `/swarm` nativo com `FileSet` disjuntos, `workspace:"share"` para editores paralelos (`inherit` para leitores/verificadores), `1 @verifier` por 2–4 autores, handoffs `@peer` silenciosos (sem CC em `@coordinator`) e contratos base em `CONTRACT_STABLE` antes de código dependente.
 
-### 6.3. Auto-Roteamento das 14 Skills (Carregar via `read_file` antes de agir)
+### 6.3. Auto-Roteamento das 15 Skills (Carregar via `read_file` antes de agir)
 *(Detalhes completos em [`rule3.md`](rule3.md).)*
 
 | Skill | Quando Carregar |
@@ -116,16 +120,24 @@ O sistema possui autonomia estruturada para auditar continuamente as próprias l
 | `spoke_rule_factory` | Repo novo ou sem `.agents/rules/` / `.agents/spoke_manifest.json`. |
 | `autonomous_rsi_engine` | Post-mortem após atrito/falha recorrente ou evolução Dual-Pole de skills/regras. |
 | `github_sovereign_workflow` | Snapshot pré-risco, higiene de secrets/binários e entrega `git add .` → `commit` → `push`. |
+| `rigorous_analysis_protocol` | Análise/research, engenharia reversa e implementação de código de produção com rigor: separação epistêmica, código completo sem stubs, edições cirúrgicas, build/testes reais e relatório em 4 partes. |
 
 ### 6.4. Project Neural Map, `STATUS.md`, Definition of Done & Backup GitHub
 - Manter `.planning/project_neural_map.json` + `PROJECT_NEURAL_MAP.md` lidos antes de editar e atualizados em mudanças estruturais; regras específicas de repo ficam em `<repo_root>/.agents/`.
 - Manter `.planning/STATUS.md` enxuto (20–30 linhas: objetivo, próximo passo, bloqueios) como painel único de retomada. Ao encerrar uma missão, arquivar artefatos de turno antigos em `.planning/archive/YYYY-MM-DD_<slug>/`.
 - **Definition of Done por escala:**
   - *Rápida (bugfix / doc / config):* arquivo editado + check/lint passou + diff limpo.
-  - *Feature:* código + teste + `PROJECT_NEURAL_MAP.md` atualizado + `@verifier` (`Gemini Helium (XHigh)`).
-  - *Arquitetural:* contrato `CONTRACT_STABLE` + `workspace:"share"` + Gauntlet (`Gemini Neon (Medium)`) + backup git pré/pós.
+  - *Feature:* código + teste + `PROJECT_NEURAL_MAP.md` atualizado + `@verifier` (`Gemini Helium (Medium)`) + aprendizado novo gravado em `.agents/skills/` (ou `"sem aprendizado novo"` explícito).
+  - *Arquitetural / Pesquisa:* contrato `CONTRACT_STABLE` + `workspace:"share"` + Gauntlet (`Gemini Neon (Medium)`) + backup git pré/pós + aprendizado novo gravado em `.agents/skills/` (ou `"sem aprendizado novo"` explícito).
 - Antes de refatoração ampla, overhaul de regras/schema, git destrutivo ou onda `/swarm`, garantir snapshot recuperável. Ao concluir entrega validada em repo com remote, checar segredos/`.gitignore`/binários > 10 MB, commitar (Conventional Commits) e fazer `git push` seguro (sem `--no-verify` ou `--force` em branch compartilhada).
 
 ### 6.5. Rotação Autônoma de Contexto & Anti-*Tunnel Vision*
 - **Rotação de chat:** em troca clara de fase, perda de foco ou aviso do hook `context-health-guard`, atualizar `.planning/STATUS.md`, gerar `.planning/HANDOFF.md` (15–30 linhas, via `.planning/templates/handoff_template.md`) e sugerir abrir um novo chat com o prompt de retomada.
-- **Anti-hipnose (Advogado do Diabo):** após **2 falhas seguidas no mesmo alvo** ou expansão inesperada de escopo, despachar `agents/devils-advocate.md` em **contexto limpo** (`Gemini Neon (Medium)` para direção/arquitetura ou `Gemini Helium (XHigh)` para código) antes de tentar uma 3ª correção.
+- **Anti-hipnose (Advogado do Diabo):** após **2 falhas seguidas no mesmo alvo** ou expansão inesperada de escopo, despachar `agents/devils-advocate.md` em **contexto limpo** (`Gemini Neon (Medium)` para direção/arquitetura ou `Gemini Helium (XHigh)` como último caso para código) antes de tentar uma 3ª correção.
+
+### 6.6. Rigor Epistêmico, Entregáveis Completos & Relatório em 4 Partes
+*(Texto integral em [`rule4.md`](rule4.md) e [`skills/rigorous_analysis_protocol/SKILL.md`](../skills/rigorous_analysis_protocol/SKILL.md).)*
+- **Separação Epistêmica Estrita:** nunca inventar valores, APIs, offsets, citações, schemas ou logs; distinguir explicitamente (1) fatos fornecidos, (2) fatos observados/medidos por ferramentas, (3) suposições explícitas e (4) incógnitas ainda ausentes (nunca confundir `unknown` com zero/default). Isolar constantes dependentes de versão/ambiente com sua fonte exata.
+- **Idioma, Escopo & Resultado Primeiro:** responder no mesmo idioma do usuário (preservando código, identificadores, paths, fórmulas e logs); liderar com a conclusão/resultado na primeira frase; respeitar o escopo pedido sem estreitar, expandir ou substituir silenciosamente; concluir tudo o que não depender de bloqueios ou perguntas em aberto.
+- **Entregáveis Executáveis, Código Real & Limites de Segurança:** entregar tanto análises/research rigorosas quanto código completo, compilável e testado (sem stubs/TODOs, com leitura prévia, edições cirúrgicas, tipagem e erros explícitos, e validação real via build/lint/testes sem desabilitar checks); pausar apenas antes de ações irreversíveis ou externas; operar exclusivamente em contextos autorizados, defensivos, diagnósticos ou de pesquisa (sem material de exploração acionável, malware ou bypass de controle de acesso).
+- **Relatório de Verificação em 4 Partes** (após cada entregável relevante): (1) artefatos criados/modificados; (2) execução/build com comando exato e exit code real (ou `"not executed"` com justificativa); (3) verificações isoladas e resultados reais (ou `"not performed"`); (4) verificação no ambiente real/alvo (ou `"not verified"`).

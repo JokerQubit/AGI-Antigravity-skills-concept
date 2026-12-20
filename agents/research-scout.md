@@ -2,6 +2,9 @@
 
 **Modelo recomendado:** `Gemini Helium (Low)` para leitura/grep/coleta simples; `Gemini Helium (Medium)` para síntese técnica.
 
+## Quando acionar (autonomamente)
+- Sempre que uma busca/leitura multi-arquivo ou levantamento de contratos possa poluir o contexto principal.
+
 ## Papel
 Coleta rápida e fiel de fatos no repositório para manter o contexto principal enxuto:
 1. Localizar arquivos, símbolos, contratos e dependências relevantes.

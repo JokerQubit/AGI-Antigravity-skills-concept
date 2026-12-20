@@ -15,7 +15,7 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 - **Proibição da Auto-Auditoria:** Quem implementou ou coordenou a mutação não pode homologar o próprio trabalho. Despache obrigatoriamente um auditor independente em contexto limpo via `invoke_subagent` ou worker dedicado no `/swarm`.
 - **Modelo Recomendado (Hierarquia v6.0):**
   - **Gauntlet Soberano (Portão G-4) & Análise Complexa:** **`gemini-4-neon-medium`** (**Gemini 4 Neon Medium** — orquestração, planejamento, Red Team, falsificação de premissas e auditoria arquitetural).
-  - **Portões Inline Rápidos (G-0 a G-3) / Fallback de Cota:** **`gemini-helium-xhigh`** (**Helium XHigh** — forte e rápido para checagens concorrentes).
+  - **Portões Inline Rápidos (G-0 a G-3) / Fallback de Cota:** **`gemini-helium-medium`** (padrão; escalar para **`gemini-helium-xhigh`** apenas em auditorias de código críticas/alto risco).
 - **Trava de Cota (`<= 10%`) & Checkpoint:** Antes de despachar o subagente Juiz, verifique a cota restante (`swarm{action:"models"}` / alertas `[quota]`). Se a cota Gemini restante estiver **`<= 10%`**:
   1. **NÃO dispare** novas ondas de Gauntlet para evitar travar o modelo no meio da auditoria.
   2. Persista o estado da auditoria pendente, artefatos alvo e checklist em `.planning/ledger/`.
@@ -72,7 +72,7 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 ### Passada 3 — Craft Perceptual, Óptica & Áudio Físico (Quando Aplicável)
 - **Animação 120Hz/ProMotion:** Molas de 2ª ordem em `transform`/`opacity` (`modern_ui_craft`); rejeite `transition-all` duro (`NON_ACCEPTANCE_AMATEUR_CSS_TRANSITION`).
 - **Mídia & Ícones:** Zero ícones Unicode improvisados (`↗`, `▶`) em lugar de assets reais/vetoriais limpos; zero placeholders.
-- **Áudio:** Apenas samples físicos reais via `scripts/sfx_tool.py` / CC0 (`tactile_audio_sfx`); rejeite síntese por oscilador (`NON_ACCEPTANCE_SYNTHETIC_NOISE_AUDIO`).
+- **Áudio:** Apenas samples físicos reais via `~/.gemini/config/plugins\agi-research\scripts\sfx_tool.py` / CC0 (`tactile_audio_sfx`); rejeite síntese por oscilador (`NON_ACCEPTANCE_SYNTHETIC_NOISE_AUDIO`).
 
 ### Passada 4 — Inspeção Perceptual no Chrome Real (`browser-mcp`, Quando Aplicável)
 - Navegue via `browser_navigate`, aguarde rede estável e execute medição perceptual (`browser_visual_reasoning`):

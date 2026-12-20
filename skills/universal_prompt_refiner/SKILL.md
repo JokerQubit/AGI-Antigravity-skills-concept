@@ -1,6 +1,6 @@
 ---
 name: universal_prompt_refiner
-description: "Hyper-Cortex v6.0 Epoch 0 Ingestion Gate & Mission Dossier Compiler. Use when starting any new task, turn, refactor, bugfix, feature, or architecture request to run 4-layer forensic deconstruction, compute the 8-axis Problem Physical Signature Phi(P), auto-activate the 14 skills (including spoke_rule_factory, autonomous_rsi_engine, and github_sovereign_workflow), classify Architectural (3-7 Lean Modular Graph nodes) vs Direct Operational (0 nodes), measure epistemic uncertainty epsilon_t, and emit .planning/mission_dossier.md and .planning/refiner_seal.json."
+description: "Hyper-Cortex v6.0 Epoch 0 Ingestion Gate & Mission Dossier Compiler. Use when starting any new task, turn, refactor, bugfix, feature, or architecture request to run 4-layer forensic deconstruction, compute the 8-axis Problem Physical Signature Phi(P), auto-activate the 15 skills (including spoke_rule_factory, autonomous_rsi_engine, and github_sovereign_workflow), classify Architectural (3-7 Lean Modular Graph nodes) vs Direct Operational (0 nodes), measure epistemic uncertainty epsilon_t, and emit .planning/mission_dossier.md and .planning/refiner_seal.json."
 ---
 
 # Universal Prompt Refiner Gate Playbook (Época 0 — Hyper-Cortex v6.0)
@@ -60,7 +60,7 @@ A ativação de cada skill $\mathcal{S}_i$ deriva da projeção $\vec{\alpha} = 
 ### 1.4. Quantificação Contínua de Incerteza Epistêmica ($\varepsilon_t$)
 $$\varepsilon_t = 0.30 \cdot \mathcal{H}_{\text{entropy}}(S_t) + 0.30 \cdot \mathcal{D}_{\text{disagreement}}(\mathcal{W}_t) + 0.25 \cdot \Delta_{\text{drift}}(G_0, G_t) + 0.15 \cdot \Omega_{\text{satisficing}}(A_t)$$
 
-- **`ZONE_GREEN` ($0.00 \le \varepsilon_t \le 0.15$):** Certeza empírica. Mutação motora liberada (`gemini-helium-medium` / `gemini-helium-xhigh`; `low` para ações triviais/monitor).
+- **`ZONE_GREEN` ($0.00 \le \varepsilon_t \le 0.15$):** Certeza empírica. Mutação motora liberada (`gemini-helium-medium` padrão; `low` para ações triviais/monitor; `gemini-helium-xhigh` apenas em último caso).
 - **`ZONE_AMBER` ($0.15 < \varepsilon_t \le 0.40$):** Atrito probabilístico. Escalar raciocínio para **`gemini-4-neon-medium`** e rodar probe empírica antes de editar.
 - **`ZONE_RED` ($\varepsilon_t > 0.40$):** **Disparo de `[EPISTEMIC_HALT]`**. Congelamento imediato de escritas até re-ancoragem empírica (também acionado por 2 turnos sem probe, $\Delta_{\text{drift}} > 0.35$, convergência prematura sem DAS, ou 2 falhas consecutivas de auto-cura).
 
@@ -148,4 +148,4 @@ Despachar antes de qualquer edição com modelo padrão operacional `Gemini Heli
 ## 4. Exemplar Contrastivo: Impulso Estocástico vs. Portão Titã v6.0
 
 - **Anti-Pattern (Sem Portão):** IA abre `TransactionTable.tsx` diretamente, usa `transactions: any`, `new Audio('/beep.mp3')` (404 no console), `transition-all duration-300`, emoji `📥`, zero `AbortController` e responde *"Espero que ajude!"*. Resultado: memory leak em unmount, jank visual, erro 404, vazamento de tipos e violação de Null-Vocabulary.
-- **Padrão Titã v6.0 (Com Portão):** Refiner compila `.planning/mission_dossier.md` (`DIRECT_OPERATIONAL`, `nodes_target: 0`), ativa `modern_ui_craft` + `tactile_audio_sfx` + `hardened_clean_architecture` + `browser_visual_reasoning`, despacha artífice fim-a-fim (`TypeName: "self"`, `gemini-helium-xhigh`) que isola `useExportController` com `AbortController` e `Result<Blob, ExportError>`, aplica `framer-motion` spring (`stiffness: 420, damping: 28`), gera foley CC0 via `scripts/sfx_tool.py` e submete ao Juiz Red Team (`gemini-4-neon-medium`) no Chrome real com zero erros de console.
+- **Padrão Titã v6.0 (Com Portão):** Refiner compila `.planning/mission_dossier.md` (`DIRECT_OPERATIONAL`, `nodes_target: 0`), ativa `modern_ui_craft` + `tactile_audio_sfx` + `hardened_clean_architecture` + `browser_visual_reasoning`, despacha artífice fim-a-fim (`TypeName: "self"`, `gemini-helium-medium`) que isola `useExportController` com `AbortController` e `Result<Blob, ExportError>`, aplica `framer-motion` spring (`stiffness: 420, damping: 28`), gera foley CC0 via `~/.gemini/config/plugins/agi-research/scripts/sfx_tool.py` e submete ao Juiz Red Team (`gemini-4-neon-medium`) no Chrome real com zero erros de console.
