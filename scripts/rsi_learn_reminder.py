@@ -50,9 +50,10 @@ def _latest_mission_mtime(cwd: str) -> tuple[float, str]:
         candidates.append(status_md)
     planning_dir = root / ".planning"
     if planning_dir.is_dir():
-        for p in planning_dir.glob("mission_*/*.md"):
-            if p.is_file():
-                candidates.append(p)
+        for pattern in ("mission_*/*.md", "reports/*.md", "audit/*.md"):
+            for p in planning_dir.glob(pattern):
+                if p.is_file():
+                    candidates.append(p)
     best_mtime = 0.0
     best_name = ""
     for p in candidates:
@@ -123,9 +124,10 @@ def main() -> int:
         c_state["last_mission_mtime"] = mtime
         changed = True
         notes.append(
-            f"[RSI §4] `{fname}` foi atualizado. Houve aprendizado empírico, erro evitável "
-            "ou armadilha nova? Grave agora diretamente na skill do Polo de Projeto "
-            "(`.agents/skills/`) sem esperar `/learn` (ou declare 'sem aprendizado novo')."
+            f"[RSI §4] `{fname}` foi atualizado. Antes de encerrar: "
+            "(1) grave aprendizados empíricos/armadilhas em `.agents/skills/` (ou declare 'sem aprendizado novo'); "
+            "(2) registre decisões aprovadas/descartadas em `.planning/DECISIONS.md` (se houver); "
+            "(3) mantenha o Boletim de Estrada em linguagem simples no topo de `.planning/STATUS.md`."
         )
 
     # 2. Anti-tunnel-vision / Devil's Advocate after >= 2 recurring/consecutive failures
