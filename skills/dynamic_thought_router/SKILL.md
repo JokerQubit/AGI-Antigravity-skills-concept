@@ -7,7 +7,7 @@ description: "Hyper-Cortex v6.0 Dynamic Reasoning Topology Router. Use when choo
 
 Motor de roteamento cognitivo dinâmico em tempo de execução. Seleciona matematicamente a topologia de raciocínio ótima para a física do problema — eliminando tanto a linearização cega de problemas combinatórios quanto a prolixidade artificial (*cosplay acadêmico*) em alterações determinísticas.
 
-> **SSOT & Cross-References:** O vetor $\mathbf{x} \in [0, 1]^7$ e a Hierarquia de Modelos (`gemini-4-neon-medium`, `gemini-helium-low`, `gemini-helium-medium`, `gemini-helium-xhigh`; sem `high` nem Carbon) residem em [`adaptive_token_governance`](../adaptive_token_governance/SKILL.md). A persistência de nós modulares (3–7 nós) e do *Project Neural Map* reside em [`fractal_thought_graph`](../fractal_thought_graph/SKILL.md). A propagação de contratos fundidos para `synaptic_bus.json` reside em [`swarm_orchestration`](../swarm_orchestration/SKILL.md).
+> **SSOT & Cross-References:** O vetor $\mathbf{x} \in [0, 1]^7$, o pool único de cota (Neon + Helium) e a Hierarquia de Modelos em 2 eixos (`gemini-4-neon-medium` para pensar; `gemini-helium-low`/`medium`/`xhigh` para executar; `Carbon`, `Helium High`, `Neon High` e `Neon XHigh` fora da rota automática) residem em [`adaptive_token_governance`](../adaptive_token_governance/SKILL.md). A persistência de nós modulares (3–7 nós) e do *Project Neural Map* reside em [`fractal_thought_graph`](../fractal_thought_graph/SKILL.md). A propagação de contratos fundidos para `synaptic_bus.json` reside em [`swarm_orchestration`](../swarm_orchestration/SKILL.md).
 
 ---
 

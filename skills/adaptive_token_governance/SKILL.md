@@ -1,6 +1,6 @@
 ---
 name: adaptive_token_governance
-description: "Hyper-Cortex v6.0 Token Economics, Model Hierarchy Routing & Gemini Quota Brake. Use when assessing cost-complexity (ACC), selecting models (Gemini Neon Medium orchestrator/deep reasoning, Helium Low/Medium/XHigh tier routing with Medium as general default including research & default verification and XHigh as last resort only), partitioning work shifts/waves, enforcing Micro/Macro cognitive drawdown circuit breakers, or halting and scheduling resumption via the schedule tool when Gemini quota drops to <= 10%."
+description: "Hyper-Cortex v6.0 Token Economics, Model Hierarchy Routing & Single-Pool Gemini Quota Brake. Use when assessing cost-complexity (ACC), selecting models on the 2-axis route (Neon Medium ~1% quota sweet spot to think/orchestrate; Helium Low/Medium/XHigh ~31%+ quota savings to execute with Medium default and XHigh last resort; Carbon/Helium High/Neon High/Neon XHigh excluded), enforcing drawdown breakers, or halting and scheduling resumption via schedule when shared Gemini quota drops to <= 10%."
 ---
 
 # Adaptive Token Governance & Model Routing Playbook — v6.0
@@ -13,14 +13,14 @@ Playbook soberano de economia computacional, roteamento de modelos e blindagem c
 
 ## 1. Hierarquia Oficial de Modelos v6.0 (Proibido Usar Tiers Legados ou `inherit`)
 
-O roteamento cognitivo é decidido autonomamente (zero solicitação manual ao usuário para trocar modo de thinking). A **Matriz de Roteamento Inteligente Helium** (escada ativa `low` / `medium` padrão / `xhigh`, sem `Carbon` e sem tier `high`) é SSOT em [`AGENTS.md`](../../rules/AGENTS.md) §6.1 e [`rule2.md`](../../rules/rule2.md) §3.1:
+O roteamento cognitivo é decidido autonomamente (zero solicitação manual ao usuário para trocar modo de thinking) em **dois eixos** — **`Neon Medium` para pensar** (~1% cota / 15m) vs. **`Helium` para o trabalho árduo** (~31%+ mais econômico em cota) — dentro do **mesmo pool único de cota de assinatura**. SSOT em [`AGENTS.md`](../../rules/AGENTS.md) §6.1 e [`rule2.md`](../../rules/rule2.md) §3.1:
 
 | Papel | ID Canônico do Modelo | Quando Usar |
 |---|---|---|
-| **Orquestrador / Coordenador & Raciocínio Profundo** | `gemini-4-neon-medium` (`Gemini Neon (Medium)`) | Coordenador `/swarm` e, **fora do `/swarm`** (`invoke_subagent`), planejamento, arquitetura (**GoT**/**DAS**), causa-raiz complexa, decisões críticas e Juiz Gauntlet. **Proibido** como worker do `/swarm`. |
-| **Executores Helium** | `gemini-helium-low` / `-medium` / `-xhigh` | Todo worker do `/swarm` e subagente executor; menor tier que satisfaça os sinais da tarefa (**Medium = padrão geral**, incluindo pesquisa, análise e `@verifier` padrão; `low` = mecânica/monitor; `xhigh` = **último recurso** para codificação/análise extremamente complexa ou `@verifier` arquitetural/alto risco). |
+| **Orquestrador / Raciocínio Profundo (Eixo Pensar)** | `gemini-4-neon-medium` (`Gemini Neon (Medium)`) | *Sweet spot* (~1% cota / 15m): coordenador `/swarm` e, **fora do `/swarm`** (`invoke_subagent`), planejamento, arquitetura (**GoT**/**DAS**), causa-raiz sistêmica, decisões críticas e Juiz Gauntlet (mais inteligente e rápido que `Helium XHigh`). **Proibido** como worker do `/swarm`. |
+| **Executores (Eixo Trabalho Árduo — Helium)** | `gemini-helium-low` / `-medium` / `-xhigh` | ~31%+ menos consumo de cota que `Neon Medium`. Todo worker do `/swarm` e subagente executor; menor tier que satisfaça os sinais da tarefa (**Medium = padrão geral**, incluindo pesquisa, análise e `@verifier` padrão; `low` = mecânica/monitor; `xhigh` = **último recurso** de execução pesada). |
 
-> **Exclusões & Invariante do `/swarm`:** **Gemini 4 Carbon** e o tier **`high`** (`gemini-helium-high`, `gemini-4-neon-high`) não são utilizados. Workers usam exclusivamente `gemini-helium-{low,medium,xhigh}`, sempre com `model` explícito no `add`. Dentro do enxame, usar `gemini-helium-medium` por padrão e `gemini-helium-xhigh` apenas em último caso.
+> **Exclusões & Invariante do `/swarm`:** **Gemini 4 Carbon**, **`Helium High`** (~11m16s — zona morta de latência/qualidade), **`Neon High`** (~3% cota — 3× o Medium) e **`Neon XHigh`** (~5% cota — 5× o Medium; só se pedido explicitamente pelo usuário) ficam fora da rota automática. Workers usam exclusivamente `gemini-helium-{low,medium,xhigh}`, sempre com `model` explícito no `add`. Dentro do enxame, usar `gemini-helium-medium` por padrão e `gemini-helium-xhigh` apenas em último caso.
 
 > **Regra de Troca Limpa:** Para trocar o modelo de um worker ou de si mesmo após aviso de quota/capacidade ou escalonamento de complexidade, use `swarm{action:"model", name, model}` mantendo a conversa — nunca mate e recrie um worker apenas para trocar de modelo.
 
@@ -55,7 +55,7 @@ Para evitar travamento permanente de modelos em meio a mutações ou ondas ativa
 2. **Ação no Limite ($\le 10\%$):**
    - Não inicie novos workers nem novas ondas. Workers já em execução terminam apenas a escrita atômica corrente.
    - Grave em `.planning/expediente_state.json` (`status: "PAUSED_QUOTA_BRAKE"`, `resume_at: "<quota_resets>"`, `next_action: "..."`) e registre a transação em `.planning/ledger/txn_XXXX.json`.
-   - Tiers Helium compartilham o mesmo pool de quota: trocar entre `low`/`medium`/`xhigh` **não** contorna o limite. Só trocar de família (ex: fora do `/swarm` para `Gemini Neon (Medium)`) se o pool dela estiver $> 10\%$ em `swarm{action:"models"}`; se toda a família Gemini estiver $\le 10\%$, acione `schedule` obrigatoriamente.
+   - **Todos os modelos Gemini (Neon e Helium) compartilham o mesmo pool único de cota de assinatura:** trocar de tier ou de família **não** contorna o limite. Quando a cota Gemini atingir $\le 10\%$, acione o freio preventivo e `schedule` obrigatoriamente. (Entre 10–20%, deslocar tarefas não críticas de `Neon Medium` → `Helium Medium`/`Low` para reduzir o ritmo de consumo em ~31%+.)
 3. **Chamada `schedule`:** Calcule `DurationSeconds = ceil(quota_resets - now) + 30` e agende com `Prompt` contendo: *"Gemini quota reset reached. Read .planning/expediente_state.json and .planning/ledger/txn_XXXX.json, verify swarm{action:'models'} > 10%, and resume [próxima ação exata]."*
 
 ---
@@ -69,7 +69,7 @@ $$\mathbf{x} = \langle D_{\text{ont}}, U_{\text{unc}}, B_{\text{bif}}, C_{\text{
 | Dimensão | Significado Operacional | Limiar de Escalonamento |
 |---|---|---|
 | **$D_{\text{ont}}$** | Subsistemas ortogonais impactados | $\ge 0.60 \implies$ Modo Arquitetural (3–7 nós) + GoT. |
-| **$U_{\text{unc}}$** | Incerteza epistêmica / APIs opacas | $> 0.15 \implies$ Probe empírica em `gemini-helium-medium`; escalar para `Gemini Neon (Medium)` (fora do `/swarm`) ou `gemini-helium-xhigh` apenas em último caso se a incerteza crítica persistir. |
+| **$U_{\text{unc}}$** | Incerteza epistêmica / APIs opacas | $> 0.15 \implies$ Probe empírica em `gemini-helium-medium`; se o gargalo for raciocínio/causa-raiz fora do `/swarm`, escalar direto para `Gemini Neon (Medium)` (mais inteligente e rápido); `gemini-helium-xhigh` apenas último caso de execução pesada/concorrência no `/swarm`. |
 | **$B_{\text{bif}}$** | Abordagens arquiteturais concorrentes | $\ge 0.40 \implies$ ToT com poda $A^*$. |
 | **$C_{\text{conc}}$** | Concorrência, locks Win32/NTFS, estado partilhado | $\ge 0.50 \implies$ `FsLockEngine` + `DeterministicAtomicSwap`. |
 | **$S_{\text{sens}}$** | Cinemática 120Hz, GPU, mídia/áudio real | $\ge 0.40 \implies$ `modern_ui_craft` + `tactile_audio_sfx` + `browser_visual_reasoning`. |

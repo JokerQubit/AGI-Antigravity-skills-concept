@@ -40,8 +40,8 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
 7. **Política de Modelos no `/swarm` (Orquestrador Neon Medium; Workers Helium):**
    - **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) está **fora de uso** no plugin (nem orquestrador, nem worker, nem reserva).
    - O orquestrador/coordenador do `/swarm` usa **Gemini 4 Neon Medium** (`gemini-4-neon-medium`); **proibido** spawná-lo como worker do enxame.
-   - Todo worker do `/swarm` recebe `model` **explícito** da família Helium (`low` / `medium` / `xhigh`; tier `high` fora da rota) em `swarm{action:"add"}`, escolhido pela **Matriz de Roteamento Inteligente** (`rule2.md` §3.1). Nunca omitir `model` (omitir herda o modelo do coordenador).
-   - Quota esgotada não se resolve trocando de tier Helium (pool compartilhado): aplicar o Freio de Quota (`rule2.md` §4), nunca cair para Carbon.
+   - Todo worker do `/swarm` recebe `model` **explícito** da família Helium (`low` / `medium` / `xhigh`; `Helium High`, `Neon High`, `Neon XHigh` e `Carbon` fora da rota automática) em `swarm{action:"add"}`, escolhido pela **Matriz de Roteamento Inteligente** (`rule2.md` §3.1). Nunca omitir `model` (omitir herda o modelo do coordenador).
+   - Quota esgotada não se resolve trocando de tier ou de família (**Neon e Helium compartilham o mesmo pool único de cota**): aplicar o Freio de Quota (`rule2.md` §4), nunca cair para Carbon.
 
 ---
 

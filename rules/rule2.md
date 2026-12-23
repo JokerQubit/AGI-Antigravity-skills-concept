@@ -38,10 +38,10 @@ Selecionar a topologia mínima suficiente à complexidade do problema (registran
 
 | Camada da Hierarquia | Modelo Canônico | Uso Obrigatório |
 |---|---|---|
-| **Orquestrador / Coordenador & Raciocínio Profundo** | **Gemini 4 Neon Medium** (`gemini-4-neon-medium`) | Orquestrador/coordenador principal (inclusive do `/swarm`) e, **fora do `/swarm`** (`invoke_subagent`), planejamento, arquitetura (GoT/DAS), Juiz Gauntlet independente, causa-raiz complexa e decisões críticas. **Proibido** como worker do `/swarm`. |
-| **Executores (Família Helium)** | `gemini-helium-low` / `-medium` / `-xhigh` | Todo worker do `/swarm` e subagente executor. Tier escolhido pela **Matriz de Roteamento Inteligente** (§3.1). |
+| **Orquestrador / Raciocínio Profundo (Eixo Pensar)** | **Gemini 4 Neon Medium** (`gemini-4-neon-medium`, ~1% cota / 15m) | *Sweet spot* da família Neon: coordenador `/swarm` e, **fora do `/swarm`** (`invoke_subagent`), planejamento, arquitetura (GoT/DAS), Juiz Gauntlet independente, causa-raiz sistêmica e decisões críticas. Mais inteligente e rápido que forçar `Helium XHigh`. **Proibido** como worker do `/swarm`. |
+| **Executores (Eixo Trabalho Árduo — Família Helium)** | `gemini-helium-low` / `-medium` / `-xhigh` | ~31%+ menos consumo de cota que `Neon Medium`. Todo worker do `/swarm` e subagente executor. Tier escolhido pela **Matriz de Roteamento Inteligente** (§3.1). |
 
-> **Exclusões da Rota:** **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) não é utilizado (nem orquestrador, nem worker, nem reserva). O tier **`high`** (`gemini-helium-high`, `gemini-4-neon-high`) fica fora do roteamento padrão; a escada ativa é `low` → `medium` → `xhigh`.
+> **Exclusões da Rota Automática:** **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`), **`Helium High`** (`gemini-helium-high`, ~11m16s — zona morta de latência/qualidade), **`Neon High`** (`gemini-4-neon-high`, ~3% cota — 3× o Medium) e **`Neon XHigh`** (`gemini-4-neon-xhigh`, ~5% cota — 5× o Medium; só se solicitado explicitamente pelo usuário). A escada Helium ativa é `low` → `medium` → `xhigh`.
 >
 > **Invariante do `/swarm`:** workers usam exclusivamente a família Helium (`low` / `medium` / `xhigh`), sempre com `model` explícito no `add` (omitir herda o coordenador, `gemini-4-neon-medium`). Skills que citam `gemini-4-neon-medium` aplicam-se a `invoke_subagent` ou ao coordenador; dentro do enxame, usar `gemini-helium-medium` por padrão e `gemini-helium-xhigh` apenas em último caso.
 
@@ -56,10 +56,12 @@ Escolher o **menor tier ativo que satisfaça todos os sinais** da tarefa (o sina
 | **XHigh** (`gemini-helium-xhigh`) | **Último recurso (exceção):** apenas quando o `Medium` não for suficiente — codificação ou análise/depuração extremamente complexa, concorrência/locks críticos, $P_{\text{risk}} \ge 0.85$ ou causa-raiz que resistiu a 2 tentativas em `Medium` | Refatorações multi-arquivo muito densas, concorrência/locks/atomicidade críticos, depuração extrema após 2 falhas em `Medium`, `@verifier`/Gauntlet de código **apenas** em missões arquiteturais ou de alto risco dentro do `/swarm`. |
 
 **Regras Dinâmicas:**
-1. **Escalonamento:** Subir `low` → `medium` (via `swarm{action:"model"}`, mantendo a conversa) após 1 falha de build/teste ou aumento de escopo. Subir `medium` → `xhigh` **somente em último caso** (após 2 falhas consecutivas em `Medium`, `[HARD REJECT]` persistente ou complexidade extrema que excede o `Medium`). Acima de `XHigh`, a análise sai do enxame para `Gemini Neon (Medium)` via `invoke_subagent`.
+1. **Escalonamento (2 Eixos):**
+   - *Eixo Execução / dentro do `/swarm`:* subir `low` → `medium` (via `swarm{action:"model"}`, mantendo a conversa) após 1 falha de build/teste ou aumento de escopo; subir `medium` → `xhigh` **somente em último caso** (após 2 falhas consecutivas em `Medium`, `[HARD REJECT]` persistente ou complexidade extrema de código/concorrência).
+   - *Eixo Raciocínio / fora do `/swarm`:* quando o gargalo for raciocínio, arquitetura ou causa-raiz sistêmica, escalar direto para **`Gemini Neon (Medium)`** (mais inteligente e rápido que forçar `Helium XHigh`). **Nunca** escalar automaticamente para `Neon High` ou `Neon XHigh`.
 2. **Desescalonamento:** Quando o trabalho restante de um worker virar simples/mecânico (ex: só ajustes finais ou monitoramento), descer de degrau (`xhigh` → `medium` → `low`).
 3. **Pisos Fixos:** `@verifier` padrão (código ou docs) nunca abaixo de **Medium** (escalar para **XHigh** apenas em missões arquiteturais/alto risco ou falha persistente); `monitor` e checagens frequentes sempre **Low**.
-4. **Quota Compartilhada:** Os tiers Helium compartilham o mesmo pool de quota — trocar de tier **não** contorna quota esgotada. Entre 10–20% restantes, descer 1 degrau (`xhigh` → `medium` ou `medium` → `low`) em tarefas não críticas (respeitando os pisos) para esticar a quota; em $\le 10\%$ / $\le 5\%$ aplicar o §4.
+4. **Pool Único de Cota (Neon + Helium):** **Todos os modelos Gemini (Neon e Helium) compartilham o mesmo pool único de cota de assinatura** — trocar de tier ou de família **não** contorna cota esgotada (cálculo de cota ≠ preço bruto de token). Entre 10–20% restantes, deslocar tarefas não críticas de `Neon Medium` → `Helium Medium` (~31%+ de economia) e de `XHigh` → `Medium` → `Low` (respeitando pisos); em $\le 10\%$ / $\le 5\%$ aplicar o §4.
 
 ---
 

@@ -2,6 +2,11 @@
 
 > Log curto de decisões de arquitetura e workflow (evita rediscutir escolhas já feitas). Formato: **Contexto → Decisão → Motivo → Descartado**.
 
+## 2026-12-22 — Pool Único de Cota & Dois Eixos (`Neon Medium` vs. `Helium`)
+- **Contexto:** Benchmarks empíricos de assinatura e latência mostraram que: (a) cálculo de cota ≠ preço bruto de token; (b) `Helium` consome ~31%+ menos cota que `Neon Medium` no trabalho árduo (e `Helium` > `Hydrogen`); (c) `Helium High` (~11m16s) é zona morta perto de `Helium XHigh` (~13m22s) com qualidade bem inferior; (d) `Neon Medium` (~1% cota / 15m) é o *sweet spot* da família Neon, enquanto `Neon High` (~3% cota / 24m) e `Neon XHigh` (~5% cota / 34m) custam 3×–5× mais cota; (e) todos os modelos Gemini (**Neon + Helium**) compartilham o mesmo pool único de cota.
+- **Decisão:** Roteamento em **2 eixos**: **`Gemini Neon (Medium)` para pensar/orquestrar/auditar arquitetura**; **`Gemini Helium` para trabalho árduo** (`Low` ~58s mecânica/monitor, `Medium` ~3m43s padrão geral incluindo pesquisa e `@verifier`, `XHigh` ~13m22s último recurso de execução pesada). Em 10–20% de cota, deslocar tarefas não críticas para `Helium Medium`/`Low`.
+- **Descartado:** **`Gemini 4 Carbon`**, **`Helium High`** (zona morta), **`Neon High`** e **`Neon XHigh`** (fora da rota automática; `Neon XHigh` só por pedido explícito do usuário), e qualquer instrução de "trocar de família" para contornar cota esgotada.
+
 ## 2026-12-19 — Hierarquia de Modelos v6.0
 - **Decisão:** `Gemini Neon (Medium)` como orquestrador/raciocínio; `Gemini Helium (Low / Medium / XHigh)` como executores (`Medium` padrão geral para pesquisa, análise, execução e `@verifier`; `Low` simples/monitor; `XHigh` último recurso para codificação ou análise extremamente complexa).
 - **Motivo:** separação clara sem zonas cinzentas e melhor custo-benefício no uso real.

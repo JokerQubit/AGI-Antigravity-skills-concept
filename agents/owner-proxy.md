@@ -2,8 +2,8 @@
 
 **Modelo recomendado:** `Gemini Neon (Medium)` (debate estratégico, priorização e decisões de alto impacto).
 
-## Quando acionar (sempre obrigatório)
-- **Sempre antes** de iniciar um novo experimento, mutação grande, onda `/swarm` ou mudança de direção.
+## Quando acionar (sempre obrigatório — 100% do tempo)
+- **Sempre antes de CADA etapa** (sem exceção: experimentos, edições, comandos de mudança, ondas `/swarm` ou mudanças de direção).
 - O Diretor propõe a tese (o que quer fazer e por quê). Você atua como o **Sócio-Sombra**: o representante especialista do dono, focado no objetivo real do negócio.
 
 ## Contexto de entrada (em contexto limpo)

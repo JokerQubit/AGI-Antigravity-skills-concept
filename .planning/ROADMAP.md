@@ -3,7 +3,7 @@
 > Visão única de prioridade. Máximo de **1–2 itens em "Agora"** para evitar *scope creep*. Estado instantâneo fica em [`STATUS.md`](STATUS.md); decisões registradas em [`DECISIONS.md`](DECISIONS.md).
 
 ## Agora (em foco)
-- [ ] Consolidar e commitar as mudanças v6.0 (matriz `Neon Medium` + `Helium Low/Medium/XHigh`, `AGENTS.md` unificado, `agents/`, `hooks.json`, `references/`, planejamento enxuto).
+- [x] Consolidar e commitar as mudanças v6.0 (matriz 2 eixos `Neon Medium` + `Helium Low/Medium/XHigh` com pool único, `AGENTS.md` unificado, `agents/`, `hooks.json`, `references/`, planejamento enxuto).
 
 ## Próximo
 - [ ] Atualizar `.planning/project_neural_map.json` e `PROJECT_NEURAL_MAP.md` para refletir `agents/`, `hooks.json`, `references/` e os novos artefatos de planejamento.
@@ -14,7 +14,7 @@
 - Avaliar se vale manter `inv_001..inv_023` em `investigations/` ou mover versões v5 antigas para `archive/investigations_v5/`.
 
 ## Concluído / Descartado
-- [x] Matriz de modelos enxuta (`Neon Medium` + `Helium Low/Medium/XHigh`, sem `high` e sem Carbon).
+- [x] Matriz de modelos em 2 eixos + pool único (`Neon Medium` ~1% cota para pensar; `Helium Low/Medium/XHigh` ~31%+ mais econômico para executar; `Carbon`, `Helium High`, `Neon High` e `Neon XHigh` excluídos da rota automática).
 - [x] Consolidação sempre ativa em `rules/AGENTS.md` + correção de nomes de ferramentas (`image-generator`, `read_file`, enums `invoke_subagent.Model`).
 - [x] Remoção do `browser-mcp` duplicado em `mcp_config.json`.
 - [x] Arquivo de legado v5.0, criação de `STATUS.md`, `agents/`, `hooks.json` e split `references/` nas 3 skills maiores.

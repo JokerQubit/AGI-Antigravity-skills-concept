@@ -37,18 +37,18 @@ Generic agent setups break down on real repositories: rules bloat context, paral
 
 ## ⚡ Model Routing & The ≤10% Quota Brake
 
-Routing is explicit and minimal — **Gemini 4 Neon Medium** coordinates and handles deep reasoning, while a **3-step Helium ladder** handles execution (**tier `high` and Carbon are excluded from the route**):
+Routing optimizes two separate axes inside a **single shared Gemini quota pool** — **`Gemini Neon (Medium)` to think** (~1% quota sweet spot, faster and smarter than forcing Helium to max) and **`Gemini Helium` to build** (~31%+ less subscription quota than `Neon Medium`). **`Carbon`, `Helium High` (dead zone: ~11m16s vs ~13m22s for xHigh), `Neon High` (~3% quota), and `Neon XHigh` (~5% quota) are excluded from automatic routing**:
 
 | Role | Model ID (`invoke_subagent.Model`) | When It Runs |
 | :--- | :--- | :--- |
-| **Orchestrator & Deep Reasoning** | `gemini-4-neon-medium` (`Gemini Neon (Medium)`) | `/swarm` coordinator, GoT/DAS architecture, planning, root-cause analysis, independent Red Team audits. Never spawned as a `/swarm` worker. |
-| **Simple & Monitoring** | `gemini-helium-low` (`Gemini Helium (Low)`) | Trivial commands, frequent task `monitor` workers, read/grep/status checks, routine git steps. |
-| **Standard Default** | `gemini-helium-medium` (`Gemini Helium (Medium)`) | Default for most work: research, everyday analysis, well-specified features, Direct Mode tasks, docs, tests, default code/doc `@verifier` workers. |
-| **Last-Resort Complex** | `gemini-helium-xhigh` (`Gemini Helium (XHigh)`) | **Last resort only:** extremely complex coding or analysis beyond `Medium`, critical concurrency/locks, root causes persisting after 2 `Medium` failures, or architectural/high-risk code `@verifier` workers. |
+| **Orchestrator & Deep Reasoning (Think Axis)** | `gemini-4-neon-medium` (`Gemini Neon (Medium)`) | `/swarm` coordinator, GoT/DAS architecture, planning, systemic root-cause analysis, independent Red Team audits (~1% quota sweet spot). Never spawned as a `/swarm` worker. |
+| **Simple & Monitoring (Build Axis)** | `gemini-helium-low` (`Gemini Helium (Low)`) | Trivial commands, frequent task `monitor` workers, read/grep/status checks, routine git steps (~58s). |
+| **Standard Default (Build Axis)** | `gemini-helium-medium` (`Gemini Helium (Medium)`) | Default for most work: research, everyday analysis, well-specified features, Direct Mode tasks, docs, tests, default code/doc `@verifier` workers (~3m43s, ~31%+ quota savings vs `Neon Medium`). |
+| **Last-Resort Complex (Build Axis)** | `gemini-helium-xhigh` (`Gemini Helium (XHigh)`) | **Last resort only:** extremely complex coding/concurrency beyond `Medium`, root causes persisting after 2 `Medium` failures, or architectural/high-risk code `@verifier` workers inside `/swarm` (~13m22s). |
 
 **Dynamic Rules:**
-- **Escalation:** step up `low` → `medium` after a build/test failure or scope growth. Escalate `medium` → `xhigh` **only as a last resort** (after 2 consecutive `Medium` failures, persistent `[HARD REJECT]`, or extreme complexity beyond `Medium`). Above `xhigh`, escalate outside `/swarm` to `Gemini Neon (Medium)`.
-- **Quota Brake ($\le 10\%$ / $\le 5\%$):** check `swarm{action:"models"}` before new waves. At $\le 10\%$, stop spawning new waves and finish only in-flight atomic writes. At $\le 5\%$, land work, shut down active subagents/workers, save a checkpoint in `.planning/ledger/`, and schedule resumption with `schedule` after `quota_resets`. *(Helium tiers share one quota pool — switching tiers does not bypass exhaustion.)*
+- **2-Axis Escalation:** For **execution / inside `/swarm`**, step `low` → `medium` after a build/test failure or scope growth, and `medium` → `xhigh` **only as a last resort** (after 2 consecutive `Medium` failures or extreme complexity). For **reasoning / architecture / systemic root-cause outside `/swarm`**, escalate straight to `Gemini Neon (Medium)` (never automatically to `Neon High`/`Neon XHigh`).
+- **Single-Pool Quota Brake ($\le 10\%$ / $\le 5\%$):** **All Gemini models (Neon + Helium) share one subscription quota pool** — switching tiers or families does **not** bypass exhaustion. At **10–20%**, shift non-critical work from `Neon Medium` → `Helium Medium`/`Low`. At **$\le 10\%$**, stop spawning new waves and finish only in-flight atomic writes. At **$\le 5\%$**, land work, shut down active subagents/workers, save a checkpoint in `.planning/ledger/`, and schedule resumption with `schedule` after `quota_resets`.
 
 ---
 
