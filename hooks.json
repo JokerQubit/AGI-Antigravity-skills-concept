@@ -6,7 +6,21 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python scripts/hook_guard.py",
+            "command": "python -S scripts/hook_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "ssot-write-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -S scripts/ssot_write_gate.py",
             "timeout": 5
           }
         ]
@@ -20,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python scripts/rsi_collector.py",
+            "command": "python -S scripts/rsi_collector.py",
             "timeout": 5
           }
         ]
@@ -31,7 +45,7 @@
     "PreInvocation": [
       {
         "type": "command",
-        "command": "python scripts/context_guard.py",
+        "command": "python -S scripts/context_guard.py",
         "timeout": 5
       }
     ]
@@ -40,8 +54,29 @@
     "PreInvocation": [
       {
         "type": "command",
-        "command": "python scripts/rsi_learn_reminder.py",
+        "command": "python -S scripts/rsi_learn_reminder.py",
         "timeout": 5
+      }
+    ]
+  },
+  "skill-auto-router": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python -S scripts/skill_router.py",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|invoke_subagent|swarm",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -S scripts/skill_router.py",
+            "timeout": 5
+          }
+        ]
       }
     ]
   }

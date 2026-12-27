@@ -14,22 +14,18 @@ from pathlib import Path
 THRESHOLDS = (
     (
         280,
-        "Contexto muito longo (>=280 passos). Antes de novas mutacoes grandes, "
-        "atualize .planning/STATUS.md, gere .planning/HANDOFF.md usando "
-        ".planning/templates/handoff_template.md e recomende abrir um novo chat "
-        "com o prompt de retomada.",
+        "[Aviso de Rotação] Contexto longo (>=280 passos). Ao concluir a etapa atual, "
+        "atualize `.planning/STATUS.md` e `.planning/HANDOFF.md` e sugira novo chat.",
     ),
     (
         200,
-        "Sessao longa (>=200 passos). Se houver troca de fase ou repeticao de "
-        "erro, considere rodar uma revisao fria via agents/devils-advocate.md ou "
-        "preparar .planning/HANDOFF.md para rotacionar o chat.",
+        "[Aviso de Rotação] Sessão longa (>=200 passos). Na próxima troca de fase, "
+        "considere preparar `.planning/HANDOFF.md` para rotacionar o chat.",
     ),
     (
         120,
-        "Sessao estendida (>=120 passos). Fique atento a sinais de tunnel vision "
-        "(mesmo erro >=2x ou escopo crescendo). Use /compact ou planeje handoff "
-        "via .planning/HANDOFF.md ao fechar a etapa atual.",
+        "[Aviso de Rotação] Sessão estendida (>=120 passos). Ao fechar a etapa atual, "
+        "considere `/compact` ou handoff via `.planning/HANDOFF.md`.",
     ),
 )
 
@@ -70,8 +66,9 @@ def main() -> int:
         print("{}")
         return 0
 
-    # Check only once per user turn to keep latency near zero during tool loops.
-    if payload.get("invocationNum", 0) != 0:
+    # Check at turn start and every 20 invocations inside long tool loops.
+    inv_num = int(payload.get("invocationNum") or 0)
+    if inv_num != 0 and inv_num % 20 != 0:
         print("{}")
         return 0
 

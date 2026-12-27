@@ -1,6 +1,6 @@
 ---
 name: fractal_thought_graph
-description: "Hyper-Cortex v6.0 Project Neural Map & Lean Modular Thought Graph. Use when creating or refreshing .planning/project_neural_map.json and PROJECT_NEURAL_MAP.md (architecture topology, API/type contracts, dependency graph, ADRs, anti-pattern registry), decomposing Architectural missions into a 3-7 node Lean Modular Graph in .planning/nodes/, compiling Epoch II implementation_plan.md dispatch matrices, or reopening Epoch I after a Gauntlet [HARD REJECT]."
+description: "Map codebase, update project_neural_map.json / PROJECT_NEURAL_MAP.md, decompose architectural missions (3-7 nodes). Mapa Neural, arquitetura/contratos ou decomposição modular."
 ---
 
 # Fractal Thought Graph & Project Neural Map Playbook — v6.0

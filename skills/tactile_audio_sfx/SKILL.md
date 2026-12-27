@@ -1,7 +1,7 @@
 ---
 name: tactile_audio_sfx
 version: 6.0.0
-description: "Use when adding sound effects, tactile click/hover/confirmation audio, Web Audio API managers, or spatial UI audio to any web app or game. Bans synthesized oscillator/math audio (OscillatorNode, Math.sin), mandates real acoustic Foley via scripts/sfx_tool.py (YouTube surgical slicing & Freesound CC0), differential EBU R128 LUFS normalization (-16 UI / -14 critical), SFM spectral anti-fraud verification, sub-5ms anti-click envelopes, 20Hz DC blocker, and 3D viewport HRTF PannerNode spatialization."
+description: "Sound effects, tactile click/hover SFX, Web Audio, spatial HRTF (bans OscillatorNode; uses CC0 Foley via sfx_tool.py). Adicionar som, SFX ou áudio espacial."
 ---
 
 # Tactile Audio Engineering: Real Acoustic Foley & Spatial HRTF — Hyper-Cortex v6.0

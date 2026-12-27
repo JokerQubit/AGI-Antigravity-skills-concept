@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "updated_at": "YYYY-MM-DD",
+  "harnesses": [
+    {
+      "id": "main-harness",
+      "path": "scripts/run_harness.py",
+      "command": "python scripts/run_harness.py --profile full",
+      "role": "Runner único parametrizável de validação e composição",
+      "status": "ACTIVE"
+    }
+  ],
+  "entries": [
+    {
+      "id": "example-component",
+      "kind": "module",
+      "canonical_path": "src/example_component.py",
+      "owner_symbol": "ExampleComponent",
+      "purpose": "Descrição objetiva da responsabilidade única",
+      "status": "ACTIVE",
+      "harness_flag": "--with example-component",
+      "aliases": [],
+      "superseded_by": null,
+      "verified_by": "pytest tests/test_example_component.py",
+      "tags": ["example"],
+      "updated_at": "YYYY-MM-DD"
+    }
+  ],
+  "invariants": [
+    "Evoluir componentes ACTIVE in-place; nunca criar arquivos *_v2, *_new ou *_final.",
+    "Todo novo módulo/filtro/guarda EXPERIMENTAL deve rodar via flag no harness único antes de promoção."
+  ]
+}

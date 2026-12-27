@@ -1,7 +1,7 @@
 ---
 name: github_sovereign_workflow
 version: 6.0.0
-description: "Use when starting risky refactors, schema or rule overhauls, destructive git operations, or multi-agent swarm waves (mandatory pre-flight snapshot commit), or when staging (git add .), committing (conventional commits), pushing, verifying remotes/upstreams, checking .gitignore/secrets/large binaries, or recovering branches safely on Git/GitHub."
+description: "Pre-risk git snapshot, safe stage/commit/push, secrets/.gitignore/large binary audit, branch recovery. Backup pré-risco, git add/commit/push seguro e entrega GitHub."
 ---
 
 # GitHub Sovereign Backup & Safe Delivery Workflow — v6.0
@@ -134,3 +134,8 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($Upstream)) {
 - [ ] **3. Controle de Tamanho:** Nenhum binário inadvertido `> 10 MB` adicionado ao histórico Git.
 - [ ] **4. Conventional Commit Limpo:** Mensagem clara descrevendo escopo e intenção, sem `--no-verify`.
 - [ ] **5. Push & Remoto Verificados:** `git push` concluído com `$LASTEXITCODE === 0`, upstream configurado e `git status` limpo.
+
+---
+
+## Próximo Passo / Handoff
+- Antes do push em entregas relevantes, confirmar homologação prévia via [`forensic_adversarial_auditor`](../forensic_adversarial_auditor/SKILL.md) quando aplicável; após push confirmado, encerrar o ciclo registrando aprendizados via [`autonomous_rsi_engine`](../autonomous_rsi_engine/SKILL.md).

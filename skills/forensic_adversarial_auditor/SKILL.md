@@ -1,7 +1,7 @@
 ---
 name: forensic_adversarial_auditor
 version: 6.0.0
-description: "Use when auditing completed work as an independent Red Team Judge, verifying checklists against physical disk evidence, running the 5-pass Sovereign Gauntlet, performing CAFE premise fuzzing, validating stack compilers, checking UI renders via browser-mcp, or enforcing <=10% quota checkpoint safety."
+description: "Independent Red Team audit of code/PRs/deliverables (5-pass Gauntlet, zero-stub, build/test, browser QA). Auditar entregas, revisão adversarial e portões G-0..G-4."
 ---
 
 # Forensic Adversarial Auditor & Continuous Red Team Engine — v6.0
@@ -10,16 +10,11 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 
 ---
 
-## 1. Segregação do Juiz, Hierarquia de Modelos & Trava de Cota (`<= 10%`)
+## 1. Segregação do Juiz & Trava de Cota (`<= 10%`)
 
 - **Proibição da Auto-Auditoria:** Quem implementou ou coordenou a mutação não pode homologar o próprio trabalho. Despache obrigatoriamente um auditor independente em contexto limpo via `invoke_subagent` ou worker dedicado no `/swarm`.
-- **Modelo Recomendado (Hierarquia v6.0):**
-  - **Gauntlet Soberano (Portão G-4) & Análise Complexa:** **`gemini-4-neon-medium`** (**Gemini 4 Neon Medium** — orquestração, planejamento, Red Team, falsificação de premissas e auditoria arquitetural).
-  - **Portões Inline Rápidos (G-0 a G-3) / Economia de Cota (10–20%):** **`gemini-helium-medium`** (padrão; ~31%+ mais econômico em cota no mesmo pool único; escalar para **`gemini-helium-xhigh`** apenas em auditorias de código críticas/alto risco dentro do `/swarm`). Em `<= 10%`, vale o freio global + `schedule`.
-- **Trava de Cota (`<= 10%`) & Checkpoint:** Antes de despachar o subagente Juiz, verifique a cota restante (`swarm{action:"models"}` / alertas `[quota]`). Se a cota Gemini restante estiver **`<= 10%`**:
-  1. **NÃO dispare** novas ondas de Gauntlet para evitar travar o modelo no meio da auditoria.
-  2. Persista o estado da auditoria pendente, artefatos alvo e checklist em `.planning/ledger/`.
-  3. Agende a retomada automática via `schedule` para `quota_resets`.
+- **Modelo:** Siga a hierarquia oficial em [`AGENTS.md`](../../rules/AGENTS.md) §6.1 (`Gemini Neon (Medium)` para Gauntlet soberano G-4 / auditoria arquitetural fora do `/swarm`; `gemini-helium-medium` para verificações padrão G-0..G-3 e `@verifier` no `/swarm`; `gemini-helium-xhigh` apenas em último caso).
+- **Trava de Cota (`<= 10%`) & Checkpoint:** Antes de despachar o Juiz, verifique `swarm{action:"models"}` / alertas `[quota]`. Em `<= 10%`: não dispare novas ondas de Gauntlet, persista o estado da auditoria em `.planning/ledger/` e agende retomada via `schedule` para `quota_resets`.
 
 ```json
 {
@@ -42,16 +37,16 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 |---|---|---|---|
 | **G-0** | Ingestão | Escopo, selo de ingestão, detecção de ambiguidades e premissas não testadas | Premissa cega ou falta de grounding |
 | **G-1** | Investigação | Ortogonalidade de papéis, ausência de batching preguiçoso e leitura 100% | Leitura parcial ou laudos vazios |
-| **G-2** | Planejamento | Disjunção de arquivos ($\text{FileSet}_i \cap \text{FileSet}_j = \emptyset$), `CONTRACT_HOLD` e checklists falsificáveis | Colisão de escrita ou checklist abstrato |
-| **G-3** | Execução | Mutação física confirmada, zero *Advisory Code Dump*, `view`/`read_file` antes de editar | Código apenas no chat ou tool bypass |
-| **G-4** | Homologação | **Gauntlet de 5 Passadas (Seção 3)** executado por Juiz independente | Score $Q < 0.95$ ou qualquer infração crítica |
+| **G-2** | Planejamento | Disjunção de arquivos (`FileSet` disjuntos), `CONTRACT_HOLD` e checklists falsificáveis | Colisão de escrita ou checklist abstrato |
+| **G-3** | Execução | Mutação física confirmada, zero *Advisory Code Dump*, `read_file` antes de editar | Código apenas no chat ou tool bypass |
+| **G-4** | Homologação | **Gauntlet de 5 Passadas (Seção 3)** executado por Juiz independente | Qualquer item `FAIL` no checklist binário da Seção 6 |
 
 ---
 
 ## 3. O Roteiro das Cinco Passadas do Gauntlet Soberano (G-4)
 
 ### Passada 0 — Auditoria Popperiana de Evidência Física
-- Para cada item marcado `[x]` no plano ou relatório, exija $\langle \text{FilePath}, \text{LineRange}, \text{CommandOutput} \rangle$.
+- Para cada item marcado `[x]` no plano ou relatório, exija `<FilePath, LineRange, CommandOutput>`.
 - Inspecione os trechos via `read_file` e rode os comandos de verificação via `run_command`.
 - Checklist marcado sem correspondência real no disco dispara `[HARD REJECT: FRAUDULENT_CHECKLIST_SIGNOFF]`.
 
@@ -62,7 +57,7 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 
 ### Passada 2 — Varredura Zero-Stub, Contratos & Compiladores Nativos
 1. Varredura de código morto/incompleto: `rg -n "TODO|FIXME|pass\b|return null|return \{\}|: any\b" <src_dir>` (ajustado à linguagem alvo). Qualquer stub de produção aciona `NON_ACCEPTANCE_ZERO_STUB_VIOLATION`.
-2. **Compilador / Validador Nativo do Stack ($LASTEXITCODE === 0):**
+2. **Compilador / Validador Nativo do Stack (`$LASTEXITCODE === 0`):**
    - Lua / MTA:SA: `luac -p <file.lua>`
    - TypeScript / Web: `tsc --noEmit` + lint + build
    - Rust: `cargo check --all-targets` / `cargo clippy -- -D warnings`
@@ -71,8 +66,8 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 
 ### Passada 3 — Craft Perceptual, Óptica & Áudio Físico (Quando Aplicável)
 - **Animação 120Hz/ProMotion:** Molas de 2ª ordem em `transform`/`opacity` (`modern_ui_craft`); rejeite `transition-all` duro (`NON_ACCEPTANCE_AMATEUR_CSS_TRANSITION`).
-- **Mídia & Ícones:** Zero ícones Unicode improvisados (`↗`, `▶`) em lugar de assets reais/vetoriais limpos; zero placeholders.
-- **Áudio:** Apenas samples físicos reais via `~/.gemini/config/plugins\agi-research\scripts\sfx_tool.py` / CC0 (`tactile_audio_sfx`); rejeite síntese por oscilador (`NON_ACCEPTANCE_SYNTHETIC_NOISE_AUDIO`).
+- **Mídia & Ícones:** Zero ícones Unicode improvisados em lugar de assets reais/vetoriais limpos; zero placeholders.
+- **Áudio:** Apenas samples físicos reais via `~/.gemini/config/plugins/agi-research/scripts/sfx_tool.py` / CC0 (`tactile_audio_sfx`); rejeite síntese por oscilador (`NON_ACCEPTANCE_SYNTHETIC_NOISE_AUDIO`).
 
 ### Passada 4 — Inspeção Perceptual no Chrome Real (`browser-mcp`, Quando Aplicável)
 - Navegue via `browser_navigate`, aguarde rede estável e execute medição perceptual (`browser_visual_reasoning`):
@@ -85,7 +80,7 @@ Playbook operacional da **Mente Juíza Independente (Epistemic Red Team Lead)** 
 ## 4. CAFE v6.0 (Cognitive Assumption Fuzzing Engine) & Vetores de Fragilidade
 
 Nenhuma premissa arquitetural vira contrato sem sobreviver a 3 ataques:
-1. **Premise Inversion:** Assuma $\neg P$ — o sistema degrada com segurança ou corrompe estado?
+1. **Premise Inversion:** Assuma a negação da premissa — o sistema degrada com segurança ou corrompe estado?
 2. **Boundary & Resource Stress:** Teste disco cheio, lock NTFS (`EBUSY`), 0ms/alta latência, offline, 240Hz, ausência de GPU/WebGL.
 3. **Semantic Perturbation:** Varie inputs adjacentes e concorrência para expor acoplamentos ocultos.
 
@@ -137,15 +132,18 @@ CORREÇÃO EXIGIDA:
 
 ---
 
-## 6. Métrica de Homologação Final ($Q \ge 0.95$)
+## 6. Checklist Binário de Homologação Final (`[PASS | FAIL]`)
 
-O sign-off `[HOMOLOGATED_SUCCESS]` só é emitido quando todas as travas binárias passam e o índice composto atinge $Q \ge 0.95$:
+O sign-off `[HOMOLOGATED_SUCCESS]` só é emitido quando **100% dos itens aplicáveis forem `PASS`** (zero `FAIL`):
 
-$$Q = 0.20 C_{\text{correct}} + 0.20 C_{\text{zero\_stub}} + 0.20 C_{\text{resilience}} + 0.15 C_{\text{craft}} + 0.15 C_{\text{depth}} + 0.10 C_{\text{metacognitive}} \ge 0.95$$
+- [ ] **Evidência Física (`Passada 0`):** Todo item marcado `[x]` foi confirmado via `read_file` e/ou comando real com saída registrada.
+- [ ] **Escopo & Isolamento (`Passada 1`):** Zero *Prompt Bleed*, zero contaminação entre polos (Global vs. Projeto) e aderência ao modo (`DIRECT` 0 nós / `ARCHITECTURAL` 3–7 nós).
+- [ ] **Zero-Stub & Build Real (`Passada 2`):** Varredura sem `TODO`/`FIXME`/`pass`/`return null`/`any` em produção; compilador, lint e testes nativos retornaram `$LASTEXITCODE === 0`.
+- [ ] **Resiliência & Erros Explícitos:** Falhas e bordas tratadas explicitamente (`Result<T, E>` ou equivalente; sem `catch` vazio), locks/atomicidade preservados.
+- [ ] **Craft & Browser QA (`Passadas 3–4`, se aplicável):** Sem `transition-all` duro, sem áudio sintético; em UI web, `browser-mcp` confirmou zero erros de console/404, `CLS === 0.000` e `INP <= 16ms`.
+- [ ] **CAFE & Segregação:** Juiz independente em contexto limpo (zero auto-auditoria) validou casos de borda/inversão de premissa.
 
-- **$C_{\text{correct}}$:** 100% de aderência ao pedido, contratos e testes reais.
-- **$C_{\text{zero\_stub}}$:** Zero stubs, placeholders ou código morto.
-- **$C_{\text{resilience}}$:** Tratamento explícito de erros (`Result<T, E>`), bordas e locks.
-- **$C_{\text{craft}}$:** Excelência sensorial/ergonômica aplicável ao stack (120Hz/browser-mcp em UI; budgets/dialeto em sistemas).
-- **$C_{\text{depth}}$:** Profundidade fim-a-fim completa (grafo modular denso 3–7 nós no modo arquitetural ou execução cirúrgica completa no modo direto, sem batching nem atalhos).
-- **$C_{\text{metacognitive}}$:** Aprovação no fuzzing CAFE, zero vazamento entre polos e validação aprovada pelo compilador nativo do stack (`$LASTEXITCODE === 0`).
+---
+
+## Próximo Passo / Handoff
+- Após `[HOMOLOGATED_SUCCESS]`: realizar commit/push seguro via [`github_sovereign_workflow`](../github_sovereign_workflow/SKILL.md) e registrar pós-mortem / aprendizados via [`autonomous_rsi_engine`](../autonomous_rsi_engine/SKILL.md).

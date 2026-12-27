@@ -20,5 +20,6 @@
 |---|---|---|
 | ... | ... | ... |
 
-## 5. Arquivos-alvo previstos
+## 5. Composição SSOT & Arquivos-alvo previstos
+- **Dono Canônico SSOT:** *(evoluir `<id/path>` in-place vs. novo registro `EXPERIMENTAL` no harness único)*
 - `...`

@@ -6,32 +6,14 @@ Governa a auto-descoberta de skills, o padrão de contexto permanente de projeto
 
 ---
 
-## 1. Tabela de Auto-Roteamento de Skills (15 Skills do Plugin + Host/Projeto)
+## 1. Auto-Roteamento & Composição de Skills
 
-As skills não dependem de comando literal do usuário. Ao detectar o **intent ou sintoma** correspondente, carregue o `SKILL.md` via `read_file` antes de executar:
-
-| Skill (`skills/<nome>/SKILL.md`) | Gatilho de Auto-Ativação (Quando Carregar) |
-|---|---|
-| [`universal_prompt_refiner`](../skills/universal_prompt_refiner/SKILL.md) | Nova missão, requisitos ambíguos, necessidade de classificação Direto vs. Arquitetural ou emissão de `.planning/refiner_seal.json`. |
-| [`adaptive_token_governance`](../skills/adaptive_token_governance/SKILL.md) | Dimensionamento de orçamento/ondas, detecção de drawdown cognitivo ou acionamento do Freio de Quota $\le 10\%$. |
-| [`dynamic_thought_router`](../skills/dynamic_thought_router/SKILL.md) | Escolha ou troca dinâmica de topologia cognitiva (LCS, ToT $A^*$, GoT, DAS $K \le 3$). |
-| [`fractal_thought_graph`](../skills/fractal_thought_graph/SKILL.md) | Missão Arquitetural (3–7 nós em `.planning/nodes/`) ou criação/atualização do Project Neural Map. |
-| [`swarm_orchestration`](../skills/swarm_orchestration/SKILL.md) | Coordenação de enxames, `.planning/synaptic_bus.json`, contratos 5 fases, SCDA e locks concorrentes. |
-| [`hardened_clean_architecture`](../skills/hardened_clean_architecture/SKILL.md) | Qualquer criação/refatoração de código de produção, portas/adaptadores, `Result<T,E>`, `FsLockEngine`, `DeterministicAtomicSwap`. |
-| [`modern_ui_craft`](../skills/modern_ui_craft/SKILL.md) | Qualquer interface visual, layout, CSS, animação, componente interativo ou geração de mídia via subagente `image-generator`. |
-| [`tactile_audio_sfx`](../skills/tactile_audio_sfx/SKILL.md) | Qualquer feedback sonoro, SFX ou spatial audio (gravações reais CC0 via `~/.gemini/config/plugins/agi-research/scripts/sfx_tool.py`; veto a síntese). |
-| [`browser_visual_reasoning`](../skills/browser_visual_reasoning/SKILL.md) | Inspeção/validação de aplicação web no Chrome real via `browser-mcp` (120Hz, CLS=0, INP $\le 16$ms, console limpo). |
-| [`forensic_adversarial_auditor`](../skills/forensic_adversarial_auditor/SKILL.md) | Auditoria independente (Época IV), Gauntlet Red Team, verificação de portões G-0..G-4 e emissão de `[HARD REJECT]`. |
-| [`autonomous_computer_use`](../skills/autonomous_computer_use/SKILL.md) | Comandos shell/PowerShell, builds, servidores, portas presas (`EADDRINUSE`), processos zumbis ou locks Win32/caches. |
-| [`spoke_rule_factory`](../skills/spoke_rule_factory/SKILL.md) | Repositório novo ou sem `.agents/rules/`, necessidade de regras/skills isoladas de nicho (Polo de Projeto). |
-| [`autonomous_rsi_engine`](../skills/autonomous_rsi_engine/SKILL.md) | Post-Mortem após atrito/falha recorrente ou criação/refinamento autônomo de skills/regras (Dual-Pole RSI). |
-| [`github_sovereign_workflow`](../skills/github_sovereign_workflow/SKILL.md) | Backup pré-risco, validação de secrets/binários e conclusão segura com `git add .`, `git commit` e `git push`. |
-| [`rigorous_analysis_protocol`](../skills/rigorous_analysis_protocol/SKILL.md) | Research/análise rigorosa, engenharia reversa e código de produção (sem stubs, edições cirúrgicas, build/testes reais), separação epistêmica, checklists de sistemas e relatório em 4 partes (`rule4.md`). |
+A tabela canônica das 16 skills do plugin e seus gatilhos de carregamento reside em [`AGENTS.md`](AGENTS.md) §6.3 (carregar via `read_file` antes de executar).
 
 **Descoberta Complementar (Host & Polo de Projeto):**
 - Verificar também skills do **Polo de Projeto** em `<repo_root>/.agents/skills/*/SKILL.md` quando existirem.
 - Integrar skills nativas do host Antigravity quando cabível (`antigravity-guide`, `agy-customizations`, `automation`, `generative_ui`, `plugin`, `run-workflow`, `ui-plugin-navigation`, `migrate-agent-settings`, `migrate-workflows`; `swarm_monitor` apenas pelo worker monitor).
-- **Composabilidade (UISC):** Combinar skills em cadeia sequencial ($\circ$), paralela disjunta ($\otimes$) ou adversarial ($\rhd$), respeitando a precedência `Auditor > Execução > UI`.
+- **Composabilidade (UISC):** Combinar skills em cadeia sequencial, paralela disjunta ou adversarial, respeitando a precedência `Auditor > Execução > UI`.
 
 ---
 

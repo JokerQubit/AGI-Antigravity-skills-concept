@@ -4,3 +4,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .planning/post_mortem/
+.planning/rsi/candidates/rsi_*.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.tmp/
+*.tmp.*

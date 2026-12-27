@@ -1,7 +1,7 @@
 ---
 name: hardened_clean_architecture
 version: 6.0.0
-description: "Use when building, refactoring, or reviewing backend services, APIs, domain logic, file persistence, concurrency locks, or TypeScript/Node modules. Enforces decoupled Clean Architecture (core/use_cases/adapters), zero-allocation Result<T,E>/Option<T> error handling, DeterministicAtomicSwap with dual SHA-256 verification, FsLockEngine (O_CREAT|O_EXCL), full-jitter backoff polling, and strict zero-stub production code."
+description: "Build/refactor backend services, APIs, domain logic, atomic persistence, concurrency locks (Result<T,E>, FsLockEngine, zero-stub). Backend, APIs, atomicidade ou concorrência."
 ---
 
 # Hardened Clean Architecture & Defensive Concurrency — Hyper-Cortex v6.0
@@ -49,3 +49,8 @@ Ciclo obrigatório de 6 fases para gravações críticas:
 - [ ] **Polling Resiliente:** zero `sleep` fixo em loop.
 - [ ] **Zero Vazamento Interno:** sem jargão de governança em UIs, logs ou APIs.
 - [ ] **Build & Testes:** compilador/typecheck/testes limpos (`$LASTEXITCODE === 0`).
+
+---
+
+## Próximo Passo / Handoff
+- Código validado em build/testes segue para auditoria independente via [`forensic_adversarial_auditor`](../forensic_adversarial_auditor/SKILL.md) (`agents/code-verifier.md`) e, após homologação, entrega segura via [`github_sovereign_workflow`](../github_sovereign_workflow/SKILL.md).

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 
@@ -15,6 +16,28 @@ DESTRUCTIVE_RE = re.compile(
     r"|\brm\s+-[a-zA-Z]*r[a-zA-Z]*f\b)",
     re.IGNORECASE,
 )
+SHELL_PROLIFERATION_RE = re.compile(
+    r"(?:Set-Content|Out-File|New-Item|Copy-Item|\bcp\b|\btee\b|>{1,2}|open\([^)]*['\"][wa])"
+    r"[^\n;]*?([\w./\\-]+_(?:v[2-9]\d*|new|final\d*|copy|alt|backup|fixed|old|bkp)\.(?:py|ts|tsx|js|jsx|go|rs|cs))\b",
+    re.IGNORECASE,
+)
+
+
+def _is_marathon_active(payload: dict) -> bool:
+    art_dir = str(payload.get("artifactDirectoryPath") or "")
+    conv_id = str(payload.get("conversationId") or "default")
+    if art_dir:
+        state_file = os.path.join(art_dir, "scratch", ".skill_router_state.json")
+        try:
+            with open(state_file, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            skills = data.get(conv_id)
+            if isinstance(skills, list) and "autonomous_marathon_loop" in skills:
+                return True
+        except Exception:
+            pass
+    cwd = str(payload.get("cwd") or "")
+    return bool(cwd and os.path.isfile(os.path.join(cwd, ".planning", "MARATHON_ACTIVE")))
 
 
 def _ask(reason: str) -> int:
@@ -54,6 +77,15 @@ def main() -> int:
     # Prompt before destructive git/shell cleanup commands
     if DESTRUCTIVE_RE.search(cmd):
         return _ask("Destructive git/filesystem command detected. Confirm before proceeding.")
+
+    # Guard against bypassing write_file SSOT gate via shell file creation/copy
+    prolif = SHELL_PROLIFERATION_RE.search(cmd)
+    if prolif and not _is_marathon_active(payload):
+        target_name = os.path.basename(prolif.group(1))
+        return _ask(
+            f"Shell command creates proliferation file '{target_name}'. "
+            "Edit canonical file in-place or use harness flags instead."
+        )
 
     print(json.dumps({"decision": "allow"}))
     return 0

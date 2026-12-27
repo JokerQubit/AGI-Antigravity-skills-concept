@@ -88,9 +88,9 @@ def _extract_error_text(payload: dict[str, object]) -> str:
     return ""
 
 
-def _update_runtime_failure_counter(artifact_dir: str, failed: bool) -> None:
+def _update_runtime_failure_counter(artifact_dir: str, failed: bool) -> int:
     if not artifact_dir:
-        return
+        return 0
     rt_path = Path(artifact_dir) / "scratch" / ".rsi_runtime.json"
     try:
         state: dict[str, int] = {}
@@ -105,6 +105,70 @@ def _update_runtime_failure_counter(artifact_dir: str, failed: bool) -> None:
             state["consecutive_failures"] = 0
         rt_path.parent.mkdir(parents=True, exist_ok=True)
         rt_path.write_text(json.dumps(state), encoding="utf-8")
+        return state.get("consecutive_failures", 0)
+    except Exception:
+        return 0
+
+
+def _emit_runtime_skill_signal(
+    artifact_dir: str,
+    conv_id: str,
+    error: str,
+    consecutive_failures: int = 0,
+) -> None:
+    if not artifact_dir or not error:
+        return
+    err_low = error.lower()
+    signals_to_add: list[tuple[str, str]] = []
+    if re.search(
+        r"eaddrinuse|ebusy|eperm|index\.lock|address already in use|port.*in use|locked by another process",
+        err_low,
+    ):
+        signals_to_add.append(("autonomous_computer_use", "erro de porta/lock/processo detectado"))
+    shell_or_script_err = bool(
+        re.search(
+            r"parameterbindingexception|syntaxerror|keyerror|context canceled|traceback",
+            err_low,
+        )
+    )
+    if consecutive_failures >= 2 or shell_or_script_err:
+        reason = (
+            f"{consecutive_failures} falhas consecutivas de ferramenta"
+            if consecutive_failures >= 2
+            else "erro de shell/script detectado"
+        )
+        signals_to_add.append(("rigorous_analysis_protocol", reason))
+    if consecutive_failures >= 3:
+        signals_to_add.append(
+            ("autonomous_rsi_engine", f"{consecutive_failures} falhas consecutivas — post-mortem RSI")
+        )
+    if not signals_to_add:
+        return
+    sig_path = Path(artifact_dir) / "scratch" / ".skill_signals.json"
+    try:
+        data: dict[str, object] = {}
+        if sig_path.is_file():
+            loaded = json.loads(sig_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                data = loaded
+        c_sig = data.get(conv_id)
+        if not isinstance(c_sig, dict):
+            c_sig = {}
+        pending = c_sig.get("pending") if isinstance(c_sig.get("pending"), dict) else {}
+        seen = c_sig.get("seen") if isinstance(c_sig.get("seen"), list) else []
+        changed = False
+        for skill_name, reason in signals_to_add:
+            if skill_name in seen or skill_name in pending:
+                continue
+            pending[skill_name] = reason
+            changed = True
+        if not changed:
+            return
+        c_sig["pending"] = pending
+        c_sig["seen"] = seen
+        data[conv_id] = c_sig
+        sig_path.parent.mkdir(parents=True, exist_ok=True)
+        sig_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     except Exception:
         pass
 
@@ -118,11 +182,13 @@ def main() -> int:
         return 0
 
     artifact_dir = str(payload.get("artifactDirectoryPath") or "")
+    conv_id = str(payload.get("conversationId") or "default")
     error = _extract_error_text(payload)
-    _update_runtime_failure_counter(artifact_dir, failed=bool(error))
+    consecutive_failures = _update_runtime_failure_counter(artifact_dir, failed=bool(error))
     if not error:
         print("{}")
         return 0
+    _emit_runtime_skill_signal(artifact_dir, conv_id, error, consecutive_failures)
 
     tool_call = payload.get("toolCall") or {}
     tool_name = str(tool_call.get("name") or "unknown")

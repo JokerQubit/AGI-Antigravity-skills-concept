@@ -18,8 +18,7 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
 ## 2. Padrões Obrigatórios do `/swarm` Nativo Antigravity
 
 1. **Propriedade Disjunta de Arquivos (Disjoint File Ownership):**
-   $$\forall i \neq j,\quad \text{TargetFiles}(W_i) \cap \text{TargetFiles}(W_j) = \emptyset$$
-   Todo brief declara exatamente quais arquivos o worker possui e quais não pode tocar.
+   Nenhum par de workers pode compartilhar arquivos-alvo (`TargetFiles(W_i)` e `TargetFiles(W_j)` sempre disjuntos). Todo brief declara exatamente quais arquivos o worker possui e quais não pode tocar.
 2. **Isolamento de Workspace (`workspace:"share"` / `"branch"`):**
    - Workers que editam ou buildam enquanto o coordenador ou outros workers operam **DEVEM** usar `workspace:"share"` (ou `"branch"` para clones isolados).
    - Leitores e verificadores mantêm `workspace:"inherit"`.
@@ -37,11 +36,10 @@ Governa quando delegar, como dimensionar workers, isolamento de workspace, comun
    - Proibido mensagens vazias de saudação ou confirmação ("olá", "entendido"); todo post carrega reivindicação, dúvida acionável ou resultado concreto.
 6. **Canais para Enxames Maiores (`> 8` Workers):**
    - Quando um enxame exceder **8 workers**, particionar a coordenação em canais/domínios explícitos (ex: prefixos `[channel:backend]`, `[channel:ui]`, `[channel:verify]` e fatiamento no `.planning/synaptic_bus.json`), evitando broadcasts `@all` desnecessários que acordam todo o enxame.
-7. **Política de Modelos no `/swarm` (Orquestrador Neon Medium; Workers Helium):**
-   - **Gemini 4 Carbon** (`gemini-4-carbon-*` / `gemini-pro-orchestrator`) está **fora de uso** no plugin (nem orquestrador, nem worker, nem reserva).
-   - O orquestrador/coordenador do `/swarm` usa **Gemini 4 Neon Medium** (`gemini-4-neon-medium`); **proibido** spawná-lo como worker do enxame.
-   - Todo worker do `/swarm` recebe `model` **explícito** da família Helium (`low` / `medium` / `xhigh`; `Helium High`, `Neon High`, `Neon XHigh` e `Carbon` fora da rota automática) em `swarm{action:"add"}`, escolhido pela **Matriz de Roteamento Inteligente** (`rule2.md` §3.1). Nunca omitir `model` (omitir herda o modelo do coordenador).
-   - Quota esgotada não se resolve trocando de tier ou de família (**Neon e Helium compartilham o mesmo pool único de cota**): aplicar o Freio de Quota (`rule2.md` §4), nunca cair para Carbon.
+7. **Política de Modelos no `/swarm`:**
+   - Coordenador usa **`Gemini Neon (Medium)`** (`gemini-4-neon-medium`); **proibido** spawná-lo como worker.
+   - Todo worker recebe `model` **explícito** da família Helium (`low` / `medium` / `xhigh`), nunca omitido (omitir herda o coordenador), escolhido pela Matriz de Roteamento em [`rule2.md`](rule2.md) §3.1.
+   - Modelos excluídos, pool único de cota e Freio de Quota (`<= 10%` / `<= 5%`): ver [`AGENTS.md`](AGENTS.md) §6.1 e [`rule2.md`](rule2.md) §3–§4.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: rigorous_analysis_protocol
 version: 1.0.0
-description: "Senior first-principles research, reverse engineering, AND end-to-end production coding: epistemic ground-truth separation (provided/observed/assumed/unknown), complete executable code without stubs, surgical edits, real build/test verification, systems engineering checklists, four-part status reports, and authorized defensive/diagnostic boundaries."
+description: "Deep technical research, root-cause, reverse engineering, rigorous engineering (epistemic separation, surgical edits, 4-part report). Pesquisa profunda, causa-raiz ou entrega rigorosa."
 ---
 
 # Rigorous Analysis, Epistemic Ground Truth & Verification Protocol
@@ -110,3 +110,23 @@ Apply the same senior, first-principles rigor when writing, refactoring, debuggi
 - Write & Run Real Verification: accompany new behavior and bug fixes with focused tests (unit or integration) matching the repository's stack. Always run the real compiler, typechecker, linter, and relevant test suite when tools are available; diagnose failures from actual output and fix the root cause rather than disabling checks or weakening assertions.
 - Honest Code Handoff: in the four-part status report, distinguish clearly between (a) code written, (b) compiled/typechecked/linted, (c) covered by isolated/automated tests, and (d) verified running in the real target environment (including exact commands and exit codes).
 </coding_and_implementation>
+
+---
+
+<reverse_divergence_audit>
+## Reverse Divergence Audit & Anti-Overfit Adaptation ($X \to \Delta \to Y$)
+
+When a system designed to deliver expected outcome $X$ produces actual outcome $Y$ ($X \ne Y$), assume **authorship responsibility**: the deviation is caused by a concrete mechanism $\Delta$ between our logic and the real environment — never blame "hard data/environment" and walk away.
+
+1. **Trace the Deviation ($Y - X$):** inspect failing cases individually (samples, logs, inputs/outputs, boundary states) to isolate where and why behavior diverged from $X$.
+2. **Map the Full Failure Spectrum:** separate conditions where the design delivers $X$ from all failure classes that corrupt $\Delta$ and induce $Y$ — logic/boundary flaws, concurrency/state races, data/schema drift, runtime/environment constraints, or external scenario shifts.
+3. **Reject Point-Patch Overfitting ("Overfit Hypnosis"):** never add rigid ad-hoc filters, magic thresholds, or case-specific patches that merely hide symptoms on the current sample. Build a **durable structural or adaptive mechanism** grounded in real observed data that addresses the underlying failure class and operating conditions without peeking at or leaking blind/future validation state.
+4. **Prove Generalization (2 Mandatory Guards):**
+   - **Good-Signal Preservation:** measure both how many errors $Y$ were eliminated and how much valid output $X$ was preserved (reject "perfect filters" that paralyze delivery).
+   - **Cross-Condition Stress Test:** validate stability across $\ge 2$ distinct conditions/scenarios beyond the one that triggered the diagnosis. If the environment lacks $\ge 2$ distinct historical conditions, test boundary perturbations/stress conditions and explicitly mark multi-condition coverage as `unknown` — never fabricate artificial scenarios to pass a checklist.
+</reverse_divergence_audit>
+
+---
+
+## Próximo Passo / Handoff
+- Após concluir a análise ou implementação rigorosa: submeter à verificação independente via [`forensic_adversarial_auditor`](../forensic_adversarial_auditor/SKILL.md) (`agents/code-verifier.md`), sincronizar o catálogo SSOT (`scripts/ssot_catalog.py sync` / `validate --root .`) e encerrar aprendizados via [`autonomous_rsi_engine`](../autonomous_rsi_engine/SKILL.md).

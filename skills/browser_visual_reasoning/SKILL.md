@@ -1,7 +1,7 @@
 ---
 name: browser_visual_reasoning
 version: 6.0.0
-description: "Use when verifying, testing, inspecting, or debugging any web app, frontend, SPA, or CEF UI in a real browser. Runs runtime perceptual and functional QA via browser-mcp (browser_navigate, browser_execute_script, browser_screenshot, browser_console_logs), injects perceptual_audit.js for 120Hz/60Hz frame-drop, CLS=0.000, INP<=16ms, and Long Task telemetry, checks multi-viewport responsiveness, and enforces zero console errors or 404 assets."
+description: "Test/inspect web app, frontend, SPA, localhost in real Chrome via browser-mcp. Validar UI no navegador, screenshot, console/404 e métricas 120Hz (CLS=0, INP<=16ms)."
 ---
 
 # Browser Visual Reasoning & 120Hz Perceptual Telemetry — Hyper-Cortex v6.0

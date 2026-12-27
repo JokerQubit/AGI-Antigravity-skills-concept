@@ -1,7 +1,7 @@
 ---
 name: autonomous_computer_use
 version: 6.0.0
-description: "Use when executing OS commands, managing local dev servers, resolving port collisions (EADDRINUSE), zombie processes, Windows file locks (EBUSY/EPERM), corrupted build caches, .git/index.lock stale locks, browser DOM/E2E stabilization, or enforcing closed-loop verification and <=10% quota checkpoint safety."
+description: "OS/PowerShell, dev servers, EADDRINUSE, zombie processes, Win32 locks (EBUSY/EPERM), stale .git/index.lock, build caches. Subir servidor, destravar porta/lock ou estabilizar build."
 ---
 
 # Autonomous Computer Use & Closed-Loop Motor Control — v6.0

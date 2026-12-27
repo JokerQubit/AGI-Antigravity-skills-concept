@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "manifest_version": "6.0.0",
+  "project_name": "example-project",
+  "generated_at": "2026-11-19T12:00:00Z",
+  "neural_map_ref": ".planning/project_neural_map.json",
+  "target_signature": {
+    "primary_language": "TypeScript 5.x",
+    "runtime_paradigm": "Hybrid SSR/RSC + 120Hz Client UI",
+    "concurrency_model": "Async Event Loop",
+    "hardware_targets": ["Chromium GPU Compositor"]
+  },
+  "layer0_anchor": {
+    "hub_path": "~/.gemini/config/plugins/agi-research/rules/AGENTS.md",
+    "strict_severity_monotonicity": true,
+    "pole_isolation_verified": true
+  },
+  "canonical_spoke_rules": [
+    { "file_path": ".agents/rules/00_PROJECT_GROUNDING.md", "sha256": "<sha256>", "role": "project_grounding" },
+    { "file_path": ".agents/rules/01_DOMAIN_CONSTITUTION.md", "sha256": "<sha256>", "role": "domain_constitution" },
+    { "file_path": ".agents/rules/02_DOMAIN_SWARM_COGNITION.md", "sha256": "<sha256>", "role": "domain_swarm_cognition" },
+    { "file_path": ".agents/rules/03_SOVEREIGN_EXECUTION_DEFAULTS.md", "sha256": "<sha256>", "role": "sovereign_execution_defaults" }
+  ],
+  "local_spoke_skills": [
+    ".agents/skills/"
+  ],
+  "validation_toolchain": {
+    "typecheck_cmd": "pnpm tsc --noEmit",
+    "lint_cmd": "pnpm eslint src/",
+    "build_cmd": "pnpm build",
+    "exit_code_success": 0
+  }
+}

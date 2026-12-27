@@ -124,10 +124,9 @@ def main() -> int:
         c_state["last_mission_mtime"] = mtime
         changed = True
         notes.append(
-            f"[RSI §4] `{fname}` foi atualizado. Antes de encerrar: "
-            "(1) grave aprendizados empíricos/armadilhas em `.agents/skills/` (ou declare 'sem aprendizado novo'); "
-            "(2) registre decisões aprovadas/descartadas em `.planning/DECISIONS.md` (se houver); "
-            "(3) mantenha o Boletim de Estrada em linguagem simples no topo de `.planning/STATUS.md`."
+            f"[Lembrete Pós-Tarefa — RSI §4] `{fname}` atualizado. Ao encerrar: "
+            "registre aprendizado em `.agents/skills/` (ou 'sem aprendizado novo'), "
+            "decisões em `.planning/DECISIONS.md` e mantenha o Boletim em `STATUS.md`."
         )
 
     # 2. Anti-tunnel-vision / Devil's Advocate after >= 2 recurring/consecutive failures
@@ -139,8 +138,8 @@ def main() -> int:
         c_state["last_da_alert_seq"] = fail_seq
         changed = True
         notes.append(
-            f"[Anti-Hipnose §6.5] {consec} falhas consecutivas detectadas. "
-            "Antes da 3ª tentativa, despache `agents/devils-advocate.md` em contexto limpo."
+            f"[Lembrete Anti-Tunnel-Vision §6.5] {consec} falhas consecutivas. "
+            "Se persistir, consulte `agents/devils-advocate.md` em contexto limpo antes de nova tentativa."
         )
 
     # 3. Pending RSI candidates triage reminder (once per count increase, at turn start)
@@ -151,8 +150,8 @@ def main() -> int:
             c_state["last_pending_rsi"] = pending
             changed = True
             notes.append(
-                f"[RSI Candidates] Há {pending} candidato(s) `pending_review` em "
-                "`.planning/rsi/candidates/` do plugin. Revise ao fechar a tarefa atual."
+                f"[Lembrete Pós-Tarefa — RSI] {pending} candidato(s) `pending_review` em "
+                "`.planning/rsi/candidates/` para revisão ao fechar a tarefa."
             )
 
     if changed:

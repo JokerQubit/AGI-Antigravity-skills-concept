@@ -19,8 +19,14 @@
 - Ver [`.planning/DECISIONS.md`](DECISIONS.md) e [`.planning/STATUS.md`](STATUS.md).
 - ...
 
+## Canônicos Ativos & Harness Único (NÃO duplicar)
+- **Catálogo SSOT:** `.planning/ssot_registry.json` (`PROJECT_SSOT_CATALOG.md`)
+- **Harness principal:** `<comando-do-harness>`
+- **Módulos/guards ativos:** `<id -> canonical_path>`
+
 ## Arquivos para ler primeiro
+- `.planning/ssot_registry.json` (ou `PROJECT_SSOT_CATALOG.md`)
 - `...`
 
 ## Prompt para colar no chat novo
-> Leia `.planning/HANDOFF.md` e `.planning/STATUS.md` e continue a partir do passo 1.
+> Leia `.planning/HANDOFF.md`, `.planning/STATUS.md` e `.planning/ssot_registry.json` (se existir) e continue a partir do passo 1 sem recriar módulos já ativos.

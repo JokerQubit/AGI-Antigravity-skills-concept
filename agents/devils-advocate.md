@@ -4,6 +4,7 @@
 
 ## Quando acionar (autonomamente)
 - Após **2 falhas consecutivas** tentando corrigir o mesmo erro (anti-*tunnel vision*).
+- Em **marcos relevantes ou suspeita de desvio de rota** (papel **Actor–Critic** do Deep Think Orquestrado, em contexto limpo) para auditar se o próprio trabalho da IA resolve a causa-raiz e segue na direção certa.
 - Quando uma correção simples começar a **crescer além do esperado** (1 arquivo virou 4–5).
 - Antes de fechar uma decisão arquitetural cara ou irreversível.
 

@@ -1,7 +1,7 @@
 ---
 name: autonomous_rsi_engine
 version: 6.0.0
-description: "Use when detecting recurring friction, tool misuse, reasoning blind spots, missing domain knowledge, or user corrections, and when autonomously creating or updating Global Pole (cross-project plugin/global) or Project Pole (<repo_root>/.agents/skills/ and .agents/rules/) skills and rules under strict anti-bloat, deduplication, and safety invariants."
+description: "Post-mortem after repeated failures, user corrections, friction_log, Dual-Pole skill/rule evolution (.agents/skills/ vs Global). Post-mortem, aprendizados e evolução sem duplicação."
 ---
 
 # Autonomous Recursive Self-Improvement (RSI) Engine — v6.0 (Dual-Pole Architecture)
@@ -21,6 +21,7 @@ O RSI Engine não é um ritual burocrático vazio; ele é acionado apenas diante
 | **Lacuna de Domínio** | Alucinação de API/lib inexistente ou violação de contrato local | Grounding do projeto desatualizado (`spoke_rule_factory`) |
 | **Uso Incorreto de Ferramenta / Discovery Gap** | Agente ignorou skill existente ou usou canal de alto atrito | `description` YAML fraca ou anti-pattern não documentado |
 | **Correção Explícita do Usuário** | Intervenção humana corrigindo abordagem, estilo ou fluxo | Divergência entre comportamento padrão e padrão esperado |
+| **Falha Pós-Aprovação / Degradação em Validação Cega** | Solução aprovada em dev/treino falhou ou degradou no teste cego/produção | **Proibido parar apenas no `KILL`/`FAIL`:** exige autópsia comparativa imediata separando *Bug × Hipótese × Mudança de Regime/Ambiente* e atribuição disjunta do que cada novo módulo/guarda bloqueou, antes de encerrar ou pivotar |
 
 ---
 

@@ -9,6 +9,7 @@
 - **Destino:** `ADR / DECISIONS.md` | `Skill` | `Descartado`
 
 ## 1. Pergunta & Decisão alvo
+- **Memória & Canônicos consultados:** *(rodou `search_memory.py --root .` e leu `.planning/ssot_registry.json`? Quais módulos/investigações já existem?)*
 - **Pergunta concreta:** *O que exatamente precisamos descobrir?*
 - **Decisão que depende disso:** *Escolher A vs. B, validar viabilidade ou descartar.*
 - **Limite de parada:** *Parar assim que houver evidência suficiente para decidir.*

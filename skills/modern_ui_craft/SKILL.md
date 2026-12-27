@@ -1,7 +1,7 @@
 ---
 name: modern_ui_craft
 version: 6.0.0
-description: "Use when building, styling, or refining UI components, web pages, layouts, animations, micro-interactions, dashboards, or generating product visuals. Enforces 120Hz/ProMotion 2nd-order spring physics (sub-critical damping 0.72-0.86, k/m < 57600) via framer-motion, GPU compositor isolation (transform/opacity), 8-variable optical photography prompts for the image-generator subagent, machined 1:1 control micro-renders instead of generic SVGs/Unicode glyphs, real poster-backed video, and CLS=0.000 / INP<=16ms runtime targets."
+description: "Create/style UI, web pages, layouts, dashboards, Tailwind, 120Hz framer-motion, image-generator assets. Criar/melhorar tela, interface, componente, layout ou animação."
 ---
 
 # Modern UI Craft & Perceptual Engineering — Hyper-Cortex v6.0
