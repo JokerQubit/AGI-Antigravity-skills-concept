@@ -94,6 +94,31 @@
       "internal_state_and_side_effects": "Define os arquivos gerados em .planning/nodes/ em missões arquiteturais.",
       "anti_patterns_to_avoid": "Proibido criar mais de 7 nós sem justificativa. Qualidade vale mais do que quantidade.",
       "last_modified_session": "SES-2026-09-24-002"
+    },
+    "scripts/context_guard.py": {
+      "purpose": "Hook PreInvocation de métrica dupla (passos e tamanho do transcript.jsonl) e bootstrap único de chat rotacionado.",
+      "scope_and_responsibilities": "Monitora initialNumSteps e transcript.jsonl sem chamadas HTTP, filtra subagentes, captura modelName, suprime avisos leves em maratona e instrui rotação obrigatória em >=280 passos / >=1400 KB.",
+      "exports": [
+        {"name": "THRESHOLDS", "signature": "(360/2000KB, 280/1400KB, 200/900KB, 120/500KB)", "description": "Faixas de alerta e rotação automática"},
+        {"name": "main", "signature": "() -> int", "description": "Entrada strict PreInvocationHookResult"}
+      ],
+      "dependencies": [],
+      "dependents": ["hooks.json", "scripts/rotate_chat.py"],
+      "internal_state_and_side_effects": "Persiste .context_guard_state.json local e consome/marca .agi_chat_rotations.json compartilhado de forma atômica (TTL 30d, cap 100).",
+      "anti_patterns_to_avoid": "Nunca executar chamadas HTTP no PreInvocation nem disparar em conversas filhas/subagentes.",
+      "last_modified_session": "SES-2026-12-30-001"
+    },
+    "scripts/rotate_chat.py": {
+      "purpose": "CLI stdlib-only (python -S) para rotacionar conversas longas em novo chat via ConversationService local.",
+      "scope_and_responsibilities": "Valida env/subagente/idempotência/cooldown, preserva projectId/environmentId/conversationGroupId/título sequencial/modelo (fallback HTTP 400), cria chat --idle (padrão) ou --auto-start/--marathon e grava .agi_chat_rotations.json atomicamente.",
+      "exports": [
+        {"name": "main", "signature": "(argv: list[str] | None = None) -> int", "description": "CLI determinístico de rotação com fallback manual"}
+      ],
+      "dependencies": [],
+      "dependents": ["scripts/context_guard.py", "rules/AGENTS.md", "skills/autonomous_marathon_loop/SKILL.md"],
+      "internal_state_and_side_effects": "Chama localhost ConversationService e atualiza .agi_chat_rotations.json (TTL 30d, cap 100).",
+      "anti_patterns_to_avoid": "Nunca registrar ANTIGRAVITY_CSRF_TOKEN em logs/saídas; executar sempre como última chamada de ferramenta do turno.",
+      "last_modified_session": "SES-2026-12-30-001"
     }
   },
   "session_chronicles": [

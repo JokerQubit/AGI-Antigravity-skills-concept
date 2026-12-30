@@ -3,35 +3,25 @@
 > Painel único de retomada rápida. Mantenha enxuto (20–30 linhas). Artefatos de missões encerradas vão para `.planning/archive/YYYY-MM-DD_<slug>/`.
 
 - **Modo atual:** `DIRECT_OPERATIONAL` (manutenção e governança do plugin)
-- **Última atualização:** 2026-12-27
-- **Branch / Base:** `main` (sincronizado com `origin/main`)
+- **Última atualização:** 2026-12-30
+- **Branch / Base:** `main` (local à frente de `origin/main` após validação)
 
 ## Boletim de Estrada
-- **Norte:** Manter o plugin ágil, rigoroso e alinhado à visão criativa do dono — com skills ativando sozinhas, modo maratona universal e um `owner-proxy` que soma ideias em vez de só dizer "não".
-- **Onde estamos:** Ativamos a **Continuidade Pós-Onda & Zero Desistência** em `/goal`, `/swarm` e maratonas (`goal-judge.md`, `owner-proxy.md`, `autonomous_marathon_loop`, `swarm_orchestration`, `dynamic_thought_router`, `marathon_goal_template.md`, `AGENTS.md` e `skill_router.py`) — agora, se todas as ondas terminarem sem resolver o enigma, a máquina troca de família de estratégia e abre nova onda em loop, sem nunca declarar a meta impossível.
-- **Resultado do `owner-proxy` (`5d5fa74c`):** `APROVADO_COM_CONTRIBUICAO` — snapshot `backup/pre-zero-surrender-2026-12-27`, registro verificável *família esgotada × nova variável estrutural* em `DECISIONS.md`, e estado `PAUSADO_POR_FRONTEIRA_OU_COTA` separado de desistência.
-- **Falta:** Validar em uma tarefa real em outro repositório e atualizar `hub_sha256` em `D:\trading\.agents\spoke_manifest.json` na próxima sessão lá.
+- **Norte:** Manter o plugin ágil, rigoroso e alinhado à visão criativa do dono — com skills ativando sozinhas, loop contínuo de replanejamento pós-ondas sem desistência, rotação automática de chats longos e `owner-proxy` construtivo.
+- **Onde estamos:** Implementamos a **Rotação Automática de Chat** (`scripts/rotate_chat.py` + `scripts/context_guard.py` dual-metric por passos e tamanho do `transcript.jsonl`, com bootstrap único no chat novo, fallback manual e padrão `--idle` / `--auto-start --marathon` explícito), alinhada a `AGENTS.md` §6.5, `autonomous_marathon_loop` §4 e `handoff_template.md`.
+- **Resultado do `owner-proxy` (`235f0f67`):** `APROVADO_COM_CONTRIBUICAO` — padrão `--idle`, última chamada de ferramenta do turno, escrita atômica com TTL/cap (100 entradas) em `.agi_chat_rotations.json` e fallback gracioso se a API local falhar.
+- **Falta:** Validar em tarefa real em outro repositório e atualizar `hub_sha256` em `D:\trading\.agents\spoke_manifest.json` na próxima sessão lá.
 
 ## Em andamento / Próximo passo
-- [ ] Atualizar `.planning/project_neural_map.json` + `PROJECT_NEURAL_MAP.md` quando entrar nova mudança estrutural
-- [ ] Validar em uma tarefa real em outro repositório o fluxo `/goal` + `hooks.json` (`skill-auto-router`) + `agents/`
+- [ ] Validar em uma tarefa real em outro repositório o fluxo `/goal` + `hooks.json` (`skill-auto-router` + `context-health-guard`) + `rotate_chat.py`
 
 ## Concluído nesta rodada
-- [x] `scripts/skill_router.py` + `skill-auto-router` em `hooks.json` (`PreInvocation` + `PostToolUse` em `edit_file|write_file|invoke_subagent|swarm`) e sinalização de `EADDRINUSE`/locks em `scripts/rsi_collector.py`
-- [x] Calibragem de sensibilidade (`score >= 2`, verbos imperativos PT, `PostToolUse` para código de produção e workers não-governança) validada em suite expandida (10 cenários + 15 frontmatters)
-- [x] Frontmatters `description` das 15 skills atualizados com gatilhos proativos bilíngues (PT/EN)
-- [x] 8 testes de integração + validação das 15 skills + benchmark Windows (`~119ms` com `python -S`) aprovados
-- [x] Matriz de modelos atualizada em 2 eixos + pool único: `Gemini Neon (Medium)` (~1% cota) para pensar/orquestrar; `Gemini Helium (Low / Medium / XHigh)` (~31%+ economia de cota) para executar (`Medium` padrão geral; `XHigh` último recurso; `Carbon`, `Helium High`, `Neon High` e `Neon XHigh` excluídos)
-- [x] Núcleo sempre ativo consolidado em `rules/AGENTS.md` (único arquivo de regra injetado pelo loader de plugins)
-- [x] Ferramentas e caminhos corrigidos (`image-generator`, `read_file`, caminho absoluto de `sfx_tool.py`, enums de `invoke_subagent.Model`)
-- [x] `browser-mcp` duplicado removido de `mcp_config.json`
-- [x] Artefatos legados v5.0 arquivados em `.planning/archive/2026-10-12_v5_legacy/`
-- [x] Planejamento e research estruturados: `investigations/INDEX.md`, `ROADMAP.md`, `DECISIONS.md`, `templates/` e gate `Research first / Plan first / Execute now` em `agents/refiner.md`
-- [x] Sensor RSI Camada 0 ligado: `scripts/rsi_collector.py` (`PostToolUse` em `hooks.json`) + `.planning/rsi/candidates/README.md`
-- [x] Template `/swarm` por raias (2–3 camadas) adicionado em `.planning/templates/swarm_org_template.md` e registrado em `DECISIONS.md`
-- [x] `README.md` totalmente atualizado com as 4 imagens ambientais sem texto (`hc_v6_env_hero.jpg`, `hc_v6_env_planning.jpeg`, `hc_v6_env_swarm.jpeg`, `hc_v6_env_rsi.jpeg`)
-- [x] Memória e research evoluídos: `Válido até` + `Destino` em `investigations/INDEX.md` e `research_template.md`, `Gotchas` em `DECISIONS.md` e busca local `scripts/search_memory.py`
-- [x] Rotação autônoma de contexto e anti-hipnose ativos: `scripts/context_guard.py` (`PreInvocation` em `hooks.json`), `.planning/templates/handoff_template.md`, `agents/devils-advocate.md` e `AGENTS.md` §6.5
+- [x] `scripts/rotate_chat.py` (CLI stdlib-only para `ConversationService`: `--idle`/`--auto-start`/`--marathon`, título sequencial, preservação de projeto/grupo/modelo, idempotência, cooldown e fallback manual)
+- [x] `scripts/context_guard.py` atualizado (métrica dupla passos + `transcript.jsonl`, filtro de subagentes, supressão leve em maratona e bootstrap único no chat novo)
+- [x] `rules/AGENTS.md` §6.5, `skills/autonomous_marathon_loop/SKILL.md` §4, `.planning/templates/handoff_template.md`, `DECISIONS.md` e Mapa Neural atualizados
+- [x] `rules/AGENTS.md` (§5.10 + §6.2/§6.7, 22.769 bytes < 24 KB), `rules/rule1.md` (§2.8) e `rules/rule2.md` (§1) atualizados com Continuidade Pós-Onda & Loop de Replanejamento universal
+- [x] Contradição `MACRO_DRAWDOWN_FROZEN` removida de `skills/adaptive_token_governance/SKILL.md` §5 (`[ROUTE_REPLAN_REQUIRED]`) e `skills/swarm_orchestration/SKILL.md` §1.2.6 generalizado
+- [x] `scripts/skill_router.py` atualizado e validado (`pos_exact`, `pos_var`, `neg_bug`, `neg_stop`)
 
 ## Bloqueios / Decisões pendentes
-- Nenhum. Repositório limpo e pronto para a próxima sessão.
+- Nenhum. Repositório pronto para validação final.

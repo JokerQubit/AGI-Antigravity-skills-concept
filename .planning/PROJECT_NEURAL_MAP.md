@@ -57,6 +57,14 @@
   * Governa a modelagem de 3 a 7 nós modulares densos (padrão áureo de 5 nós arquiteturais que cobrem sistemas completos: Domínio/Portas, Adaptadores/Infra, Concorrência/Kernel, UI Craft, Auditoria/Contratos).
   * Semente empírica `hypergraph_seed.json` e erradicação da antiga cota artificial de 100 nós vazios.
 
+### `scripts/context_guard.py`
+- **Para que serve:** Guardião `PreInvocation` de saúde de contexto (métrica dupla: `initialNumSteps` + tamanho do `transcript.jsonl`).
+- **Responsabilidades:** Ignora subagentes, captura `modelName`, suprime avisos leves (`120`/`200`) em maratona, dispara rotação obrigatória em `280` passos / `1400 KB` (crítico em `360` / `2000 KB`), e injeta bootstrap único no chat novo lendo `.agi_chat_rotations.json` (TTL 30d, cap 100 entradas, escrita atômica).
+
+### `scripts/rotate_chat.py`
+- **Para que serve:** CLI stdlib-only (`python -S`) para criar automaticamente um novo chat de continuação via `ConversationService` local (`GetConversation`, `CreateConversation`, `UpdateConversation`).
+- **Responsabilidades:** Padrão `--idle` (`--auto-start`/`--marathon` explícito), título sequencial `(cont. N)`, preservação de `projectId`/`environmentId`/`conversationGroupId`/modelo (com fallback HTTP 400), idempotência, cooldown 120s, trava anti-subagente e fallback gracioso para handoff manual.
+
 ---
 
 ## 3. Livro de Bordo das Sessões (`session_chronicles`)

@@ -30,3 +30,5 @@
 
 ## Prompt para colar no chat novo
 > Leia `.planning/HANDOFF.md`, `.planning/STATUS.md` e `.planning/ssot_registry.json` (se existir) e continue a partir do passo 1 sem recriar módulos já ativos.
+
+> **Rotação automática (CLI):** `python -S ~/.gemini/config/plugins/agi-research/scripts/rotate_chat.py --cwd "<cwd>"` (padrão `--idle` aguarda o dono; use `--auto-start` ou `--marathon` para retomar imediatamente). Use sempre como última chamada de ferramenta do turno.
